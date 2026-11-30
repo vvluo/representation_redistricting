@@ -107,8 +107,8 @@ def test_vi_properties():
 
 def test_subset_keeps_true_perimeter():
     g = Geo.load("IA_tract", 2)
-    ids = (__import__("pathlib").Path(__file__).resolve().parents[1]
-           / "data" / "IA_tract_burlington70.txt").read_text().split()
+    from redistricting import config
+    ids = (config.data_dir() / "IA_tract_burlington70.txt").read_text().split()
     h = g.subset([g.idx[x] for x in ids], 2)
     assert h.N == 70 and len(h.nbr) == 70
     assert all(j < 70 for v in h.nbr for j in v)

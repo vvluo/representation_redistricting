@@ -29,7 +29,7 @@ Metrics     every step: J, max deviation, and per family the number of groups cr
             (attainable N_g >= 1 but no district at tau); at episode end the full
             per-group table for the final and the best map.
 """
-import hashlib
+import hashlib, os
 from pathlib import Path
 import numpy as np
 import gymnasium as gym
@@ -37,7 +37,7 @@ from gymnasium import spaces
 from .. import config
 from ..states import load_state
 from .features import FlipFeatures
-from .pool import build_pool
+from .pool import build_pool, build_recom_pool
 
 
 def default_weights(families, explore=False):
@@ -52,20 +52,32 @@ class RedistrictingEnv(gym.Env):
 
     def __init__(self, state="IA", level="congress", p=None, tol=None, weights=None,
                  explore_tol=None, horizon=None, pool=None, pool_size=32, pool_seed=0, strict_pool=True,
+                 pool_strategy="mixed", pool_pp_min=0.05, valid_pp_min=None,
                  max_actions=None, families=None, alpha=0.25, tau=None, data_dir=None,
-                 pool_dir=None):
+                 pool_dir=None, pair=None, pair_boost=0.7, pair_reach=5.0, d_gate="default",
+                 tm=None, tm_kw=None, water="drop"):
         super().__init__()
-        self.g, self.p, self.tol = load_state(state, level, p=p, tol=tol, data_dir=data_dir)
+        self.g, self.p, self.tol = load_state(state, level, p=p, tol=tol, data_dir=data_dir, water=water)
         self.state_abbr, self.level = state.upper(), level
+        if pair is None:                              # on when the reward uses a pair_ term
+            pair = any(k.startswith("pair_") for k in (weights or {}))
+        gate_kw = {} if d_gate == "default" else {"d_gate": d_gate}      # None = no gate
+        if tm is None:                                # on when the reward uses a tm_ term
+            tm = any(k.startswith("tm_") for k in (weights or {}))
+        gate_kw.update(tm=tm, tm_kw=tm_kw)
         self.F = FlipFeatures(self.g, self.p, tol=self.tol, alpha=alpha, tau=tau, families=families,
-                              explore_tol=explore_tol)
+                              pair=pair, pair_boost=pair_boost, pair_reach=pair_reach,
+                              explore_tol=explore_tol, **gate_kw)
         self.explore_tol = self.F.explore_tol
+        self._pair_args, self._eval_pairs = (pair_boost, pair_reach), None
+        self._eval_tm, self._tm_kw = None, tm_kw
         self.weights = dict(weights) if weights is not None else \
             default_weights(self.F.families, explore=self.explore_tol > self.tol)
         unknown = set(self.weights) - {n[2:] for n in self.F.names[self.F.blocks["dphi"]]}
         if unknown:
             raise ValueError(f"unknown reward terms {sorted(unknown)}")
         self.horizon = horizon or self.g.N
+        self.pool_strategy, self.pool_pp_min, self.valid_pp_min = pool_strategy, pool_pp_min, valid_pp_min
         self.pool = np.asarray(pool) if pool is not None else self._pool(pool_size, pool_seed, strict_pool, pool_dir)
 
         if max_actions is None:                      # headroom over the pool's legal-move counts
@@ -81,14 +93,23 @@ class RedistrictingEnv(gym.Env):
 
     # ---------------------------------------------------------------- pool
     def _pool(self, n, seed, strict, pool_dir):
-        d = Path(pool_dir) if pool_dir else config.REPO_ROOT / "outputs" / "pools"
+        d = Path(pool_dir) if pool_dir else config.pool_dir()
         key = hashlib.md5(("".join(self.g.gid) + str(len(self.g.border))).encode()).hexdigest()[:8]
-        f = d / f"{self.state_abbr}_{self.level}_p{self.p}_tol{self.tol}_n{n}_s{seed}_{'strict' if strict else 'loose'}_{key}.npz"
+        tag = "strict" if strict else "loose"
+        if self.pool_strategy == "recom":                 # ReCom pools: own cache name incl. the PP floor
+            from .pool import RECOM_POOL_VERSION
+            tag = f"recom{RECOM_POOL_VERSION}_pp{self.pool_pp_min or 0}"
+        f = d / f"{self.state_abbr}_{self.level}_p{self.p}_tol{self.tol}_n{n}_s{seed}_{tag}_{key}.npz"
         if f.exists():
             return np.load(f)["pool"]
-        P, names = build_pool(self.F, n=n, seed=seed, strict=strict)
+        if self.pool_strategy == "recom":
+            P, names = build_recom_pool(self.F, n=n, seed=seed, pp_min=self.pool_pp_min)
+        else:
+            P, names = build_pool(self.F, n=n, seed=seed, strict=strict)
         d.mkdir(parents=True, exist_ok=True)
-        np.savez_compressed(f, pool=P, strategy=np.array(names))
+        tmp = f.with_name(f"{f.stem}.{os.getpid()}.tmp.npz")     # atomic: parallel jobs may race
+        np.savez_compressed(tmp, pool=P, strategy=np.array(names))
+        os.replace(tmp, f)
         return P
 
     # ---------------------------------------------------------------- core
@@ -160,7 +181,11 @@ class RedistrictingEnv(gym.Env):
         return obs, reward, terminated, truncated, info
 
     def _within(self):
-        return bool(np.abs(self.st.sums[:, 0] / self.F.ideal - 1).max() <= self.tol + 1e-12)
+        """Valid map: every district within tol, and (if valid_pp_min) none less compact than it."""
+        ok = bool(np.abs(self.st.sums[:, 0] / self.F.ideal - 1).max() <= self.tol + 1e-12)
+        if ok and self.valid_pp_min:
+            ok = bool(self.F._pp(self.st.sums[:, 1], self.st.perim).min() >= self.valid_pp_min)
+        return ok
 
     def _obs_cache(self):
         if getattr(self, "_last_obs", None) is None:
@@ -172,6 +197,29 @@ class RedistrictingEnv(gym.Env):
         """Objective components, J, constraint status and cracking table of a map."""
         st = self.F.state(assignment)
         phi = self.F.phi(st)
+        if not self.F.pair:                          # score pair cohesion even when not rewarded
+            from .pairs import build_pairs, cut_share
+            if self._eval_pairs is None:
+                self._eval_pairs = build_pairs(self.g, self.F.groups, self.F.high, self.F.families,
+                                               *self._pair_args, gate=self.F.gate)
+            cs = cut_share(self._eval_pairs, st.a)
+            phi = {**phi, **{f"pair_{f}": -float(cs[k]) for k, f in enumerate(self.F.families)}}
+        # two-mode term: total, its representation and cohesion parts, and plain success measures,
+        # scored even when not rewarded (evaluation only)
+        from .twomode import build_twomode, tm_parts, tm_stats
+        tm = self.F.tm
+        if tm is None:
+            if self._eval_tm is None:
+                F = self.F
+                self._eval_tm = build_twomode(self.g, F.groups, F.high, F.families, F.C[:, F.ix_gnum],
+                                              F.C[:, F.ix_gden], self.p, F.gate, **(self._tm_kw or {}))
+            tm = self._eval_tm
+        sh = self.F._shares(st.sums, self.F.ix_gnum, self.F.ix_gden).T
+        tr, tc = tm_parts(tm, st.a, sh, self.p)
+        phi = {**phi, **{f"tm_{f}": float(tr[k] + tc[k]) for k, f in enumerate(self.F.families)},
+               **{f"tm_rep_{f}": float(tr[k]) for k, f in enumerate(self.F.families)},
+               **{f"tm_coh_{f}": float(tc[k]) for k, f in enumerate(self.F.families)},
+               **{f"tmstat_{k}": v for k, v in tm_stats(tm, st.a, sh, self.p, self.F.families, self.F.groups).items()}}
         rows, fam = self.F.representation(st)
         r = st.sums[:, 0] / self.F.ideal - 1
         pp = self.F._pp(st.sums[:, 1], st.perim)

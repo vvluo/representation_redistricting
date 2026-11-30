@@ -37,7 +37,8 @@ def load(bench):
     units, sub, p = BENCH[bench]
     g = Geo.load(units, p)
     if sub:
-        ids = (ROOT / "data" / sub).read_text().split()
+        from redistricting import config
+        ids = (config.data_dir() / sub).read_text().split()
         g = g.subset([g.idx[x] for x in ids], p)
     return g, p
 

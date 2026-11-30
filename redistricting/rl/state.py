@@ -14,11 +14,12 @@ apply(i, t) moves unit i to district t in O(deg(i) + |district|) time.
 import numpy as np
 
 
-def articulation(nodes, nbr, a, d):
-    """Articulation points of the subgraph induced by `nodes` (all with a[u] == d).
-    Iterative Tarjan; returns a set."""
+def articulation(nodes, nbr, a=None, d=None):
+    """Articulation points of the subgraph induced by `nodes` (a set, or any iterable;
+    a and d are unused, kept for old callers).  Iterative Tarjan; returns a set."""
     if len(nodes) < 3:
         return set()
+    inset = nodes if isinstance(nodes, (set, frozenset)) else set(nodes)
     disc, low, out = {}, {}, set()
     t = 0
     for root in nodes:
@@ -30,7 +31,7 @@ def articulation(nodes, nbr, a, d):
             u, parent, it = stack[-1]
             advanced = False
             for v in it:
-                if a[v] != d:
+                if v not in inset:
                     continue
                 if v not in disc:
                     disc[v] = low[v] = t; t += 1
@@ -54,9 +55,10 @@ def articulation(nodes, nbr, a, d):
 
 
 class DistrictState:
-    def __init__(self, g, a, p, C, clusters):
+    def __init__(self, g, a, p, C, clusters, pairs=None):
         """g: Geo;  a: assignment;  C: (N, K) count matrix;  clusters: list of int arrays
-        (unit -> cluster id or -1), one per protected group, ids global across groups."""
+        (unit -> cluster id or -1), one per protected group, ids global across groups;
+        pairs: optional pairs.Pairs, whose partner sums Q (N, p, F) are kept current."""
         self.g, self.p = g, p
         self.a = np.asarray(a, dtype=np.int64).copy()
         self.C = C
@@ -78,8 +80,15 @@ class DistrictState:
         for u in range(g.N):
             for c in self.unit_cl[u]:
                 self.ccount[c, self.a[u]] += 1; self.cpop[c, self.a[u]] += g.pop[u]
+        self.pairs = pairs
+        if pairs is not None:
+            from .pairs import pair_matrix
+            self.Q = pair_matrix(pairs, self.a, p)
         self.members = [set(np.flatnonzero(self.a == d).tolist()) for d in range(p)]
-        self.artic = [articulation(list(self.members[d]), self.nbr, self.a, d) for d in range(p)]
+        self.artic = [articulation(self.members[d], self.nbr) for d in range(p)]
+        self.is_art = np.zeros(g.N, bool)             # u is an articulation unit of its district
+        for d in range(p):
+            self.is_art[list(self.artic[d])] = True
 
     def shared(self, i, d):
         return sum(self.g.bl(i, j) for j in self.nbr[i] if self.a[j] == d)
@@ -97,6 +106,12 @@ class DistrictState:
             self.ccount[c, s] -= 1; self.ccount[c, t] += 1
             self.cpop[c, s] -= self.g.pop[i]; self.cpop[c, t] += self.g.pop[i]
         self.a[i] = t
+        if self.pairs is not None:                     # i's partners now see i in t, not s
+            P = self.pairs; k = slice(P.ptr[i], P.ptr[i + 1])
+            np.add.at(self.Q, (P.dst[k], s, P.fam[k]), -P.w[k])
+            np.add.at(self.Q, (P.dst[k], t, P.fam[k]), P.w[k])
         self.members[s].discard(i); self.members[t].add(i)
         for d in (s, t):
-            self.artic[d] = articulation(list(self.members[d]), self.nbr, self.a, d)
+            self.is_art[list(self.artic[d])] = False
+            self.artic[d] = articulation(self.members[d], self.nbr)
+            self.is_art[list(self.artic[d])] = True

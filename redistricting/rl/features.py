@@ -16,6 +16,8 @@ dphi = phi(s') - phi(s) under each action:
                intermediate maps leave tol (up to explore_tol) and this term, weighted,
                pulls them back.
   compactness  mean_d Polsby-Popper 4 pi A_d / P_d^2
+  ppfloor      -sum_d max(0, (0.10 - PP_d) / 0.05): a penalty on badly shaped districts only
+               (0 at PP >= 0.10, 1 at 0.05, 2 at 0)
   <family>     -L_family, the representation shortfall of one protected family (the
                families in groups.py that have data: poverty, ethnicity, industry,
                rurality, education, ... ):
@@ -33,8 +35,23 @@ dphi = phi(s') - phi(s) under each action:
   coh_<family> border cohesion, an alternative to the quota term: per group
       C_g(z) = sum_E b_ij f_i f_j 1[z_i = z_j] / sum_E b_ij f_i f_j
   (b_ij shared border length, f_i the group's share of tract i), averaged over the
-  family's groups.  1 = no border between the group's tracts is cut.
+  family's groups, each multiplied by its dissimilarity gate (groups.d_gate: a group
+  whose tract-level dissimilarity D is <= 0.25 is a diffuse condition and gets 0,
+  >= 0.50 gets 1, linear between; absolute, not renormalised, so poverty alone at
+  gate 0.40 tops out at 0.40; d_gate=None weights every group 1).
   A group that neutral maps always represent (N_g reached anyway) contributes ~0.
+
+  pair_<family> pair cohesion (opt-in, FlipFeatures(pair=True); pairs.py): minus the
+      cut pair weight per high tract, gate-weighted mean over the family's groups, where two high
+      tracts of a group are a pair with w = b_ij / min(P_i, P_j) + c if adjacent and
+      (s_ij / (s_ij + gap_ij))^2 if the edge gap is
+      within k - 1 tract widths (pairs.py).  Unlike coh_, it also links close
+      tracts that do not touch.
+
+  tm_<family> two-mode representation / cohesion (opt-in, FlipFeatures(tm=True);
+      twomode.py, H4 in docs/heuristics.tex): high tracts in pieces that can reach
+      a majority-scale district are scored by their own district's share; other
+      pieces by a smoothed 0/1 penalty for being split; gated, sqrt group size.
 
 Reward: r(s, a) = sum_k w_k dphi_k over the chosen terms -- a linear function of the
 first feature block, so a grid search over w only re-weights precomputed columns.
@@ -64,7 +81,7 @@ tau.  A cluster = a connected set of tracts whose share of a group is >= tau.
 """
 import math
 import numpy as np
-from .groups import build_groups, group_matrices
+from .groups import build_groups, group_matrices, dissimilarity, d_gate as _d_gate, D_GATE
 from .state import DistrictState
 
 FAMILIES = ("poverty", "ethnicity", "industry", "rurality", "education", "income",
@@ -96,11 +113,13 @@ def _components(units, nbr):
 
 class FlipFeatures:
     def __init__(self, g, p, tol=0.05, alpha=0.25, tau=None, families=None, thresholds=None,
-                 explore_tol=None):
+                 explore_tol=None, pair=False, pair_boost=0.7, pair_reach=5.0, d_gate=D_GATE,
+                 tm=False, tm_kw=None, pp_soft=0.10, pp_span=0.05):
         self.g, self.p, self.tol, self.alpha = g, p, tol, alpha
         # tol: the final requirement;  explore_tol: the band the action mask enforces on
         # intermediate maps (>= tol; default tol, i.e. every visited map within tol)
         self.explore_tol = tol if explore_tol is None else max(explore_tol, tol)
+        self.pp_soft, self.pp_span = pp_soft, pp_span
         self.ideal = g.pop.sum() / p
         self.groups = build_groups(g, p, tol=tol, tau=tau, thresholds=thresholds)
         # families: those with data (in FAMILIES order) unless given; a given family
@@ -131,6 +150,10 @@ class FlipFeatures:
         with np.errstate(divide="ignore", invalid="ignore"):
             self.tshare = np.where(den_g > 0, num_g / den_g, 0.0)           # (N, G)
             self.tcomp = np.where(den_c > 0, num_c / den_c, 0.0)            # (N, Q)
+        # dissimilarity of each group over tracts and its weight in the geographic preservation
+        # terms (coh_, pair_): diffuse conditions (low D) drop out; d_gate=None keeps every group
+        self.D = np.array([dissimilarity(num_g[:, k], den_g[:, k]) for k in range(G)])
+        self.gate = np.array([_d_gate(x, *d_gate) for x in self.D]) if d_gate else np.ones(G)
         self.ind_idx = [k for k, gr in enumerate(self.groups) if gr.family == "industry"]
         self.tau = np.array([gr.tau for gr in self.groups], float)
         self.Ng = np.array([gr.N for gr in self.groups], int)
@@ -162,28 +185,56 @@ class FlipFeatures:
         self.deg = np.bincount(self.du, minlength=g.N).astype(float)
         self.outer = np.maximum(g.perim - np.bincount(self.du, self.dl, g.N), 0.0)
         # high-neighbour weights: v is high in u's main group of the family
-        # border cohesion: per group w_ij = b_ij f_i f_j / sum_E b f f; family weight = mean over
-        # its groups with a non-zero denominator (undirected sum over E = directed sum / 2)
+        # border cohesion: per group w_ij = b_ij f_i f_j / sum_E b f f; family weight = sum of
+        # gate_g w_g over its groups with a non-zero denominator / their number (the gate is
+        # absolute: not renormalised; undirected sum over E = directed sum / 2)
         self.cohw = {}
         for f in self.families:
-            W = np.zeros_like(self.dl); n = 0
+            W = np.zeros_like(self.dl); n = 0.0
             for k in self.fam_idx[f]:
                 w = self.dl * self.tshare[self.du, k] * self.tshare[self.dv, k]
                 Zk = w.sum() / 2
                 if Zk > 0:
-                    W += w / Zk; n += 1
+                    W += self.gate[k] * w / Zk; n += 1
             self.cohw[f] = W / n if n else W
         self.hiw = {}
         for f in self.families:
             gs = self.gstar[f][self.du]
             self.hiw[f] = np.where(gs >= 0, self.high[self.dv, np.maximum(gs, 0)], False).astype(float)
 
+        # out-edges of each unit (stable order = the order the full bincount sums in, so
+        # per-unit sums are bit-identical) and every per-edge weight the features sum over
+        # a unit's neighbours by district: border length, count, cohesion, high-neighbour
+        self.e_order = np.argsort(self.du, kind="stable")
+        self.e_ptr = np.searchsorted(self.du[self.e_order], np.arange(g.N + 1))
+        self.nbW = np.column_stack([self.dl, np.ones_like(self.dl)]
+                                   + [self.cohw[f] for f in self.families] + [self.hiw[f] for f in self.families])
+        self.nbcol = {"len": 0, "cnt": 1, **{f"coh_{f}": 2 + k for k, f in enumerate(self.families)},
+                      **{f"hi_{f}": 2 + len(self.families) + k for k, f in enumerate(self.families)}}
+
         # hinge weights c[g, m] = alpha^(m-1) for m <= N_g
         self.Nmax = int(self.Ng.max()) if G else 0
         m = np.arange(max(self.Nmax, 1))
         self.cw = np.where(m[None, :] < self.Ng[:, None], alpha ** m[None, :], 0.0)
         self.Z = {f: float(self.cw[ks].sum()) for f, ks in self.fam_idx.items()}
+        # groups that enter the hinge: N_g >= 1 (the others have zero weight)
+        self.fam_att = {f: [k for k in ks if self.Ng[k] >= 1] for f, ks in self.fam_idx.items()}
         self.radius = math.sqrt(g.area.sum() / p / math.pi)
+        # pair cohesion (pairs.py): opt-in, adds d_pair_<family> / pair_<family> columns
+        self.pair = bool(pair)
+        if self.pair:
+            from .pairs import build_pairs
+            self.pairs = build_pairs(g, self.groups, self.high, self.families, boost=pair_boost,
+                                     reach=pair_reach, gate=self.gate)
+        else:
+            self.pairs = None
+        # two-mode representation / cohesion (twomode.py): opt-in, adds d_tm_<family> / tm_<family>
+        if tm:
+            from .twomode import build_twomode
+            self.tm = build_twomode(g, self.groups, self.high, self.families, num_g, den_g, p,
+                                    self.gate, **(tm_kw or {}))
+        else:
+            self.tm = None
         self._names()
 
     # ------------------------------------------------------------------ names
@@ -195,7 +246,10 @@ class FlipFeatures:
                             + [f"{pre}_{c}" for c in comp]
                             + [f"{pre}_{f}_share_over_tau" for f in fam]
                             + [f"{pre}_{f}_in_topN" for f in fam])
-        B = {"dphi": ["d_population", "d_compactness"] + [f"d_{f}" for f in fam] + ["d_maxdev", "d_excess"] + [f"d_coh_{f}" for f in fam],
+        B = {"dphi": ["d_population", "d_compactness"] + [f"d_{f}" for f in fam] + ["d_maxdev", "d_excess"] + [f"d_coh_{f}" for f in fam]
+                     + ([f"d_pair_{f}" for f in fam] if self.pair else [])
+                     + ([f"d_tm_{f}" for f in fam] if self.tm is not None else [])
+                     + ["d_ppfloor"],
              "tract": ["pop_over_ideal", "log_income"] + [f"t_{c}" for c in comp] + [f"t_{n}" for n in ind]
                       + [f"t_{f}_share_over_tau" for f in fam],
              "src": dist("src"), "dst": dist("dst"),
@@ -216,7 +270,9 @@ class FlipFeatures:
         per = ["dev", "absdev", "pp", "log_income"] + comp
         SB = {"districts": [f"{st}_{c}" for c in per for st in ("mean", "std", "min", "max")],
               "family": sum([[f"{f}_frac_represented", f"{f}_mean_top_share_over_tau"] for f in fam], []),
-              "phi": ["population", "compactness"] + list(fam) + ["maxdev", "excess"] + [f"coh_{f}" for f in fam],
+              "phi": ["population", "compactness"] + list(fam) + ["maxdev", "excess"] + [f"coh_{f}" for f in fam]
+                     + ([f"pair_{f}" for f in fam] if self.pair else [])
+                     + ([f"tm_{f}" for f in fam] if self.tm is not None else []) + ["ppfloor"],
               "time": ["t_over_horizon"]}
         self.state_names, self.state_blocks, o = [], {}, 0
         for b, nm in SB.items():
@@ -225,7 +281,7 @@ class FlipFeatures:
 
     # ------------------------------------------------------------------ state
     def state(self, a):
-        return DistrictState(self.g, a, self.p, self.C, self.clusters)
+        return DistrictState(self.g, a, self.p, self.C, self.clusters, self.pairs)
 
     def actions(self, st):
         """All boundary flips (i, t), t != a[i] a district touching i; and a validity
@@ -245,8 +301,7 @@ class FlipFeatures:
         r_t0 = np.abs(P[t] / self.ideal - 1); r_t1 = np.abs((P[t] + pi) / self.ideal - 1)
         e = self.explore_tol
         ok_pop = ((r_s1 <= e) | (r_s1 < r_s0)) & ((r_t1 <= e) | (r_t1 < r_t0))
-        art = np.array([u in st.artic[d] for u, d in zip(i.tolist(), s.tolist())], bool)
-        return (st.size[s] > 1) & ~art & ok_pop
+        return (st.size[s] > 1) & ~st.is_art[i] & ok_pop
 
     # ------------------------------------------------------------------ objectives
     def _shares(self, S, num, den):
@@ -278,7 +333,7 @@ class FlipFeatures:
         sh = self._shares(S, self.ix_gnum, self.ix_gden).T            # (G, p)
         srt = -np.sort(-sh, axis=1)
         for f in self.families:
-            ks = self.fam_idx[f]
+            ks = self.fam_att[f]
             if not ks or self.Z[f] == 0:
                 out[f] = 0.0; continue
             v = srt[ks][:, :self.Nmax] if self.Nmax <= p else srt[ks]
@@ -286,15 +341,34 @@ class FlipFeatures:
         same = a[self.du] == a[self.dv]
         for f in self.families:
             out[f"coh_{f}"] = float(self.cohw[f][same].sum() / 2)
+        if self.pair:
+            from .pairs import cut_share
+            cs = cut_share(self.pairs, a)
+            for k, f in enumerate(self.families):
+                out[f"pair_{f}"] = -float(cs[k])
+        if self.tm is not None:
+            from .twomode import tm_phi
+            v = tm_phi(self.tm, a, sh, p)
+            for k, f in enumerate(self.families):
+                out[f"tm_{f}"] = float(v[k])
+        out["ppfloor"] = -float(self._ppfloor(self._pp(S[:, 1], per)).sum())
         return out
 
-    def _dphi(self, st, acts):
+    def _ppfloor(self, pp):
+        """Low-compactness penalty per district: 0 at PP >= pp_soft, 1 at pp_soft - pp_span, linear
+        (and still rising) below.  Defaults 0.10 / 0.05: PP 0.05-0.10 is discouraged, below 0.05
+        costs a full unit or more."""
+        return np.maximum(0.0, (self.pp_soft - pp) / self.pp_span)
+
+    def _dphi(self, st, acts, nb=None):
         i, t = acts[:, 0], acts[:, 1]; s = st.a[i]; A = len(acts)
+        nb = self._nb_rows(st, i) if nb is None else nb             # (A, p, K)
+        rows = np.arange(A)
         Ci = self.C[i]
         Ss, St = st.sums[s] - Ci, st.sums[t] + Ci
         # perimeters after the move
-        nb_len = self._nb(st, self.dl)
-        Ls, Lt = nb_len[i, s], nb_len[i, t]
+        nb_len = nb[:, :, self.nbcol["len"]]
+        Ls, Lt = nb_len[rows, s], nb_len[rows, t]
         Ps = st.perim[s] - self.g.perim[i] + 2 * Ls
         Pt = st.perim[t] + self.g.perim[i] - 2 * Lt
         r = st.sums[:, 0] / self.ideal - 1
@@ -304,8 +378,9 @@ class FlipFeatures:
         d_comp = (self._pp(Ss[:, 1], Ps) + self._pp(St[:, 1], Pt) - pp[s] - pp[t]) / self.p
         # max |r| after: max over untouched districts and the two new values
         absr = np.abs(r); top3 = np.argsort(-absr)[:3]
-        rest = np.array([max([absr[d] for d in top3 if d != a and d != b] or [0.0])
-                         for a, b in zip(s.tolist(), t.tolist())])
+        ok = (top3[None] != s[:, None]) & (top3[None] != t[:, None])
+        rest = np.where(ok, absr[top3][None], -np.inf).max(axis=1)
+        rest = np.where(np.isfinite(rest), rest, 0.0)
         d_max = np.maximum(rest, np.maximum(np.abs(rs1), np.abs(rt1))) - absr.max()
         out = [d_pop, d_comp]
         sh = self._shares(st.sums, self.ix_gnum, self.ix_gden).T      # (G, p)
@@ -313,7 +388,7 @@ class FlipFeatures:
         sht = self._shares(St, self.ix_gnum, self.ix_gden)
         K = min(self.Nmax + 2, self.p)
         for f in self.families:
-            ks = self.fam_idx[f]
+            ks = self.fam_att[f]
             if not ks or self.Z[f] == 0:
                 out.append(np.zeros(A)); continue
             cur = -np.sort(-sh[ks], axis=1)[:, :self.Nmax]
@@ -331,18 +406,44 @@ class FlipFeatures:
         ex = lambda x: np.maximum(np.abs(x) - self.tol, 0.0)
         out.append(-(ex(rs1) + ex(rt1) - ex(r[s]) - ex(r[t])))
         for f in self.families:                     # edges to t become internal, edges to s cut
-            nb = self._nb(st, self.cohw[f])
-            out.append(nb[i, t] - nb[i, s])
-        return np.column_stack(out), dict(Ss=Ss, St=St, rs1=rs1, rt1=rt1, Ls=Ls, Lt=Lt, sh=sh, nb_len=nb_len)
+            c = nb[:, :, self.nbcol[f"coh_{f}"]]
+            out.append(c[rows, t] - c[rows, s])
+        if self.pair:                               # pairs to s become cut, pairs to t uncut
+            Qi = st.Q[i]                                               # (A, p, F)
+            for k in range(len(self.families)):
+                out.append(Qi[rows, t, k] - Qi[rows, s, k])
+        if self.tm is not None:                     # shares of s and t, and i's cohesion pieces
+            from .twomode import tm_dphi
+            Dm = tm_dphi(self.tm, st.a, acts, sh, shs, sht, self.p)
+            for k in range(len(self.families)):
+                out.append(Dm[:, k])
+        h = self._ppfloor                           # only districts s and t change shape
+        out.append(-(h(self._pp(Ss[:, 1], Ps)) + h(self._pp(St[:, 1], Pt)) - h(pp[s]) - h(pp[t])))
+        return np.column_stack(out), dict(Ss=Ss, St=St, rs1=rs1, rt1=rt1, Ls=Ls, Lt=Lt, sh=sh, nb=nb)
 
     def _nb(self, st, w):
         """(N, p): sum over i's neighbours v in district d of w(i -> v)."""
         return np.bincount(self.du * self.p + st.a[self.dv], w, self.g.N * self.p).reshape(self.g.N, self.p)
 
+    def _nb_rows(self, st, i):
+        """(len(i), p, K): for each listed unit, the sums over its neighbours in each
+        district of every column of self.nbW (= _nb rows, computed only for the units
+        that have a candidate flip, all weights at once)."""
+        U, inv = np.unique(i, return_inverse=True)
+        lo, hi = self.e_ptr[U], self.e_ptr[U + 1]; n = hi - lo
+        tot = int(n.sum())
+        pos = np.arange(tot) - np.repeat(np.cumsum(n) - n, n) + np.repeat(lo, n)
+        e = self.e_order[pos]
+        key = np.repeat(np.arange(len(U)), n) * self.p + st.a[self.dv[e]]
+        W = self.nbW[e]; m = len(U) * self.p
+        R = np.stack([np.bincount(key, W[:, k], m) for k in range(W.shape[1])], axis=1)
+        return R.reshape(len(U), self.p, -1)[inv]
+
     # ------------------------------------------------------------------ features
     def features(self, st, acts):
         i, t = acts[:, 0], acts[:, 1]; s = st.a[i]; A = len(acts); p = self.p
-        dphi, aux = self._dphi(st, acts)
+        nb = self._nb_rows(st, i); rows = np.arange(A)
+        dphi, aux = self._dphi(st, acts, nb)
         cols = [dphi]
 
         # tract block
@@ -370,14 +471,14 @@ class FlipFeatures:
             cols.append(np.column_stack([r[d], np.abs(r_after), pp[d], inc[d], comp[d]] + fr + top))
 
         # local geography
-        nb_cnt = self._nb(st, np.ones_like(self.dl))
-        nb_len = aux["nb_len"]
+        nb_cnt = nb[:, :, self.nbcol["cnt"]]
+        nb_len = nb[:, :, self.nbcol["len"]]
         per = np.maximum(self.g.perim[i], 1e-12)
         cen = S[:, 2:4] / np.maximum(S[:, :1], 1e-12)
         xy = self.g.xy[i]
         cols.append(np.column_stack([
-            self.deg[i], nb_cnt[i, s], nb_cnt[i, t], (nb_cnt[i] > 0).sum(axis=1),
-            nb_len[i, s] / per, nb_len[i, t] / per, self.outer[i] / per,
+            self.deg[i], nb_cnt[rows, s], nb_cnt[rows, t], (nb_cnt > 0).sum(axis=1),
+            nb_len[rows, s] / per, nb_len[rows, t] / per, self.outer[i] / per,
             np.linalg.norm(xy - cen[s], axis=1) / self.radius,
             np.linalg.norm(xy - cen[t], axis=1) / self.radius]))
 
@@ -385,19 +486,19 @@ class FlipFeatures:
         comm, cons = [], []
         for f in self.families:
             gs = self.gstar[f][i]; k = np.maximum(gs, 0); has = gs >= 0
-            hn = self._nb(st, self.hiw[f])
-            nh = np.maximum(hn[i].sum(axis=1), 1e-12)
+            hn = nb[:, :, self.nbcol[f"hi_{f}"]]
+            nh = np.maximum(hn.sum(axis=1), 1e-12)
             is_high = has & self.high[i, k]
             cl = np.where(is_high, self.cl_of[i, k], -1); c = np.maximum(cl, 0)
             ctot = np.maximum(st.cpop[c].sum(axis=1), 1e-12)
             on = cl >= 0
-            comm += [is_high.astype(float), hn[i, s] / nh * (hn[i].sum(axis=1) > 0),
-                     hn[i, t] / nh * (hn[i].sum(axis=1) > 0),
+            comm += [is_high.astype(float), hn[rows, s] / nh * (hn.sum(axis=1) > 0),
+                     hn[rows, t] / nh * (hn.sum(axis=1) > 0),
                      np.where(on, st.cpop[c, s] / ctot, 0.0), np.where(on, st.cpop[c, t] / ctot, 0.0),
                      np.where(on, st.cpop[c].sum(axis=1) / self.ideal, 0.0)]
             span = -(st.ccount[c, s] == 1).astype(float) + (st.ccount[c, t] == 0).astype(float)
             cons.append(np.where(on, span, 0.0))
-        art = np.array([u in st.artic[d] for u, d in zip(i.tolist(), s.tolist())], float)
+        art = st.is_art[i].astype(float)
         cons += [self.tol - np.abs(aux["rs1"]), self.tol - np.abs(aux["rt1"]), art]
         cols.append(np.column_stack(comm)); cols.append(np.column_stack(cons))
         X = np.column_stack(cols)

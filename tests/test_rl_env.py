@@ -83,6 +83,30 @@ def test_islands_are_bridged():
     assert len(seen) == g.N
 
 
+def test_water_tracts_dropped_then_bridged():
+    from redistricting.states import water_tracts, water_for_maps
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        gk, p, _ = load_state("IL", "congress", water="keep")
+        g, _, _ = load_state("IL", "congress")
+    w = water_tracts(gk)
+    assert len(w) >= 2 and g.water == "drop" and sorted(g.water_dropped) == sorted(gk.gid[i] for i in w)
+    assert g.N == gk.N - len(w) and len(water_tracts(g)) == 0
+    assert "17031990000" not in g.idx                      # Lake Michigan (Cook)
+    assert g.pop.sum() == gk.pop.sum()
+    seen = {0}; st = [0]                                   # still one connected graph
+    while st:
+        x = st.pop()
+        for y in g.nbr[x]:
+            if y not in seen:
+                seen.add(y); st.append(y)
+    assert len(seen) == g.N
+    # a shore tract's border with the lake is now outer perimeter: perimeters are kept
+    i = gk.idx["17031990000"]; shore = gk.gid[gk.nbr[i][0]]
+    assert g.perim[g.idx[shore]] == gk.perim[gk.idx[shore]]
+    assert water_for_maps("IL", "congress", g.N) == "drop" and water_for_maps("IL", "congress", gk.N) == "keep"
+
+
 def test_explore_band(env):
     e = RedistrictingEnv("IA", "congress", pool=env.pool, explore_tol=0.05, horizon=400)
     assert e.tol == 0.01 and e.explore_tol == 0.05 and e.weights.get("excess") == 1.0

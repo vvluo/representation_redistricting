@@ -1,7 +1,11 @@
 """ctypes bridge to the C++ ZDD builder (cpp/zdd_build.cpp).
 
 The shared library is compiled on first use (or when the source is newer) with the
-system C++ compiler:  c++ -O3 -std=c++17 -shared -fPIC.  Set $CXX to override.
+system C++ compiler:  c++ -O3 -std=c++17 -shared -fPIC.  Set $CXX to override.  On Linux
+the C++ runtime is linked statically (-static-libstdc++ -static-libgcc): on clusters the
+compiler found on PATH is often newer than the system /lib64/libstdc++.so.6 that Python
+loads, and the library would fail with "GLIBCXX_... not found".  A library that fails to
+load is rebuilt once.
     python -m redistricting.enumerate._cpp      # compile now and report
 """
 import ctypes, os, shutil, subprocess, sys
@@ -21,6 +25,8 @@ def compile_lib(verbose=False):
     if not cxx:
         raise RuntimeError("no C++ compiler found; set $CXX or use backend='python'")
     cmd = [cxx, "-O3", "-std=c++17", "-shared", "-fPIC", "-o", str(LIB), str(SRC)]
+    if sys.platform.startswith("linux"):
+        cmd[1:1] = ["-static-libstdc++", "-static-libgcc"]
     if verbose:
         print(" ".join(cmd))
     subprocess.run(cmd, check=True)
@@ -31,7 +37,11 @@ def lib():
     if _lib is None:
         if not LIB.exists() or LIB.stat().st_mtime < SRC.stat().st_mtime:
             compile_lib()
-        L = ctypes.CDLL(str(LIB))
+        try:
+            L = ctypes.CDLL(str(LIB))
+        except OSError:                   # stale build from another compiler / machine
+            LIB.unlink(missing_ok=True); compile_lib()
+            L = ctypes.CDLL(str(LIB))
         L.zdd_build.restype = ctypes.c_void_p
         L.zdd_build.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.POINTER(ctypes.c_int),
                                 ctypes.POINTER(ctypes.c_int), ctypes.c_int,

@@ -1,0 +1,46 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\pagestyle{empty}
+\begin{document}
+\noindent\textbf{Top move vs.\ sampled rollouts}\hfill{\small 29 Nov 2026}
+\smallskip
+
+\noindent A trained policy scores every legal flip $a$ in state $s$ (map $z$): PPO and SAC give probabilities
+$\pi(a\mid s)=\mathrm{softmax}_a\, \ell(s,a)$, DDQN gives $Q(s,a)$. An evaluation rollout starts from a held-out map
+$z_0$, makes $H$ moves ($H=400$), and reports the best \emph{valid} map visited
+($\max_d |\text{dev}_d|\le 1\%$, every $\mathrm{PP}_d\ge 0.05$); moves may wander inside the 3\% exploration band.
+\begin{itemize}\itemsep1pt
+  \item \textbf{Top move} (\texttt{agent}): $a_t=\arg\max_a \pi(a\mid s_t)$ (or $\arg\max_a Q$). Deterministic; tests whether the
+        policy's single preferred move is a good one. One rollout per start.
+  \item \textbf{Sampled} (\texttt{agent\_sample}): $a_t\sim\pi(\cdot\mid s_t)$. Stochastic; the policy proposes moves, and the
+        best-so-far record turns the rollout into a search. DDQN has no sampled form (its exploration is $\varepsilon$-random,
+        not learned).
+  \item \textbf{Greedy}: $a_t=\arg\max_a r(s_t,a)$, the immediate reward; stops improving at a local optimum.
+  \item \textbf{Polish}: greedy run from a rollout's best map to convergence (no improving move left), for any of the above.
+\end{itemize}
+\textbf{Why they differ.} A softmax policy spreads probability over many good moves, so its argmax can be a weak guide
+(SAC's top move gets worse with training at $\gamma=0.9$), while sampling explores around the ridge and keeps the best
+point. Sampled results therefore mix two things: what the policy learned, and the value of a noisy search.
+
+\smallskip
+\noindent\textbf{GA, probe7 (PPO) and probe8 (SAC), after polish; vs.\ greedy run to convergence on the same 16 starts.}
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+ & beats greedy & extra objective gain & community split $F$ vs.\ greedy \\
+\midrule
+PPO sampled & 92--100\% & +13--24\% & $-0.003$ to $-0.007$ \\
+PPO top move & 65--85\% & +3--5.5\% & $-0.001$ to $-0.003$ \\
+SAC sampled / top move & 75--100\% / 60--81\% & +9--15\% / +2--4.5\% & $-0.001$ to $-0.003$ / $\approx 0$ \\
+random start + greedy & 10--24\% & $-8$ to $-16$\% & $+0.004$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Search vs.\ learning (GA, 30 Nov).} A reward-weighted random walker ($a_t \propto e^{r/(T\,\mathrm{sd}\,r)}$, no
+learning, same $H$ and best-so-far rule) separates the two sources. At $T=0.1$ (near-greedy) it nearly matches PPO sampled on
+the objective: gain $\div$ converged greedy 1.13--1.16 vs.\ 1.17--1.20 at $H=400$, 1.33--1.38 vs.\ 1.36--1.41 at $H=1600$
+(PPO 16k, unpolished); PPO wins on $J$ for 48--81\% of starts. PPO's maps split the submitted communities less
+(lower $F$ on 73--79\% of starts, by 0.002--0.005), which the reward never sees. Longer rollouts help both
+(+0.2 from 400 to 1600 moves); PPO trained to 64k explores less and plateaus lower (1.20--1.25 at 1600). TX pending (ORCD).
+\end{document}

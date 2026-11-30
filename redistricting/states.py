@@ -22,15 +22,21 @@ Units      tracts.  A state-house map needs enough tracts per district for the
 Data       built on first use by redistricting.prep from the TIGER tract shapefile and
            the tract master (paths from REDISTRICTING_TIGER / REDISTRICTING_MASTER, or
            ../TIGER and ../extracted/tract_master.csv next to the repo), into
-           data/states/ (git-ignored; existing files in data/ are never overwritten).  Tract graphs
-           with islands (HI, CA's Channel Islands, ...) are bridged: each extra
-           component is joined to its nearest unit by a zero-length border, so plans
-           can be contiguous.
+           data/states/ (git-ignored; existing files in data/ are never overwritten).
+
+Water      water-only tracts (no people and no land: the Census 99xxxx lake, bay and
+           coastal tracts, 320 nationally) are dropped by default (water="drop"), so
+           they neither link districts across water nor add lake area to Polsby-Popper;
+           a shore tract's border with the water becomes outer perimeter.  The graph is
+           then bridged: islands (HI, CA's Channel Islands, ...) and land the water
+           tracts used to link are each joined to their nearest unit by a zero-length
+           border, so plans can be contiguous.  water="keep" loads the old graph (runs
+           made before 2026-11-29); water_for_maps() picks the setting from a saved map.
 
     python -m redistricting.states build IA          # write data/IA_{tract,county}_*
     python -m redistricting.states list
 """
-import argparse, math, os, warnings
+import argparse, functools, math, os, warnings
 from pathlib import Path
 import numpy as np
 from . import config
@@ -96,7 +102,8 @@ def build(abbr, acs=None, data_dir=None):
     if not cands:
         raise FileNotFoundError(f"no TIGER tract shapefile for {abbr} under {tiger}")
     shp = cands[-1] / cands[-1].name
-    T, TB, C, CB = build_units(str(shp), fips, str(master), acs)
+    pop2020 = Path(os.environ.get("REDISTRICTING_POP2020", master.parent / "acs_api" / "US_2020_P5.csv"))
+    T, TB, C, CB = build_units(str(shp), fips, str(master), acs, pop2020 if pop2020.exists() else None)
     out = Path(data_dir) if data_dir else config.data_dir()
     out.mkdir(parents=True, exist_ok=True)
     T.to_csv(out / f"{abbr}_tract_features.csv", index=False)
@@ -149,8 +156,17 @@ def _unit_dir(abbr, data_dir=None):
     return None
 
 
-def load_state(abbr, level="congress", p=None, tol=None, data_dir=None, build_missing=True):
-    """(Geo, p, tol) for a state at a level; builds the unit files if missing."""
+def water_tracts(g):
+    """Indices of water-only units: no people and no land."""
+    return np.flatnonzero((g.pop <= 0) & (g.col("area_land_km2") <= 0))
+
+
+def load_state(abbr, level="congress", p=None, tol=None, data_dir=None, build_missing=True,
+               water="drop"):
+    """(Geo, p, tol) for a state at a level; builds the unit files if missing.
+    water="drop" removes water-only tracts before bridging, "keep" leaves them in."""
+    if water not in ("drop", "keep"):
+        raise ValueError(f"water must be 'drop' or 'keep', not {water!r}")
     abbr = abbr.upper()
     if abbr not in PRESETS:
         raise ValueError(f"unknown state {abbr!r}")
@@ -164,6 +180,13 @@ def load_state(abbr, level="congress", p=None, tol=None, data_dir=None, build_mi
             raise FileNotFoundError(f"{abbr} unit files with group counts not found")
         d = build(abbr, data_dir=Path(data_dir) if data_dir else config.data_dir() / "states")
     g = Geo.load(f"{abbr}_tract", D=p, data_dir=d)
+    dropped = []
+    if water == "drop":
+        w = water_tracts(g)
+        if len(w):
+            dropped = [g.gid[i] for i in w]
+            g = g.subset(np.setdiff1d(np.arange(g.N), w))
+    g.water, g.water_dropped = water, dropped
     g.bridges = bridge(g)
     if g.bridges:
         warnings.warn(f"{abbr}: joined {len(g.bridges)} island component(s) by zero-length borders")
@@ -174,6 +197,18 @@ def load_state(abbr, level="congress", p=None, tol=None, data_dir=None, build_mi
         warnings.warn(f"{abbr} {level}: only {per:.1f} populated tracts per district; the "
                       f"{tol:.0%} tolerance may be unreachable (block groups planned)")
     return g, p, tol
+
+
+@functools.lru_cache(maxsize=None)
+def water_for_maps(abbr, level, n_units, data_dir=None):
+    """The water setting a saved map of `n_units` tracts was drawn under."""
+    for w in ("drop", "keep"):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            g, _, _ = load_state(abbr, level, data_dir=data_dir, water=w)
+        if g.N == n_units:
+            return w
+    raise ValueError(f"{abbr} {level}: no tract graph has {n_units} units")
 
 
 def main():

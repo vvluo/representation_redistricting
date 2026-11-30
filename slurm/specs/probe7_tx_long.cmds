@@ -1,0 +1,12 @@
+-m experiments.long_rollout $REDISTRICTING_SWEEPS/probe7 --state TX --match _ppo_explore0.03_s1_ --gamma 0.3 --horizon 1600 --samples 3 --coi-tag _representable --suffix _ppo1
+-m experiments.long_rollout $REDISTRICTING_SWEEPS/probe7 --state TX --match _ppo_explore0.03_s2_ --gamma 0.3 --horizon 1600 --samples 3 --coi-tag _representable --suffix _ppo2
+-m experiments.long_rollout $REDISTRICTING_SWEEPS/probe7 --state TX --match _ppo_explore0.03_s3_ --gamma 0.3 --horizon 1600 --samples 3 --coi-tag _representable --suffix _ppo3
+-m experiments.long_rollout $REDISTRICTING_SWEEPS/probe7 --state TX --match _ppo_explore0.03_s1_ --gamma 0.3 --steps 65536 --walker --temps 0.1 --horizon 1600 --samples 3 --coi-tag _representable --suffix _walk1_T0.1
+-m experiments.long_rollout $REDISTRICTING_SWEEPS/probe7 --state TX --match _ppo_explore0.03_s1_ --gamma 0.3 --steps 65536 --walker --temps 0.3 --horizon 1600 --samples 3 --coi-tag _representable --suffix _walk1_T0.3
+-m experiments.long_rollout $REDISTRICTING_SWEEPS/probe7 --state TX --match _ppo_explore0.03_s1_ --gamma 0.3 --steps 65536 --walker --temps 1 --horizon 1600 --samples 3 --coi-tag _representable --suffix _walk1_T1
+-m experiments.long_rollout $REDISTRICTING_SWEEPS/probe7 --state TX --match _ppo_explore0.03_s2_ --gamma 0.3 --steps 65536 --walker --temps 0.1 --horizon 1600 --samples 3 --coi-tag _representable --suffix _walk2_T0.1
+-m experiments.long_rollout $REDISTRICTING_SWEEPS/probe7 --state TX --match _ppo_explore0.03_s2_ --gamma 0.3 --steps 65536 --walker --temps 0.3 --horizon 1600 --samples 3 --coi-tag _representable --suffix _walk2_T0.3
+-m experiments.long_rollout $REDISTRICTING_SWEEPS/probe7 --state TX --match _ppo_explore0.03_s2_ --gamma 0.3 --steps 65536 --walker --temps 1 --horizon 1600 --samples 3 --coi-tag _representable --suffix _walk2_T1
+-m experiments.long_rollout $REDISTRICTING_SWEEPS/probe7 --state TX --match _ppo_explore0.03_s3_ --gamma 0.3 --steps 65536 --walker --temps 0.1 --horizon 1600 --samples 3 --coi-tag _representable --suffix _walk3_T0.1
+-m experiments.long_rollout $REDISTRICTING_SWEEPS/probe7 --state TX --match _ppo_explore0.03_s3_ --gamma 0.3 --steps 65536 --walker --temps 0.3 --horizon 1600 --samples 3 --coi-tag _representable --suffix _walk3_T0.3
+-m experiments.long_rollout $REDISTRICTING_SWEEPS/probe7 --state TX --match _ppo_explore0.03_s3_ --gamma 0.3 --steps 65536 --walker --temps 1 --horizon 1600 --samples 3 --coi-tag _representable --suffix _walk3_T1

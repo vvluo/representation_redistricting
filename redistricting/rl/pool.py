@@ -8,6 +8,12 @@ not get there in the step budget are dropped.  Strategies are mixed so resets va
 in shape, and none is optimised for any objective beyond population.
 
     P = build_pool(F, n=50, seed=0)          # (n, N) int array, plus the strategy names
+
+build_recom_pool (strategy "recom") instead samples plans from ReCom chains whose population
+band is the final tolerance, so every plan is valid by construction, and keeps only plans whose
+least compact district has Polsby-Popper >= pp_min.  Its starts are draws from the same kind of
+distribution the evaluation compares maps against, and they avoid the ragged edges the flip
+repair leaves; for big states it is also much faster.
 """
 import random
 import numpy as np
@@ -38,6 +44,56 @@ def pop_repair(F, st, rng, max_steps=None):
         k = cand[rng.integers(len(cand))]
         st.apply(int(acts[k, 0]), int(acts[k, 1]))
     return bool(np.abs(st.sums[:, 0] / F.ideal - 1).max() <= F.tol)
+
+
+def district_pp(F, a):
+    """Polsby-Popper of every district of assignment a."""
+    st = F.state(np.asarray(a))
+    return F._pp(st.sums[:, 1], st.perim)
+
+
+RECOM_POOL_VERSION = 2      # in the cache name; v1 (burn 40 p, 4 chains) stayed too close to its seed maps
+
+
+def build_recom_pool(F, n=50, seed=0, chains=8, n_seeds=4, burn=None, thin=None, pp_min=0.05,
+                     max_steps=None, verbose=False):
+    """n plans from `chains` ReCom chains (redistricting.mcmc.recom) at the final tolerance.
+    Chains start from n_seeds seed maps (build_pool; chain c from seed c mod n_seeds, each with
+    its own random stream), drop `burn` steps, then offer every `thin`-th plan; a plan is kept
+    if it is new and its least compact district has PP >= pp_min.  Defaults scale with the
+    number of districts p: burn = max(2000, 200 p), thin = max(20, 5 p).  The long burn-in
+    matters: with 40 p, GA chains still carried their seed map's character (community-split
+    medians 0.15-0.24 by chain against 0.195 for the long-run ReCom ensemble)."""
+    from ..mcmc.recom import ReComChain
+    p = F.p
+    burn = burn or max(2000, 200 * p); thin = thin or max(20, 5 * p)
+    per = -(-n // chains)
+    max_steps = max_steps or burn + 20 * per * thin
+    seeds, _ = build_pool(F, n=min(n_seeds, chains), seed=seed)
+    out, seen = [], set()
+    for c in range(chains):
+        ch = ReComChain(F.g, seeds[c % len(seeds)], p, F.tol, seed * 1000 + c)
+        kept = 0
+        for step in range(1, max_steps + 1):
+            ch.step()
+            if step <= burn or (step - burn) % thin:
+                continue
+            a = np.array(ch.a, dtype=np.int64)
+            key = a.tobytes()
+            if key in seen or np.abs(np.bincount(a, F.g.pop, p) / F.ideal - 1).max() > F.tol + 1e-12:
+                continue
+            if pp_min and district_pp(F, a).min() < pp_min:
+                continue
+            seen.add(key); out.append(a); kept += 1
+            if kept >= per or len(out) >= n:
+                break
+        if verbose:
+            print(f"chain {c}: {kept} plans in {step} steps ({ch.accepted} accepted)", flush=True)
+        if len(out) >= n:
+            break
+    if not out:
+        raise RuntimeError(f"no ReCom plan met pp_min={pp_min}")
+    return np.array(out[:n]), ["recom"] * min(n, len(out))
 
 
 def build_pool(F, n=50, seed=0, max_tries=None, strategies=STRATEGIES, strict=True, verbose=False):

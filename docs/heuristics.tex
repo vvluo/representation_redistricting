@@ -1,0 +1,222 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{Group-preservation heuristics: definitions}
+\author{representation\_redistricting \quad (as of 29 Nov 2026)}
+\date{}
+\begin{document}
+{\Large\bfseries Reward terms and group-preservation heuristics}\hfill{\small as of 29 Nov 2026}
+\vspace{-0.6em}
+
+\subsection*{Shared notation}
+Tracts $i$, districts $d \in \{1,\dots,p\}$, map $z$ with $z_i$ the district of tract $i$; ideal district
+population $\bar P = \sum_i \mathrm{pop}_i / p$. A group $g$ is a count pair $(n_{gi}, m_{gi})$ (e.g.\ Black CVAP /
+CVAP), with tract share $f_{gi} = n_{gi}/m_{gi}$ and district share
+\[
+  s_g(d) = \frac{\sum_{i: z_i = d} n_{gi}}{\sum_{i: z_i = d} m_{gi}} .
+\]
+\begin{itemize}
+  \item \textbf{Threshold} $\tau_g$: the US tract mean $+\,1$ SD of $f_g$.
+  \item \textbf{High tracts} $H_g = \{ i : f_{gi} \ge \tau_g,\ \mathrm{pop}_i > 0\}$.
+  \item \textbf{Attainable districts} $N_g$: districts a greedy carver can bring to $s_g \ge \tau_g$ at once.
+  \item Groups belong to families (poverty, ethnicity, industry, \dots); each heuristic has one $\phi$ per family.
+\end{itemize}
+
+\subsection*{Base terms and constraints}
+With $\mathrm{pop}_d = \sum_{i: z_i = d} \mathrm{pop}_i$, the relative deviation of district $d$ is $r_d = \mathrm{pop}_d / \bar P - 1$.
+\[
+  \phi^{\mathrm{pop}} = -\sum_d r_d^2,
+  \qquad
+  \phi^{\mathrm{excess}} = -\sum_d \max\bigl(0,\ |r_d| - \mathrm{tol}\bigr),
+  \qquad
+  \phi^{\mathrm{maxdev}} = \max_d |r_d| .
+\]
+\begin{itemize}
+  \item \textbf{Population uniformity} ($\phi^{\mathrm{pop}}$, \texttt{population}) is a smooth pull toward equal populations.
+  \item \textbf{Excess} (\texttt{excess}) is zero on valid maps; it measures how far districts sit outside the final tolerance
+        ($\mathrm{tol} = 1\%$ for congress).
+  \item \textbf{Max deviation} is a feature; it can be weighted but is not used in probe5.
+\end{itemize}
+With district area $A_d = \sum_{i: z_i = d} A_i$ and perimeter
+$\mathrm{per}_d = \sum_{i: z_i = d} \mathrm{per}_i - 2 \sum_{(i,j)\in E,\ z_i = z_j = d} b_{ij}$ (outer boundary only),
+\[
+  \phi^{\mathrm{compact}} = \frac1p \sum_d \mathrm{PP}_d,
+  \qquad
+  \mathrm{PP}_d = \frac{4\pi A_d}{\mathrm{per}_d^2}\ \in (0, 1] \qquad (\text{Polsby--Popper}; 1 = \text{circle}).
+\]
+\textbf{The tract graph} (29 Nov): water-only tracts (no people, no land; lakes, bays, coastal water) are removed,
+so they add no area to $A_d$, a shore tract's border with the water counts toward $\mathrm{per}_d$, and districts
+cannot connect across water through them. Land that is then disconnected (islands) is joined to its nearest tract by a
+zero-length border ($b_{ij} = 0$), which counts for contiguity only.
+
+\textbf{Low-compactness penalty} (\texttt{ppfloor}, added 29 Nov): only badly shaped districts count,
+\[
+  \phi^{\mathrm{ppfloor}} = -\sum_d \max\Bigl(0,\ \frac{0.10 - \mathrm{PP}_d}{0.05}\Bigr)
+  \qquad (0 \text{ at } \mathrm{PP} \ge 0.10,\ 1 \text{ at } 0.05,\ 2 \text{ at } 0).
+\]
+With \texttt{valid-pp-min} $= 0.05$, a map also needs every $\mathrm{PP}_d \ge 0.05$ to count as valid (and so to be reported as
+``best''). ReCom starter pools (\texttt{pool-strategy recom}) keep only plans with every $\mathrm{PP}_d \ge 0.05$.
+
+\textbf{Constraints (action mask, not reward).} A move flips one boundary tract $i$ to a neighbouring district $t$. It is legal
+only if the source district stays non-empty and connected (hard contiguity), and no district moves outside the exploration
+band $\mathrm{explore\_tol}$ (3\% in probe5), or further outside it. A map is \emph{valid} when $\max_d |r_d| \le \mathrm{tol}$;
+episodes report the best valid map visited.
+
+\textbf{Reward.} $r(s,a) = \sum_k w_k\, \Delta\phi_k(s,a)$, so an episode's return is $J(\text{final}) - J(\text{start})$ with
+$J = \sum_k w_k \phi_k$. With normalised weights, $w_k = \omega_k / \sigma_k$, where $\omega_k$ is the spec weight (e.g.\
+compactness 2, excess 10, poverty 8, ethnicity 1) and $\sigma_k$ is the SD of $\Delta\phi_k$ over legal moves on a 1{,}500-step random
+walk. For gated terms (H2--H4), $\sigma_k$ is measured on an \emph{ungated} copy of the env, so the gate's scaling survives
+normalisation. (Fixed 29 Nov; probe5 ran before the fix, so its gated poverty terms ran at full strength.)
+
+\paragraph{Dissimilarity gate} (used by H2, H3, H4). The Duncan dissimilarity over \emph{all} tracts, with
+$o_{gi} = m_{gi} - n_{gi}$, $G_g = \sum_i n_{gi}$ and $O_g = \sum_i o_{gi}$, is
+\[
+  D_g = \tfrac12 \sum_i \Bigl| \frac{n_{gi}}{G_g} - \frac{o_{gi}}{O_g} \Bigr| ,
+  \qquad
+  \gamma_g = \clip\!\Bigl(\frac{D_g - 0.25}{0.50 - 0.25},\, 0,\, 1\Bigr).
+\]
+$\gamma_g = 0$ marks a diffuse condition (its high tracts are a data target, not a community), and $\gamma_g = 1$ a
+geographically distinct group. The gate is \emph{absolute}: family terms divide by the number of groups, not by
+$\sum \gamma_g$, so a family of diffuse groups keeps only that fraction of its weight.
+
+\textbf{Where the gate enters.} It multiplies each group's contribution inside the family term:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+term & gated quantity & normaliser \\
+\midrule
+H1 \texttt{<family>} & --- (not gated) & $Z_f$ \\
+H2 \texttt{coh\_} & $\gamma_g\, C_g(z)$ & $n_f$ = groups with a nonzero denominator \\
+H3 \texttt{pair\_} & $\gamma_g\, L_g(z)$ & $n_f$ = groups with any pair \\
+H4 \texttt{tm\_} & $\gamma_g\, M_g^{\beta} L_g$ & $\sum_{g\in f} M_g^{\beta}$ (ungated) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Example:} GA poverty ($D = 0.35$, $\gamma = 0.41$) is alone in its family, so $\phi^{\mathrm{coh}}_{\mathrm{poverty}} = 0.41\,C_{\mathrm{poverty}}$
+and can never exceed $0.41$. In GA ethnicity, Black and Asian ($\gamma = 1$) count fully and Hispanic ($\gamma = 0.56$) counts at 56\%,
+each divided by the 3 groups with pairs.
+
+\subsection*{H1. Threshold (quota) term \quad \texttt{<family>}}
+\[
+  \phi_f = -\frac{1}{Z_f} \sum_{g \in f} \sum_{m=1}^{N_g} \alpha^{m-1}
+  \max\!\Bigl(0,\ 1 - \frac{s_g^{(m)}}{\tau_g}\Bigr),
+  \qquad Z_f = \sum_{g\in f}\sum_{m=1}^{N_g}\alpha^{m-1},
+\]
+where $s_g^{(m)}$ is the $m$-th largest district share of $g$ and $\alpha = 0.25$. $\phi_f$ lies in $[-1, 0]$.
+\begin{itemize}
+  \item Only groups with $N_g \ge 1$ enter.
+  \item Losing a group's only represented district costs $1$; losing the $m$-th costs $\alpha^{m-1}$.
+  \item \textbf{Gate:} none; it is about representation, not geography.
+\end{itemize}
+
+\subsection*{H2. Boundary cohesion \quad \texttt{coh\_<family>}}
+With $b_{ij}$ the shared border length of adjacent tracts $(i,j) \in E$,
+\[
+  C_g(z) = \frac{\sum_{(i,j)\in E} b_{ij} f_{gi} f_{gj}\, \1[z_i = z_j]}{\sum_{(i,j)\in E} b_{ij} f_{gi} f_{gj}},
+  \qquad
+  \phi^{\mathrm{coh}}_f = \frac{1}{n_f} \sum_{g\in f} \gamma_g\, C_g(z),
+\]
+where $n_f$ is the number of groups in $f$ with a nonzero denominator.
+\begin{itemize}
+  \item $C_g = 1$ when no border between $g$'s tracts is cut.
+  \item Every tract counts, weighted by its share; there is no high-tract cutoff.
+  \item \textbf{Gate:} $\gamma_g$ multiplies $C_g$, so a diffuse group ($\gamma_g = 0$) contributes nothing; $n_f$ is not reduced.
+\end{itemize}
+
+\subsection*{H3. Pair affinity \quad \texttt{pair\_<family>}}
+Pairs are formed within $H_g$. Each tract has width $r_i = \sqrt{A_i}$ and perimeter $P_i$; $d_{ij}$ is the distance
+between interior points.
+\[
+  s_{ij} = \sqrt{r_i r_j}, \qquad
+  \mathrm{gap}_{ij} = \max\!\bigl(0,\ d_{ij} - \tfrac{r_i + r_j}{2}\bigr),
+\]
+\[
+  w_{ij} =
+  \begin{cases}
+    b_{ij} / \min(P_i, P_j) + c & \text{adjacent} \\[2pt]
+    \bigl(s_{ij} / (s_{ij} + \mathrm{gap}_{ij})\bigr)^2 & \text{if } \mathrm{gap}_{ij} \le (k-1)\, s_{ij} \\[2pt]
+    0 & \text{otherwise}
+  \end{cases}
+  \qquad c = 0.7,\ k = 5.
+\]
+\[
+  L_g(z) = \frac{1}{|H_g|} \sum_{i<j} w_{ij}\, \1[z_i \ne z_j],
+  \qquad
+  \phi^{\mathrm{pair}}_f = -\frac{1}{n_f} \sum_{g\in f} \gamma_g\, L_g(z),
+\]
+where $n_f$ is the number of groups in $f$ with any pair.
+\begin{itemize}
+  \item The gap ruler is the geometric mean of the two tract widths, so allowed gaps grow with tract size.
+  \item Far-apart tracts are never paired.
+  \item Dividing by $|H_g|$ makes $L_g$ a cut weight per high tract.
+  \item \textbf{Gate:} $\gamma_g$ multiplies $L_g$; pairs of a group with $\gamma_g = 0$ are dropped entirely.
+\end{itemize}
+
+\subsection*{H4. Two-mode representation / cohesion term \quad \texttt{tm\_<family>} (28--29 Nov)}
+Modes are fixed once per state at setup; they do not change during an episode.
+
+\textbf{Vicinity pieces.} The connected components $P$ of $H_g$ under the H3 links, adding a cap
+$\mathrm{gap}_{ij} \le 15$\,km on non-adjacent links.
+
+\textbf{Attainable share and mode.} $a(P)$ is the best $s_g$ of a contiguous, district-sized region ($\ge 0.99\,\bar P$)
+grown greedily (highest-share neighbour first) from each of $P$'s five largest tracts.
+\begin{itemize}
+  \item Representation mode if $a(P) \ge T_{\mathrm{sw}}$; cohesion mode otherwise.
+  \item $T_{\mathrm{sw}} = 0.40$ for ethnicity and $\tau_g$ for other families. Single tracts are inert.
+\end{itemize}
+
+\textbf{Representation mode} scores each high tract by its own district's share, with $T$ the no-penalty share ($0.5$ for
+ethnicity, $\tau_g$ for other families):
+\[
+  \rho_i = \clip\!\Bigl(\frac{T - s_g(z_i)}{T - 0.4\,T},\, 0,\, 1\Bigr).
+\]
+With $T = 0.5$: $\rho = 0, \tfrac13, \tfrac23, 1$ at $50, 40, 30, \le 20\%$.
+
+\textbf{Cohesion mode} is a smoothed 0/1 penalty for splitting a piece:
+\[
+  x_P = 1 - \frac{\text{top-}k_P \sum_d M_{P,d}}{\sum_d M_{P,d}},
+  \qquad k_P = \Bigl\lceil \tfrac{\mathrm{pop}(P)}{\bar P} \Bigr\rceil,
+  \qquad \kappa_P = |P| \bigl(1 - e^{-x_P / x_0}\bigr), \quad x_0 = 0.05,
+\]
+where $M_{P,d} = \sum_{i\in P,\ z_i = d} n_{gi}$.
+
+\textbf{Group loss and family term} (with $|H_g|$ normalisation and square-root group size):
+\[
+  L_g = \frac{1}{|H_g|} \Bigl[ \sum_{i \in \text{rep}} \rho_i + \sum_{P\ \text{coh},\ |P|\ge 2} \kappa_P \Bigr] ,
+  \qquad
+  \phi^{\mathrm{2m}}_f = -\frac{\sum_{g\in f} \gamma_g\, M_g^{\beta}\, L_g}{\sum_{g\in f} M_g^{\beta}},
+  \qquad \beta = 0.5,
+\]
+with $M_g = \sum_{i\in H_g} n_{gi}$. $\beta = 0$ weights groups equally, $\beta = 1$ weights each person equally,
+and a group $10\times$ larger gets $10^{\beta}\times$ the weight. \textbf{Gate:} $\gamma_g$ multiplies the group's whole
+term; the denominator $\sum M_g^{\beta}$ ignores it, and pieces and modes are not built for groups with $\gamma_g = 0$.
+
+\vspace{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & what is protected & behaviour it encodes \\
+\midrule
+H1 & the $N_g$ best districts' shares & reach $\tau_g$ in as many districts as attainable \\
+H2 & shared borders of high-share tracts & don't cut between similar neighbours \\
+H3 & local pairs of high tracts (with gaps) & don't separate nearby members; never pull far ones \\
+H4 & each high tract's own district, or its whole piece & stay $\ge T$ where a majority-scale area exists; else don't split \\
+\bottomrule
+\end{tabular}
+
+\paragraph{Evaluation (not a reward).} For a community $c$ with $M_c$ members, $M_{c,d}$ of them in district $d$,
+and $k_c = \lceil P_c/\bar P \rceil$:
+\[
+  F_c = 1 - \frac{\text{top-}k_c \sum_d M_{c,d}}{M_c} .
+\]
+Maps are scored by their percentile against ReCom plans that are at least as compact (mean Polsby--Popper).
+\end{document}

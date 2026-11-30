@@ -34,16 +34,29 @@ COUNTS = ["pop", "cvap_total", "cvap_white", "cvap_black", "cvap_hispanic",
 # of tracts in each non-metro RUCA tier (see redistricting.rl.groups).
 
 
-def build_units(shp_base, state, master_csv, acs_csv=None):
+def build_units(shp_base, state, master_csv, acs_csv=None, pop2020_csv=None):
     """Return (tract_features, tract_borders, county_features, county_borders).
-    acs_csv: optional output of redistricting.acs (extra group counts), merged by GEOID."""
+    acs_csv: optional output of redistricting.acs (extra group counts), merged by GEOID.
+    pop2020_csv: optional 2020 Census population by tract (redistricting.acs --p5
+    output; column gq_pop_total = P1_001N).  Tracts in the shapefile with no master row
+    (2020 tracts the ACS tract tables do not publish, e.g. 15 in Suffolk/Ulster NY) then
+    keep their 2020 population and get 0 for every group count, so they count toward
+    district population but not toward any group share.  Without it they are an error."""
     gid, name, perim, border, _, _ = build_borders(shp_base, state)
     recs = {r["GEOID"]: r for r in read_dbf(shp_base + ".dbf") if r["STATEFP"] == state}
     M = pd.read_csv(master_csv, dtype={"geoid": str, "county_fips": str, "state_fips": str})
     M = derive_counts(M[M.geoid.isin(set(gid))]).set_index("geoid")
-    missing = set(gid) - set(M.index)
+    missing = sorted(set(gid) - set(M.index))
     if missing:
-        raise ValueError(f"{len(missing)} tracts lack a tract_master row, e.g. {sorted(missing)[:3]}")
+        P = pd.read_csv(pop2020_csv, dtype={"geoid": str}).set_index("geoid") if pop2020_csv else None
+        if P is None or not set(missing) <= set(P.index):
+            raise ValueError(f"{len(missing)} tracts lack a tract_master row, e.g. {missing[:3]}"
+                             + ("" if P is not None else " (pass pop2020_csv to fill them from the 2020 Census)"))
+        fill = pd.DataFrame(index=pd.Index(missing, name="geoid"), columns=M.columns, dtype=float)
+        fill["pop"] = P.loc[missing, "gq_pop_total"].astype(float).to_numpy()
+        M = pd.concat([M, fill])
+        print(f"warning: {len(missing)} tracts have no ACS/master row; 2020 Census population "
+              f"{int(fill['pop'].sum()):,} kept, group counts 0: {', '.join(missing)}")
 
     rows = []
     for k, g in enumerate(gid):

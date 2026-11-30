@@ -41,6 +41,21 @@ def term_sd(env, steps=1500, seed=0):
     return {n: float(s) if s > 0 else 1.0 for n, s in zip(names, sd)}
 
 
+GATED = ("coh_", "pair_", "tm_")
+
+
+def gate_preserving_sd(env, make_ungated, seed=0):
+    """term_sd for normalising weights, with the gated terms (coh_, pair_, tm_) measured on an
+    UNGATED copy of the env (make_ungated() -> env with d_gate=None).  Dividing a gated term by
+    its own std would undo the absolute dissimilarity gate (a lone poverty group at gate 0.4 has
+    0.4x the std too); dividing by the ungated std keeps the gate's scaling in the reward."""
+    sd = term_sd(env, seed=seed)
+    if any(k.startswith(GATED) for k in (env.weights or {})):
+        sd0 = term_sd(make_ungated(), seed=seed)
+        sd = {k: (sd0.get(k, v) if k.startswith(GATED) else v) for k, v in sd.items()}
+    return sd
+
+
 _ENV = {}
 
 

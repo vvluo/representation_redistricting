@@ -1,0 +1,32 @@
+{
+ "name": "probe_all",
+ "level": "congress",
+ "states": "all",
+ "common": {
+  "horizon": 400,
+  "explore-tol": 0.03,
+  "normalized-weights": true,
+  "gamma": 0.3,
+  "weights": {
+   "compactness": 2,
+   "poverty": 8,
+   "ethnicity": 1,
+   "excess": 10
+  },
+  "total-timesteps": 4096,
+  "eval-episodes": 2
+ },
+ "algos": {
+  "ddqn": {
+   "algo": "ddqn",
+   "target-network-frequency": 100,
+   "learning-starts": 1000
+  },
+  "ppo": {}
+ },
+ "grid": {
+  "seed": [
+   1
+  ]
+ }
+}

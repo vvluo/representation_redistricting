@@ -80,6 +80,10 @@ def test_incremental_state_equals_rebuilt(setup):
     assert np.array_equal(st.size, fresh.size)
     assert np.allclose(st.ccount, fresh.ccount) and np.allclose(st.cpop, fresh.cpop)
     assert all(x == y for x, y in zip(st.artic, fresh.artic))
+    assert np.array_equal(st.is_art, fresh.is_art)
+    assert np.array_equal(st.is_art, np.isin(np.arange(g.N), sorted(set().union(*fresh.artic))))
+    acts0, _ = F.actions(st); i = acts0[:, 0]
+    assert np.allclose(F._nb_rows(st, i)[:, :, 0], F._nb(st, F.dl)[i])     # restricted sums = full
     acts, _ = F.actions(st)
     assert np.allclose(F.features(st, acts), F.features(fresh, acts))
 
@@ -137,6 +141,7 @@ def test_derive_counts():
 
 def test_cohesion_definition(setup):
     g, F, a = setup
+    F = FlipFeatures(g, F.p, tol=F.tol, d_gate=None)          # the ungated definition
     assert "d_coh_poverty" in F.names
     k = [gr.name for gr in F.groups].index("poverty")
     f = F.tshare[:, k]
@@ -145,3 +150,21 @@ def test_cohesion_definition(setup):
     den = sum(L * f[i] * f[j] for i, j, L in E)
     assert F.phi(F.state(a))["coh_poverty"] == pytest.approx(num / den, rel=1e-9)
     assert 0 <= F.phi(F.state(a))["coh_poverty"] <= 1
+
+
+def test_dissimilarity_gate(setup):
+    from redistricting.rl.groups import dissimilarity, d_gate
+    g, F, a = setup
+    assert dissimilarity([1, 1, 1], [2, 2, 2]) == 0.0                 # spread like everyone else
+    assert dissimilarity([5, 0], [5, 5]) == pytest.approx(1.0)        # fully separate
+    assert d_gate(0.2) == 0.0 and d_gate(0.6) == 1.0 and d_gate(0.375) == pytest.approx(0.5)
+    st = F.state(a)
+    for f in F.families:                                              # a family whose groups are all
+        ks = [k for k in F.fam_idx[f]]                                # gated off has no cohesion term
+        if ks and all(F.gate[k] == 0 for k in ks):
+            assert F.phi(st)[f"coh_{f}"] == 0.0
+    F0 = FlipFeatures(g, F.p, tol=F.tol, d_gate=None)
+    assert np.all(F0.gate == 1.0)
+    k = F.fam_idx["poverty"][0]                          # absolute gate: a single-group family
+    c0, c1 = F0.phi(st)["coh_poverty"], F.phi(st)["coh_poverty"]   # scales by its gate
+    assert c1 == pytest.approx(F.gate[k] * c0, rel=1e-9, abs=1e-12)

@@ -1,0 +1,53 @@
+{
+ "name": "probe5g",
+ "level": "congress",
+ "states": [
+  "TX",
+  "GA",
+  "AL",
+  "NM",
+  "IL"
+ ],
+ "common": {
+  "horizon": 400,
+  "explore-tol": 0.03,
+  "normalized-weights": true,
+  "gamma": 0.3,
+  "total-timesteps": 4096,
+  "eval-episodes": 4,
+  "pool-size": 64
+ },
+ "algos": {
+  "ddqn": {
+   "algo": "ddqn",
+   "target-network-frequency": 100,
+   "learning-starts": 1000
+  },
+  "ppo": {}
+ },
+ "grid": {
+  "weights": [
+   {
+    "compactness": 2,
+    "excess": 10,
+    "coh_poverty": 8,
+    "coh_ethnicity": 1
+   },
+   {
+    "compactness": 2,
+    "excess": 10,
+    "pair_poverty": 8,
+    "pair_ethnicity": 1
+   },
+   {
+    "compactness": 2,
+    "excess": 10,
+    "tm_poverty": 8,
+    "tm_ethnicity": 1
+   }
+  ],
+  "seed": [
+   1
+  ]
+ }
+}

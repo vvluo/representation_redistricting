@@ -1,0 +1,12 @@
+-m experiments.polish $REDISTRICTING_SWEEPS/probe7 --state TX --coi-tag _representable --match _ppo_explore0.03_s1_ --suffix _ppo1
+-m experiments.polish $REDISTRICTING_SWEEPS/probe7 --state TX --coi-tag _representable --match _ppo_explore0.03_s2_ --suffix _ppo2
+-m experiments.polish $REDISTRICTING_SWEEPS/probe7 --state TX --coi-tag _representable --match _ppo_explore0.03_s3_ --suffix _ppo3
+-m experiments.polish $REDISTRICTING_SWEEPS/probe7 --state TX --coi-tag _representable --match _ddqn_explore0.03_s1_ --suffix _ddqn1
+-m experiments.polish $REDISTRICTING_SWEEPS/probe7 --state TX --coi-tag _representable --match _ddqn_explore0.03_s2_ --suffix _ddqn2
+-m experiments.polish $REDISTRICTING_SWEEPS/probe7 --state TX --coi-tag _representable --match _ddqn_explore0.03_s3_ --suffix _ddqn3
+-m experiments.polish_control $REDISTRICTING_SWEEPS/probe7 --state TX --coi-tag _representable --group pair:1 --suffix _pair1
+-m experiments.polish_control $REDISTRICTING_SWEEPS/probe7 --state TX --coi-tag _representable --group pair:2 --suffix _pair2
+-m experiments.polish_control $REDISTRICTING_SWEEPS/probe7 --state TX --coi-tag _representable --group pair:3 --suffix _pair3
+-m experiments.polish_control $REDISTRICTING_SWEEPS/probe7 --state TX --coi-tag _representable --group coh:1 --suffix _coh1
+-m experiments.polish_control $REDISTRICTING_SWEEPS/probe7 --state TX --coi-tag _representable --group coh:2 --suffix _coh2
+-m experiments.polish_control $REDISTRICTING_SWEEPS/probe7 --state TX --coi-tag _representable --group coh:3 --suffix _coh3

@@ -114,6 +114,40 @@ def default_groups(columns):
     return [g for g in G if g.den in cols and all(c in cols for c in g.num)]
 
 
+# ------------------------------------------------------------------ dissimilarity gate
+D_GATE = (0.25, 0.50)          # agreed 2026-11-29 (was 0.30-0.45: too steep for poverty)
+
+
+def dissimilarity(num, den):
+    """Duncan & Duncan dissimilarity of a group over units: D = 1/2 sum_i |g_i/G - o_i/O|,
+    g = group count, o = den - g (everyone else in the denominator).  The share of the group
+    that would have to move for it to be spread like everyone else: 0 = even, 1 = separate.
+    Conventional bands: < 0.3 low, 0.3-0.6 moderate, > 0.6 high."""
+    num = np.asarray(num, float); oth = np.maximum(np.asarray(den, float) - num, 0)
+    if num.sum() <= 0 or oth.sum() <= 0:
+        return 0.0
+    return float(0.5 * np.abs(num / num.sum() - oth / oth.sum()).sum())
+
+
+def d_gate(D, lo=D_GATE[0], hi=D_GATE[1]):
+    """Weight of a group in the geographic preservation terms: 0 for D <= lo = 0.25 (a diffuse
+    condition: its high tracts are the top of something common everywhere, not a community),
+    1 for D >= hi = 0.50 (geographically distinct), linear between."""
+    return float(np.clip((np.asarray(D, float) - lo) / (hi - lo), 0.0, 1.0))
+
+
+# ------------------------------------------------------------------ frequency weight
+def frequency_weight(freq, half=0.15, k=4.0):
+    """Weight of a group by how common its high tracts are in the state (freq = |H_g| / N).
+
+    w = 1 / (1 + (freq / half)^k): flat for rare groups (1% and 5% both ~1), easing off
+    past 10% (0.84), steep by 20% (0.24) and ~0 above 30% (0.06).  A group whose high
+    tracts cover a large, continuous share of the state can hardly be split into small
+    minorities, so it matters less for cracking."""
+    f = np.asarray(freq, float)
+    return 1.0 / (1.0 + (np.maximum(f, 0) / half) ** k)
+
+
 # ------------------------------------------------------------------ thresholds
 def national_thresholds(master_csv, acs_csv=None):
     """US tract mean + 1 SD of each group's share, over tracts with a denominator.

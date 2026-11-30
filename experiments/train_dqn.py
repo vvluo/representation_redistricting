@@ -15,7 +15,7 @@ rewards rescaled once, from a short random rollout.
     python -m experiments.train_dqn --state IA --level congress --algo ddqn \\
         --total-timesteps 50000 --horizon 200
 
-Writes outputs/runs/<run>/{progress.csv, episodes.csv, eval.csv, model.pt}.
+Writes outputs/runs/<run>/{progress.csv, episodes.csv, eval.csv, maps.npz, model.pt}.
 """
 import os
 for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
@@ -42,6 +42,13 @@ def parse(argv=None):
     a("--state", default="IA"); a("--level", default="congress", choices=["congress", "house"])
     a("--tol", type=float, default=None); a("--explore-tol", type=float, default=None)
     a("--horizon", type=int, default=200); a("--pool-size", type=int, default=32)
+    a("--pool-strategy", default="mixed", choices=["mixed", "recom"],
+      help="starter maps: mixed initialisations + flip repair, or ReCom chain samples")
+    a("--pool-pp-min", type=float, default=0.05, help="recom pools: drop plans with a district below this PP")
+    a("--water", default="drop", choices=["drop", "keep"],
+      help="drop water-only tracts (no people, no land) before bridging; keep = graph of runs before 2026-11-29")
+    a("--valid-pp-min", type=float, default=None,
+      help="a map counts as valid (for 'best') only if no district is below this PP")
     a("--weights", default=None, help='JSON, e.g. \'{"compactness": 1, "poverty": 1}\'; default: env default')
     a("--normalized-weights", action="store_true",
       help="--weights are in units of each term's per-move std (as experiments/weight_grid.py)")
@@ -112,6 +119,8 @@ def rollout(env, pick, index, horizon):
     fin = env.evaluate(env.st.a)
     best = env.evaluate(env.best_assignment) if env.best_assignment is not None else None
     cr = lambda ev: sum(v["groups_cracked"] for v in ev["families"].values()) if ev else None
+    env.rollout_maps = (env.start_assignment.copy(),                 # saved to maps.npz by the trainers
+                        (env.best_assignment if env.best_assignment is not None else env.st.a).copy(), env.st.a.copy())
     return {"J_start": J0, "J_final": fin["J"], "J_best": best["J"] if best else None,
             "final_within_tol": fin["within_tol"], "cracked_start": cr(env.evaluate(env.start_assignment)),
             "cracked_final": cr(fin), "cracked_best": cr(best),
@@ -121,6 +130,13 @@ def rollout(env, pick, index, horizon):
             **{f"cracked_start_{f}": v["groups_cracked"] for f, v in env.evaluate(env.start_assignment)["families"].items()},
             **{f"start_{k}": v for k, v in env.evaluate(env.start_assignment)["phi"].items()},
             **{f"best_{k}": v for k, v in (best or fin)["phi"].items()}}
+
+
+def save_maps(out, rows, maps):
+    """maps.npz: start / best / final assignment of every eval rollout (for experiments.coi_eval)."""
+    st, be, fi = (np.array([m[k] for m in maps], dtype=np.int8) for k in range(3))
+    np.savez_compressed(out / "maps.npz", start=st, best=be, final=fi,
+                        method=np.array([r["method"] for r in rows]), start_idx=np.array([r["start"] for r in rows]))
 
 
 def main(argv=None):
@@ -136,10 +152,12 @@ def main(argv=None):
 
     weights = json.loads(args.weights) if args.weights else None
     env = RedistrictingEnv(args.state, args.level, tol=args.tol, explore_tol=args.explore_tol,
-                           weights=weights, horizon=args.horizon, pool_size=args.pool_size)
+                           weights=weights, horizon=args.horizon, pool_size=args.pool_size, pool_strategy=args.pool_strategy, pool_pp_min=args.pool_pp_min, valid_pp_min=args.valid_pp_min, water=args.water)
     if args.normalized_weights and weights:
-        from experiments.weight_grid import term_sd
-        sd = term_sd(env, seed=args.seed)
+        from experiments.weight_grid import gate_preserving_sd
+        sd = gate_preserving_sd(env, lambda: RedistrictingEnv(
+            args.state, args.level, tol=args.tol, explore_tol=args.explore_tol, weights=weights,
+            horizon=args.horizon, pool_size=args.pool_size, d_gate=None, pool_strategy=args.pool_strategy, pool_pp_min=args.pool_pp_min, valid_pp_min=args.valid_pp_min, water=args.water), seed=args.seed)
         weights = {k: v / sd[k] for k, v in weights.items()}
         env.weights = weights
         json.dump({"raw_weights": weights, "term_sd": sd}, open(out / "weights.json", "w"), indent=1)
@@ -195,15 +213,17 @@ def main(argv=None):
         return act(q, o, 0.0, rng)
     # held-out starts: a pool built with a different seed than the training pool
     ev = RedistrictingEnv(args.state, args.level, tol=args.tol, explore_tol=args.explore_tol,
-                          weights=weights, horizon=args.horizon, pool_size=args.eval_episodes,
+                          weights=weights, horizon=args.horizon, pool_size=args.eval_episodes, pool_strategy=args.pool_strategy, pool_pp_min=args.pool_pp_min, valid_pp_min=args.valid_pp_min, water=args.water,
                           pool_seed=args.eval_pool_seed, max_actions=env.max_actions)
     overlap = len({a.tobytes() for a in ev.pool} & {a.tobytes() for a in env.pool})
     def greedy(o):
         return int(np.argmax(ev.cand_reward))
-    rows = []
+    rows, maps = [], []
     for i in range(len(ev.pool)):
         for name, pick in (("agent", policy), ("greedy", greedy)):
             rows.append({"start": i, "method": name, **rollout(ev, pick, i, args.horizon)})
+            maps.append(ev.rollout_maps)
+    save_maps(out, rows, maps)
     print(f"eval on {len(ev.pool)} held-out starts ({overlap} also in the training pool)")
     with open(out / "eval.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
