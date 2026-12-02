@@ -57,11 +57,13 @@ def main(argv=None):
     a("--burn", type=int, default=1000); a("--thin", type=int, default=10); a("--seed", type=int, default=0)
     a("--min-matched", type=int, default=50, help="fewer compactness-matched plans -> percentile NaN")
     a("--weight", default="pop", choices=["pop", "support"])
+    a("--feature-set", default="v1", choices=["v1", "v2"],
+      help="groups the communities are labelled with (meta 'groups'); v1 keeps earlier outputs comparable")
     A = ap.parse_args(argv)
     st = A.state.upper(); od = ROOT / "outputs" / "coi"
 
     env = RedistrictingEnv(st, A.level, pool_size=A.pool_size, weights={"compactness": 1},
-                           pool_strategy=A.pool_strategy, water=A.water)
+                           pool_strategy=A.pool_strategy, water=A.water, feature_set=A.feature_set)
     g, p, F = env.g, env.p, env.F
     area = F.C[:, 1]
     views = {}

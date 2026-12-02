@@ -21,7 +21,7 @@ from matplotlib.collections import PolyCollection, LineCollection
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from redistricting.rl.env import RedistrictingEnv
+from redistricting.rl.env import RedistrictingEnv, run_env_kw
 from redistricting.rl.qnet import QNetwork
 from redistricting.shapefile import read_dbf, read_shp
 from redistricting.states import PRESETS
@@ -39,7 +39,7 @@ def replay(run, max_starts=16):
         warnings.simplefilter("ignore")
         env = RedistrictingEnv(a["state"], a["level"], tol=a["tol"], explore_tol=a["explore_tol"],
                                weights=wj["raw_weights"], horizon=a["horizon"], pool_size=a["eval_episodes"],
-                               pool_seed=a["eval_pool_seed"])
+                               pool_seed=a["eval_pool_seed"], **run_env_kw(a))
     for i in range(min(max_starts, len(env.pool))):
         obs, info = env.reset(options={"index": i})
         for _ in range(a["horizon"]):

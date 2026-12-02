@@ -35,11 +35,12 @@ class Actor(QNetwork):
         super().__init__(dim, hidden)
         nn.init.orthogonal_(self.q.weight, head_std); nn.init.zeros_(self.q.bias)   # ~uniform start
 
-    def logits(self, X, M):
-        """X (..., K, F) rows, M (..., K) legal mask -> masked logits (..., K)."""
+    def logits(self, X, M, ctx=None):
+        """X (..., K, F) rows, M (..., K) legal mask -> masked logits (..., K).  ctx (the
+        graph context of rl/gnn.py) is ignored: the MLP actor sees only the rows."""
         return self(X).masked_fill(~M, NEG)
 
-    def dist(self, X, M):
+    def dist(self, X, M, ctx=None):
         return torch.distributions.Categorical(logits=self.logits(X, M))
 
     def load_embedding(self, ckpt):
@@ -70,8 +71,8 @@ class Critic(nn.Module):
     def select(self, s):
         return s[..., self.cols]
 
-    def forward(self, s):
-        """s (..., state_dim) full x_state -> V (...)"""
+    def forward(self, s, ctx=None):
+        """s (..., state_dim) full x_state -> V (...); ctx ignored (see GraphCritic)"""
         return self.mlp(self.norm(self.select(s))).squeeze(-1)
 
 
@@ -104,3 +105,31 @@ def pad(rows, dim):
     for b, r in enumerate(rows):
         X[b, :len(r)] = r; M[b, :len(r)] = True
     return torch.as_tensor(X), torch.as_tensor(M)
+
+
+def load_actor(ck, env=None):
+    """Actor from a train_ppo checkpoint: the MLP Actor, or (arch "gnn") a GraphActor on
+    env's tract graph (the graph is rebuilt from env.F, not stored)."""
+    if ck.get("arch", "mlp") == "gnn":
+        from .gnn import TractGraph, GraphActor
+        if env is None:
+            raise ValueError("a GNN actor needs the env (its tract graph)")
+        if ck.get("gnn_head") != "relu":
+            raise ValueError("GNN checkpoint with the early tanh actor head (before 2026-11-30): retrain")
+        actor = GraphActor(ck["dim"], TractGraph(env.F), tuple(ck["hidden"]), **ck["gnn"])
+    else:
+        actor = Actor(ck["dim"], tuple(ck["hidden"]))
+    actor.load_state_dict(ck["model"]); actor.eval()
+    if hasattr(actor, "cache"):
+        actor.cache()                                       # frozen policy: tract embeddings once
+    return actor
+
+
+def policy_logits(actor, obs):
+    """Logits over the legal rows of one observation, for either actor type."""
+    n = int(obs["mask"].sum()); X = torch.as_tensor(obs["x"][:n])
+    if getattr(actor, "graph", None) is None:
+        return actor(X)
+    from .gnn import build_ctx
+    ctx = build_ctx(actor.graph, [(obs["a"], obs["acts"][:n], obs["dist"])], n)
+    return actor.logits(X[None], torch.ones(1, n, dtype=torch.bool), ctx)[0]

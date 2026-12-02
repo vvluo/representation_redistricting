@@ -45,6 +45,8 @@ def parse(argv=None):
     a("--pool-strategy", default="mixed", choices=["mixed", "recom"],
       help="starter maps: mixed initialisations + flip repair, or ReCom chain samples")
     a("--pool-pp-min", type=float, default=0.05, help="recom pools: drop plans with a district below this PP")
+    a("--feature-set", default="v2", choices=["v1", "v2"],
+      help="groups in the features / reward (redistricting.rl.groups.FEATURE_SETS): v1 = before the ACS tables, v2 = all")
     a("--water", default="drop", choices=["drop", "keep"],
       help="drop water-only tracts (no people, no land) before bridging; keep = graph of runs before 2026-11-29")
     a("--valid-pp-min", type=float, default=None,
@@ -107,8 +109,11 @@ def act(q, obs, eps, rng):
         return int(q(torch.as_tensor(obs["x"][:n])).argmax())
 
 
-def rollout(env, pick, index, horizon):
-    """Run one episode from pool map `index` with action rule pick(obs) -> row."""
+def rollout(env, pick, index, horizon, repair=True):
+    """Run one episode from pool map `index` with action rule pick(obs) -> row.
+    "Best" = the best valid map visited, or (repair=True, redistricting/rl/repair.py) the final
+    map brought back within the population tolerance, whichever scores higher; J_best_visited
+    keeps the visited-only score."""
     obs, info = env.reset(options={"index": index}); J0 = info["J"]
     for _ in range(horizon):
         if legal(obs) == 0:
@@ -117,11 +122,28 @@ def rollout(env, pick, index, horizon):
         if term or trunc:
             break
     fin = env.evaluate(env.st.a)
-    best = env.evaluate(env.best_assignment) if env.best_assignment is not None else None
+    best_a = env.best_assignment
+    best = env.evaluate(best_a) if best_a is not None else None
+    J_visited = best["J"] if best else None
+    rep = {"repair_moves": 0, "best_from_repair": False}
+    if repair and not fin["within_tol"]:
+        from redistricting.rl.repair import repair as _repair
+        ar, n = _repair(env, env.st.a)
+        rep["repair_moves"] = n
+        if ar is not None:
+            ev_r = env.evaluate(ar)
+            if best is None or ev_r["J"] > best["J"] + 1e-12:
+                best_a, best = ar, ev_r; rep["best_from_repair"] = True
     cr = lambda ev: sum(v["groups_cracked"] for v in ev["families"].values()) if ev else None
     env.rollout_maps = (env.start_assignment.copy(),                 # saved to maps.npz by the trainers
-                        (env.best_assignment if env.best_assignment is not None else env.st.a).copy(), env.st.a.copy())
+                        (best_a if best_a is not None else env.st.a).copy(), env.st.a.copy())
+    from redistricting.rl.moves import moved_share
+    mv = lambda a1: moved_share(env.g.pop, env.start_assignment, a1, env.p)
+    mc = getattr(env, "move_counts", {})
     return {"J_start": J0, "J_final": fin["J"], "J_best": best["J"] if best else None,
+            "J_best_visited": J_visited, **rep,
+            "moved_best": mv(env.rollout_maps[1]), "moved_final": mv(env.rollout_maps[2]),
+            **{f"n_{k}": v for k, v in mc.items()},
             "final_within_tol": fin["within_tol"], "cracked_start": cr(env.evaluate(env.start_assignment)),
             "cracked_final": cr(fin), "cracked_best": cr(best),
             **{f"cracked_best_{f}": v["groups_cracked"] for f, v in (best or fin)["families"].items()},
@@ -152,12 +174,12 @@ def main(argv=None):
 
     weights = json.loads(args.weights) if args.weights else None
     env = RedistrictingEnv(args.state, args.level, tol=args.tol, explore_tol=args.explore_tol,
-                           weights=weights, horizon=args.horizon, pool_size=args.pool_size, pool_strategy=args.pool_strategy, pool_pp_min=args.pool_pp_min, valid_pp_min=args.valid_pp_min, water=args.water)
+                           weights=weights, horizon=args.horizon, pool_size=args.pool_size, pool_strategy=args.pool_strategy, pool_pp_min=args.pool_pp_min, valid_pp_min=args.valid_pp_min, water=args.water, feature_set=args.feature_set)
     if args.normalized_weights and weights:
         from experiments.weight_grid import gate_preserving_sd
         sd = gate_preserving_sd(env, lambda: RedistrictingEnv(
             args.state, args.level, tol=args.tol, explore_tol=args.explore_tol, weights=weights,
-            horizon=args.horizon, pool_size=args.pool_size, d_gate=None, pool_strategy=args.pool_strategy, pool_pp_min=args.pool_pp_min, valid_pp_min=args.valid_pp_min, water=args.water), seed=args.seed)
+            horizon=args.horizon, pool_size=args.pool_size, d_gate=None, pool_strategy=args.pool_strategy, pool_pp_min=args.pool_pp_min, valid_pp_min=args.valid_pp_min, water=args.water, feature_set=args.feature_set), seed=args.seed)
         weights = {k: v / sd[k] for k, v in weights.items()}
         env.weights = weights
         json.dump({"raw_weights": weights, "term_sd": sd}, open(out / "weights.json", "w"), indent=1)
@@ -213,7 +235,7 @@ def main(argv=None):
         return act(q, o, 0.0, rng)
     # held-out starts: a pool built with a different seed than the training pool
     ev = RedistrictingEnv(args.state, args.level, tol=args.tol, explore_tol=args.explore_tol,
-                          weights=weights, horizon=args.horizon, pool_size=args.eval_episodes, pool_strategy=args.pool_strategy, pool_pp_min=args.pool_pp_min, valid_pp_min=args.valid_pp_min, water=args.water,
+                          weights=weights, horizon=args.horizon, pool_size=args.eval_episodes, pool_strategy=args.pool_strategy, pool_pp_min=args.pool_pp_min, valid_pp_min=args.valid_pp_min, water=args.water, feature_set=args.feature_set,
                           pool_seed=args.eval_pool_seed, max_actions=env.max_actions)
     overlap = len({a.tobytes() for a in ev.pool} & {a.tobytes() for a in env.pool})
     def greedy(o):

@@ -55,7 +55,7 @@ def articulation(nodes, nbr, a=None, d=None):
 
 
 class DistrictState:
-    def __init__(self, g, a, p, C, clusters, pairs=None):
+    def __init__(self, g, a, p, C, clusters, pairs=None, county=None):
         """g: Geo;  a: assignment;  C: (N, K) count matrix;  clusters: list of int arrays
         (unit -> cluster id or -1), one per protected group, ids global across groups;
         pairs: optional pairs.Pairs, whose partner sums Q (N, p, F) are kept current."""
@@ -84,6 +84,11 @@ class DistrictState:
         if pairs is not None:
             from .pairs import pair_matrix
             self.Q = pair_matrix(pairs, self.a, p)
+        self.cid = None
+        if county is not None:                         # units of county c in district d; pieces per county
+            self.cid, nC = county
+            self.ccnt = np.zeros((nC, p), np.int64); np.add.at(self.ccnt, (self.cid, self.a), 1)
+            self.npieces = (self.ccnt > 0).sum(1)
         self.members = [set(np.flatnonzero(self.a == d).tolist()) for d in range(p)]
         self.artic = [articulation(self.members[d], self.nbr) for d in range(p)]
         self.is_art = np.zeros(g.N, bool)             # u is an articulation unit of its district
@@ -106,6 +111,14 @@ class DistrictState:
             self.ccount[c, s] -= 1; self.ccount[c, t] += 1
             self.cpop[c, s] -= self.g.pop[i]; self.cpop[c, t] += self.g.pop[i]
         self.a[i] = t
+        if self.cid is not None:
+            c = self.cid[i]
+            self.ccnt[c, s] -= 1
+            if self.ccnt[c, s] == 0:
+                self.npieces[c] -= 1
+            if self.ccnt[c, t] == 0:
+                self.npieces[c] += 1
+            self.ccnt[c, t] += 1
         if self.pairs is not None:                     # i's partners now see i in t, not s
             P = self.pairs; k = slice(P.ptr[i], P.ptr[i + 1])
             np.add.at(self.Q, (P.dst[k], s, P.fam[k]), -P.w[k])

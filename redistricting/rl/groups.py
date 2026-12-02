@@ -114,6 +114,28 @@ def default_groups(columns):
     return [g for g in G if g.den in cols and all(c in cols for c in g.num)]
 
 
+# ------------------------------------------------------------------ feature sets
+# Which groups a run's features and reward are built from.  A run records its set
+# (train_* --feature-set) so it can be rebuilt after the unit files gain columns; runs
+# without one predate 2026-12-01 and are v1.
+#   v1  the groups the unit files carried until 2026-12-01 (tract master + RUCA)
+#   v2  + the ACS tables (redistricting.acs) and 2020 group quarters: less_than_hs, income,
+#       class_of_worker, housing, health, food, language, group quarters.  Excludes
+#       "correctional": incarcerated people are counted where they are held (many states
+#       now reassign them to home addresses), so their concentration is a facility, not a
+#       community the map should keep whole or give a district.
+V1_GROUPS = (("poverty", "black", "hispanic", "asian", "native")
+             + tuple(f"ind_{k:02d}_{s}" for k, s in SECTORS.items())
+             + tuple(RUCA_TIERS) + ("ba_plus",))
+V2_GROUPS = V1_GROUPS + ("less_than_hs", "low_income", "high_income", "government_workers", "self_employed",
+                         "nonprofit_workers", "renters", "rent_burdened", "vacant", "uninsured", "snap",
+                         "spanish_speakers", "indo_european_speakers", "asian_pacific_speakers",
+                         "other_language_speakers", "nursing_facilities", "college_housing")
+FEATURE_SETS = {"v1": V1_GROUPS, "v2": V2_GROUPS}
+DEFAULT_FEATURE_SET = "v2"
+LEGACY_FEATURE_SET = "v1"       # for runs whose args.json has no feature_set
+
+
 # ------------------------------------------------------------------ dissimilarity gate
 D_GATE = (0.25, 0.50)          # agreed 2026-11-29 (was 0.30-0.45: too steep for poverty)
 
@@ -229,10 +251,14 @@ def attainable(g, groups, p, tol=0.05, seeds=12, cap=None):
     return groups
 
 
-def build_groups(g, p, tol=0.05, tau=None, families=None, thresholds=None):
-    """Groups for unit map g and p districts, with tau and N set."""
+def build_groups(g, p, tol=0.05, tau=None, families=None, thresholds=None, feature_set=DEFAULT_FEATURE_SET):
+    """Groups for unit map g and p districts, with tau and N set; only those of `feature_set`
+    (FEATURE_SETS key; None = every group with data) whose columns exist."""
     th = load_thresholds(thresholds)
     groups = default_groups(g.features.columns)
+    if feature_set is not None:
+        keep = set(FEATURE_SETS[feature_set])
+        groups = [gr for gr in groups if gr.name in keep]
     if families:
         groups = [gr for gr in groups if gr.family in families]
     num, den = group_matrices(g, groups) if groups else (None, None)

@@ -42,5 +42,11 @@ learning, same $H$ and best-so-far rule) separates the two sources. At $T=0.1$ (
 the objective: gain $\div$ converged greedy 1.13--1.16 vs.\ 1.17--1.20 at $H=400$, 1.33--1.38 vs.\ 1.36--1.41 at $H=1600$
 (PPO 16k, unpolished); PPO wins on $J$ for 48--81\% of starts. PPO's maps split the submitted communities less
 (lower $F$ on 73--79\% of starts, by 0.002--0.005), which the reward never sees. Longer rollouts help both
-(+0.2 from 400 to 1600 moves); PPO trained to 64k explores less and plateaus lower (1.20--1.25 at 1600). TX pending (ORCD).
+(+0.2 from 400 to 1600 moves); PPO trained to 64k explores less and plateaus lower (1.20--1.25 at 1600).
+\textbf{TX} (greedy needs $\sim$500 moves): at $H=400$ nothing reaches converged greedy (PPO 64k 0.93--0.95, walker
+0.76--0.79); PPO 64k gets there fastest (1.10 at 800 vs.\ 0.98--0.99), but by 1600 PPO and walker meet (1.13--1.18). PPO
+again splits communities less (lower $F$ on 59--70\% of rollouts); random start + greedy beats greedy on 26--40\% of starts.
+Evaluated at $H=1600$ (probe9, 128k/256k training, one reward for all maps), PPO sampled beats converged greedy on
+81--94\% of TX starts (+11--18\%, unpolished) with lower $F$ on 52--81\%; top move stays below greedy (0.95--1.01).
+Training on 800-move episodes instead of 400 did not help, and 256k did not beat 128k.
 \end{document}

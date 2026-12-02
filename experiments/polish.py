@@ -21,7 +21,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from redistricting.rl.env import RedistrictingEnv
+from redistricting.rl.env import RedistrictingEnv, run_env_kw
 from redistricting.states import water_for_maps
 
 
@@ -62,6 +62,7 @@ def main(argv=None):
             env = RedistrictingEnv(st, args.get("level", "congress"), tol=args.get("tol"),
                                    explore_tol=args.get("explore_tol"), weights=weights, horizon=10 ** 9,
                                    pool=Z["start"][:1], valid_pp_min=args.get("valid_pp_min"),
+                                   **run_env_kw(args),
                                    water=args.get("water") or water_for_maps(st, args.get("level", "congress"),
                                                                              Z["start"].shape[1]))
         if A.coi_tag and coi is None:

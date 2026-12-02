@@ -57,6 +57,8 @@ def parse(argv=None):
     a("--horizon", type=int, default=200); a("--pool-size", type=int, default=32)
     a("--pool-strategy", default="mixed", choices=["mixed", "recom"])
     a("--pool-pp-min", type=float, default=0.05)
+    a("--feature-set", default="v2", choices=["v1", "v2"],
+      help="groups in the features / reward (redistricting.rl.groups.FEATURE_SETS): v1 = before the ACS tables, v2 = all")
     a("--water", default="drop", choices=["drop", "keep"])
     a("--valid-pp-min", type=float, default=None)
     a("--weights", default=None); a("--normalized-weights", action="store_true")
@@ -194,7 +196,7 @@ def main(argv=None):
     weights = json.loads(args.weights) if args.weights else None
     mk = lambda **kw: RedistrictingEnv(args.state, args.level, tol=args.tol, explore_tol=args.explore_tol,
                                        weights=weights, horizon=args.horizon, pool_strategy=args.pool_strategy,
-                                       pool_pp_min=args.pool_pp_min, valid_pp_min=args.valid_pp_min, water=args.water, **kw)
+                                       pool_pp_min=args.pool_pp_min, valid_pp_min=args.valid_pp_min, water=args.water, feature_set=args.feature_set, **kw)
     env = mk(pool_size=args.pool_size); sd = None
     if args.normalized_weights and weights:
         from experiments.weight_grid import gate_preserving_sd

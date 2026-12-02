@@ -52,11 +52,11 @@ def main(argv=None):
         st, algo = args["state"], args.get("algo", "ppo")
         Z = np.load(Path(d, "maps.npz")); lv = args.get("level", "congress")
         water = args.get("water") or water_for_maps(st, lv, Z["start"].shape[1])
-        if (st, water) not in Fs:
+        if (st, water) not in Fs:                     # first run per state sets its feature set
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
                 g, p, tol = load_state(st, lv, water=water)
-                Fs[st, water] = FlipFeatures(g, p, tol=tol, tm=True)
+                Fs[st, water] = FlipFeatures(g, p, tol=tol, tm=True, feature_set=args.get("feature_set") or "v1")
         F = Fs[st, water]
         for j in range(len(Z["method"])):
             for kind in ("start", "best"):

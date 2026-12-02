@@ -1,0 +1,55 @@
+{
+ "name": "probe10_gnn_ga",
+ "level": "congress",
+ "states": [
+  "GA"
+ ],
+ "common": {
+  "horizon": 400,
+  "explore-tol": 0.03,
+  "normalized-weights": true,
+  "eval-episodes": 16,
+  "pool-size": 64,
+  "pool-strategy": "recom",
+  "pool-pp-min": 0.05,
+  "valid-pp-min": 0.05,
+  "eval-horizon": 1600,
+  "gamma": 0.3
+ },
+ "algos": {
+  "ppo": {
+   "arch": "mlp"
+  },
+  "ppo_gnn": {
+   "trainer": "ppo",
+   "arch": "gnn"
+  }
+ },
+ "grid": {
+  "weights": [
+   {
+    "compactness": 2,
+    "excess": 10,
+    "pair_poverty": 8,
+    "pair_ethnicity": 1,
+    "ppfloor": 2
+   },
+   {
+    "compactness": 2,
+    "excess": 10,
+    "coh_poverty": 8,
+    "coh_ethnicity": 1,
+    "ppfloor": 2
+   }
+  ],
+  "total-timesteps": [
+   16384,
+   65536
+  ],
+  "seed": [
+   1,
+   2,
+   3
+  ]
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "name": "probe12_objectives",
+ "level": "congress",
+ "states": [
+  "MO",
+  "MI",
+  "WI",
+  "UT"
+ ],
+ "common": {
+  "horizon": 400,
+  "explore-tol": 0.03,
+  "normalized-weights": true,
+  "eval-episodes": 16,
+  "pool-size": 64,
+  "pool-strategy": "recom",
+  "pool-pp-min": 0.05,
+  "valid-pp-min": 0.05,
+  "eval-horizon": 1600,
+  "gamma": 0.3,
+  "feature-set": "v2"
+ },
+ "algos": {
+  "ppo_base_shape": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2
+   }
+  },
+  "ppo_base_pov": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_poverty": 8
+   }
+  },
+  "ppo_base_eth": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8
+   }
+  },
+  "ppo_base_conc": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8
+   },
+   "reward-groups": "top_ethnic"
+  },
+  "ppo_base_mix": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8,
+    "pair_poverty": 1
+   }
+  },
+  "ppo_patch_shape": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2
+   }
+  },
+  "ppo_patch_pov": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_poverty": 8
+   }
+  },
+  "ppo_patch_eth": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8
+   }
+  },
+  "ppo_patch_conc": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8
+   },
+   "reward-groups": "top_ethnic"
+  },
+  "ppo_patch_mix": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8,
+    "pair_poverty": 1
+   }
+  },
+  "ppo_patchS_snap": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch",
+   "patch-sizes": "2,3",
+   "no-gate": true,
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_food": 8
+   }
+  },
+  "ppo_patchS_unins": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch",
+   "patch-sizes": "2,3",
+   "no-gate": true,
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_health": 8
+   }
+  },
+  "ppo_patchS_ind": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch",
+   "patch-sizes": "2,3",
+   "no-gate": true,
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_industry": 8
+   },
+   "reward-groups": "top_industry"
+  },
+  "ppo_patch_snap": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch",
+   "patch-sizes": "3,6",
+   "no-gate": true,
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_food": 8
+   }
+  },
+  "ppo_patch_unins": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch",
+   "patch-sizes": "3,6",
+   "no-gate": true,
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_health": 8
+   }
+  },
+  "ppo_patch_ind": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch",
+   "patch-sizes": "3,6",
+   "no-gate": true,
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_industry": 8
+   },
+   "reward-groups": "top_industry"
+  },
+  "ppo_patchL_snap": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch",
+   "patch-sizes": "6,12",
+   "no-gate": true,
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_food": 8
+   }
+  },
+  "ppo_patchL_unins": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch",
+   "patch-sizes": "6,12",
+   "no-gate": true,
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_health": 8
+   }
+  },
+  "ppo_patchL_ind": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch",
+   "patch-sizes": "6,12",
+   "no-gate": true,
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_industry": 8
+   },
+   "reward-groups": "top_industry"
+  }
+ },
+ "grid": {
+  "total-timesteps": [
+   65536
+  ],
+  "seed": [
+   1,
+   2,
+   3
+  ]
+ }
+}

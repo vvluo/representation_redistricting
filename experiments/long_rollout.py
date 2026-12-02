@@ -27,8 +27,8 @@ torch.set_num_threads(1)
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from redistricting.rl.env import RedistrictingEnv
-from redistricting.rl.ppo import Actor
+from redistricting.rl.env import RedistrictingEnv, run_env_kw
+from redistricting.rl.ppo import load_actor, policy_logits
 from redistricting.states import water_for_maps
 from experiments.polish import heuristic
 
@@ -77,6 +77,7 @@ def main(argv=None):
             env = RedistrictingEnv(st, lv, tol=args.get("tol"), explore_tol=args.get("explore_tol"),
                                    weights=W.get("raw_weights") or json.loads(args["weights"]), horizon=10 ** 9,
                                    pool=Z["start"][:1], valid_pp_min=args.get("valid_pp_min"),
+                                   **run_env_kw(args),
                                    water=args.get("water") or water_for_maps(st, lv, Z["start"].shape[1]))
         if A.coi_tag and coi is None:
             from redistricting import coi as C
@@ -92,12 +93,12 @@ def main(argv=None):
                 pickers[f"walker_T{T:g}"] = pk
         else:
             ck = torch.load(Path(d, "model.pt"), weights_only=False)
-            actor = Actor(ck["dim"], tuple(ck["hidden"])); actor.load_state_dict(ck["model"]); actor.eval()
+            actor = load_actor(ck, env)
             gen = torch.Generator().manual_seed(int(args["seed"]))
 
             def pk(obs, n):
                 with torch.no_grad():
-                    return int(torch.multinomial(torch.softmax(actor(torch.as_tensor(obs["x"][:n])), 0), 1, generator=gen))
+                    return int(torch.multinomial(torch.softmax(policy_logits(actor, obs), 0), 1, generator=gen))
             pickers = {f"{ck.get('algo', args.get('algo', 'ppo'))}_sample": pk}
         for i, a0 in sorted(starts.items()):
             J0 = env.evaluate(a0)["J"]

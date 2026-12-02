@@ -1,0 +1,97 @@
+{
+ "name": "probe11_explore_oh",
+ "level": "congress",
+ "states": [
+  "OH"
+ ],
+ "common": {
+  "horizon": 400,
+  "explore-tol": 0.03,
+  "normalized-weights": true,
+  "eval-episodes": 16,
+  "pool-size": 64,
+  "pool-strategy": "recom",
+  "pool-pp-min": 0.05,
+  "valid-pp-min": 0.05,
+  "eval-horizon": 1600,
+  "gamma": 0.3,
+  "feature-set": "v2"
+ },
+ "algos": {
+  "ppo_base": {
+   "trainer": "ppo",
+   "arch": "mlp"
+  },
+  "ppo_tol05": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "explore-tol": 0.05
+  },
+  "ppo_tol08": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "explore-tol": 0.08
+  },
+  "ppo_tolanneal": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "explore-tol": 0.1,
+   "explore-tol-final": 0.01
+  },
+  "ppo_g06": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "gamma": 0.6
+  },
+  "ppo_g09": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "gamma": 0.9
+  },
+  "ppo_h800": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "horizon": 800
+  },
+  "ppo_h1600": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "horizon": 1600
+  },
+  "ppo_ent05": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "ent-coef": 0.05
+  },
+  "ppo_patch": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch"
+  },
+  "ppo_recom": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,recom"
+  }
+ },
+ "grid": {
+  "weights": [
+   {
+    "compactness": 2,
+    "excess": 10,
+    "pair_ethnicity": 8,
+    "pair_poverty": 1,
+    "ppfloor": 2
+   }
+  ],
+  "total-timesteps": [
+   16384,
+   65536
+  ],
+  "seed": [
+   1,
+   2,
+   3
+  ]
+ }
+}

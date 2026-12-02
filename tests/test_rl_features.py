@@ -120,10 +120,13 @@ def test_families_switch_on_with_data(setup):
     g, F, a = setup
     assert F.families[:5] == ["poverty", "ethnicity", "industry", "rurality", "education"]
     assert "d_rurality" in F.names and "d_education" in F.names
-    assert "d_food" not in F.names                       # no SNAP columns yet
+    assert "d_food" in F.names                           # v2 (default): the ACS tables are in the unit files
+    F1 = FlipFeatures(g, P, feature_set="v1")
+    assert F1.families == ["poverty", "ethnicity", "industry", "rurality", "education"] and "d_food" not in F1.names
+    assert [gr.name for gr in F1.groups if gr.family == "education"] == ["ba_plus"]
     tiers = sum(g.col(f"pop_{t}") for t in ("micropolitan", "small_town", "rural"))
     assert np.all(tiers <= g.pop + 1e-9)
-    F2 = FlipFeatures(g, P, families=list(F.families) + ["food"])   # pinned dims: zeros
+    F2 = FlipFeatures(g, P, families=list(F1.families) + ["food"], feature_set="v1")   # pinned dims: zeros
     st = F2.state(a); acts, _ = F2.actions(st)
     X = F2.features(st, acts)
     assert np.all(X[:, F2.names.index("d_food")] == 0)
