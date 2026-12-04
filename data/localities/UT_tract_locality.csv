@@ -1,0 +1,717 @@
+geoid,loc,name,kind,share
+49001100100,P04060,"Beaver city, Utah",place,0.8115680072300046
+49001100200,P50040,"Milford city, Utah",place,0.5408163265306123
+49003960100,,,,0.5171526586620926
+49003960200,,,,0.37688192111484387
+49003960301,P77120,"Tremonton city, Utah",place,0.7946666666666666
+49003960302,P77120,"Tremonton city, Utah",place,0.9973894883397146
+49003960400,,,,0.5708411214953271
+49003960500,P08460,"Brigham City city, Utah",place,0.9410657126718133
+49003960601,P08460,"Brigham City city, Utah",place,1.0
+49003960602,P08460,"Brigham City city, Utah",place,0.966030534351145
+49003960701,P08460,"Brigham City city, Utah",place,1.0
+49003960702,P08460,"Brigham City city, Utah",place,1.0
+49003960801,P84710,"Willard city, Utah",place,0.38288811459543165
+49003960802,P59390,"Perry city, Utah",place,0.9751416560043867
+49005000101,P63680,"Richmond city, Utah",place,0.5602768698327245
+49005000102,P13190,"Clarkston town, Utah",place,0.44530321046373367
+49005000201,P69640,"Smithfield city, Utah",place,0.8696466183009595
+49005000202,P69640,"Smithfield city, Utah",place,0.981378211511651
+49005000301,P54550,"Newton town, Utah",place,0.3412629757785467
+49005000302,P45860,"Logan city, Utah",place,0.7745782927244845
+49005000401,P54990,"North Logan city, Utah",place,0.9856478673943805
+49005000402,P54990,"North Logan city, Utah",place,0.7120648127873878
+49005000403,P37390,"Hyde Park city, Utah",place,0.6411944869831546
+49005000501,P45860,"Logan city, Utah",place,1.0
+49005000502,P45860,"Logan city, Utah",place,0.9992552874590408
+49005000601,P45860,"Logan city, Utah",place,1.0
+49005000602,P45860,"Logan city, Utah",place,1.0
+49005000701,P45860,"Logan city, Utah",place,0.87689508793208
+49005000702,P45860,"Logan city, Utah",place,1.0
+49005000800,P45860,"Logan city, Utah",place,1.0
+49005000900,P45860,"Logan city, Utah",place,1.0
+49005001001,P45860,"Logan city, Utah",place,1.0
+49005001002,P45860,"Logan city, Utah",place,1.0
+49005001101,P62360,"Providence city, Utah",place,0.7690852819807428
+49005001102,P45860,"Logan city, Utah",place,0.6280975981700343
+49005001201,P62360,"Providence city, Utah",place,0.5599100546097012
+49005001202,P54660,"Nibley city, Utah",place,0.9760719225449516
+49005001300,P82620,"Wellsville city, Utah",place,0.5602737812543651
+49005001401,P37500,"Hyrum city, Utah",place,0.9651335311572701
+49005001402,P37500,"Hyrum city, Utah",place,0.9558929862617498
+49005001500,,,,0.4928735632183908
+49005980100,P62360,"Providence city, Utah",place,0.7130434782608696
+49007000100,P62030,"Price city, Utah",place,0.4069839307787392
+49007000200,P62030,"Price city, Utah",place,0.6516266919971503
+49007000300,P62030,"Price city, Utah",place,0.9395525940028557
+49007000500,,,,0.5139650872817955
+49007000600,,,,0.48095939406690513
+49009960100,,,,0.5197860962566845
+49011125102,P27490,"Fruit Heights city, Utah",place,0.582983682983683
+49011125103,P71180,"South Weber city, Utah",place,0.5434370771312584
+49011125104,P71180,"South Weber city, Utah",place,0.6350593667546174
+49011125201,P13850,"Clearfield city, Utah",place,0.8463923337091319
+49011125301,P74480,"Sunset city, Utah",place,1.0
+49011125304,P14290,"Clinton city, Utah",place,1.0
+49011125305,P14290,"Clinton city, Utah",place,1.0
+49011125306,P14290,"Clinton city, Utah",place,1.0
+49011125307,P14290,"Clinton city, Utah",place,0.7016258300893061
+49011125407,P83390,"West Point city, Utah",place,0.5125927728434116
+49011125408,P74810,"Syracuse city, Utah",place,0.6880059970014992
+49011125409,P74810,"Syracuse city, Utah",place,1.0
+49011125410,P74810,"Syracuse city, Utah",place,1.0
+49011125411,P74810,"Syracuse city, Utah",place,0.7692779395983443
+49011125412,P13850,"Clearfield city, Utah",place,0.8063742289239205
+49011125413,P74810,"Syracuse city, Utah",place,0.6750641848523748
+49011125414,P43660,"Layton city, Utah",place,0.5583380762663631
+49011125415,P13850,"Clearfield city, Utah",place,0.5358334969566071
+49011125501,P13850,"Clearfield city, Utah",place,0.42426939623201304
+49011125502,P13850,"Clearfield city, Utah",place,0.9994599459945994
+49011125503,P74810,"Syracuse city, Utah",place,0.7415591302810677
+49011125600,P13850,"Clearfield city, Utah",place,1.0
+49011125701,P13850,"Clearfield city, Utah",place,0.9416733708769107
+49011125702,P13850,"Clearfield city, Utah",place,1.0
+49011125801,P43660,"Layton city, Utah",place,0.9858876658199266
+49011125804,P43660,"Layton city, Utah",place,0.9915123456790124
+49011125805,P43660,"Layton city, Utah",place,1.0
+49011125807,P43660,"Layton city, Utah",place,0.9989115646258503
+49011125809,P43660,"Layton city, Utah",place,0.7673387990250388
+49011125810,P13850,"Clearfield city, Utah",place,0.559304347826087
+49011125905,P43660,"Layton city, Utah",place,1.0
+49011125906,P43660,"Layton city, Utah",place,0.8739201201953174
+49011125907,P43660,"Layton city, Utah",place,1.0
+49011125908,P43660,"Layton city, Utah",place,1.0
+49011126001,P43660,"Layton city, Utah",place,1.0
+49011126002,P43660,"Layton city, Utah",place,0.9952464348261196
+49011126101,P40360,"Kaysville city, Utah",place,0.9157421289355322
+49011126105,P40360,"Kaysville city, Utah",place,0.9690801740211311
+49011126106,P40360,"Kaysville city, Utah",place,0.9952069716775599
+49011126107,P40360,"Kaysville city, Utah",place,0.5839547441501671
+49011126108,P40360,"Kaysville city, Utah",place,1.0
+49011126203,P24740,"Farmington city, Utah",place,0.929377905689617
+49011126204,P24740,"Farmington city, Utah",place,0.9917043740573153
+49011126205,P24740,"Farmington city, Utah",place,0.8560846560846561
+49011126206,P24740,"Farmington city, Utah",place,0.9963068181818182
+49011126303,P11980,"Centerville city, Utah",place,0.5629896252381961
+49011126304,P11980,"Centerville city, Utah",place,0.6895758447160316
+49011126305,P11980,"Centerville city, Utah",place,0.9980438184663537
+49011126306,P11980,"Centerville city, Utah",place,0.8917600527356625
+49011126402,P07690,"Bountiful city, Utah",place,0.9991680532445923
+49011126404,P55210,"North Salt Lake city, Utah",place,0.8392963271128017
+49011126405,P07690,"Bountiful city, Utah",place,0.5800476316485843
+49011126406,P55210,"North Salt Lake city, Utah",place,0.42830188679245285
+49011126500,P07690,"Bountiful city, Utah",place,1.0
+49011126600,P07690,"Bountiful city, Utah",place,0.9711014176663032
+49011126700,P07690,"Bountiful city, Utah",place,1.0
+49011126801,P07690,"Bountiful city, Utah",place,1.0
+49011126802,P07690,"Bountiful city, Utah",place,1.0
+49011126901,P07690,"Bountiful city, Utah",place,0.7589416952474277
+49011126902,P07690,"Bountiful city, Utah",place,0.956594791374965
+49011127002,P55210,"North Salt Lake city, Utah",place,1.0
+49011127003,P82840,"West Bountiful city, Utah",place,0.44979872128818377
+49011127005,P85370,"Woods Cross city, Utah",place,1.0
+49011127006,P85370,"Woods Cross city, Utah",place,0.997820823244552
+49011127100,P40360,"Kaysville city, Utah",place,0.6232138674162567
+49011980000,,,,0.8381818181818181
+49013940300,,,,0.5665998998497747
+49013940501,P64670,"Roosevelt city, Utah",place,0.9518698060941828
+49013940502,P64670,"Roosevelt city, Utah",place,0.7099127958711514
+49013940600,,,,0.8859760394644115
+49015976200,P36950,"Huntington city, Utah",place,0.49791883454734653
+49015976300,P10660,"Castle Dale city, Utah",place,0.5139510850843955
+49015976500,P25180,"Ferron city, Utah",place,0.4788823911630929
+49017000300,P57740,"Panguitch city, Utah",place,0.7365499573014518
+49017000400,P23750,"Escalante city, Utah",place,0.2867566581539584
+49019000200,P50700,"Moab city, Utah",place,0.9689905902480753
+49019000301,,,,0.9991902834008097
+49019000302,,,,0.5323028141101863
+49021110100,P58510,"Parowan city, Utah",place,0.6756878664862427
+49021110201,P23200,"Enoch city, Utah",place,0.9046345811051694
+49021110202,P23200,"Enoch city, Utah",place,0.6250472232716282
+49021110300,,,,0.7446432516015021
+49021110400,P11320,"Cedar City city, Utah",place,1.0
+49021110501,P11320,"Cedar City city, Utah",place,1.0
+49021110502,P11320,"Cedar City city, Utah",place,0.9869621903520208
+49021110601,P11320,"Cedar City city, Utah",place,1.0
+49021110602,P11320,"Cedar City city, Utah",place,0.9562197432119554
+49021110702,,,,0.49220759570282946
+49021110703,P11320,"Cedar City city, Utah",place,1.0
+49021110704,P11320,"Cedar City city, Utah",place,0.8000512032770097
+49023010100,P54220,"Nephi city, Utah",place,0.9586652637907711
+49023010200,P51140,"Mona city, Utah",place,0.34093122930060393
+49025130100,,,,0.38252508361204013
+49025130200,P39920,"Kanab city, Utah",place,0.8877725118483413
+49027974100,P18910,"Delta city, Utah",place,0.7156746031746032
+49027974200,,,,0.7844413982179576
+49027974300,P25510,"Fillmore city, Utah",place,0.5166434123978473
+49029970101,,,,0.8766747868453106
+49029970102,P51910,"Morgan city, Utah",place,0.8035978314440612
+49029970200,,,,1.0
+49031960100,P12970,"Circleville town, Utah",place,0.38247566063977745
+49033950100,,,,0.38764940239043827
+49035100100,P67000,"Salt Lake City city, Utah",place,1.0
+49035100200,P67000,"Salt Lake City city, Utah",place,1.0
+49035100306,P67000,"Salt Lake City city, Utah",place,1.0
+49035100307,P67000,"Salt Lake City city, Utah",place,1.0
+49035100308,P67000,"Salt Lake City city, Utah",place,1.0
+49035100500,P67000,"Salt Lake City city, Utah",place,1.0
+49035100600,P67000,"Salt Lake City city, Utah",place,1.0
+49035100700,P67000,"Salt Lake City city, Utah",place,1.0
+49035100800,P67000,"Salt Lake City city, Utah",place,1.0
+49035101000,P67000,"Salt Lake City city, Utah",place,1.0
+49035101101,P67000,"Salt Lake City city, Utah",place,1.0
+49035101102,P67000,"Salt Lake City city, Utah",place,1.0
+49035101200,P67000,"Salt Lake City city, Utah",place,1.0
+49035101401,P67000,"Salt Lake City city, Utah",place,1.0
+49035101402,P67000,"Salt Lake City city, Utah",place,1.0
+49035101500,P67000,"Salt Lake City city, Utah",place,1.0
+49035101600,P67000,"Salt Lake City city, Utah",place,1.0
+49035101700,P67000,"Salt Lake City city, Utah",place,1.0
+49035101800,P67000,"Salt Lake City city, Utah",place,1.0
+49035101900,P67000,"Salt Lake City city, Utah",place,1.0
+49035102000,P67000,"Salt Lake City city, Utah",place,1.0
+49035102100,P67000,"Salt Lake City city, Utah",place,1.0
+49035102300,P67000,"Salt Lake City city, Utah",place,1.0
+49035102501,P67000,"Salt Lake City city, Utah",place,1.0
+49035102502,P67000,"Salt Lake City city, Utah",place,1.0
+49035102600,P67000,"Salt Lake City city, Utah",place,1.0
+49035102701,P67000,"Salt Lake City city, Utah",place,1.0
+49035102702,P67000,"Salt Lake City city, Utah",place,1.0
+49035102801,P67000,"Salt Lake City city, Utah",place,1.0
+49035102802,P67000,"Salt Lake City city, Utah",place,1.0
+49035102900,P67000,"Salt Lake City city, Utah",place,1.0
+49035103000,P67000,"Salt Lake City city, Utah",place,1.0
+49035103100,P67000,"Salt Lake City city, Utah",place,1.0
+49035103200,P67000,"Salt Lake City city, Utah",place,1.0
+49035103300,P67000,"Salt Lake City city, Utah",place,1.0
+49035103400,P67000,"Salt Lake City city, Utah",place,1.0
+49035103500,P67000,"Salt Lake City city, Utah",place,1.0
+49035103600,P67000,"Salt Lake City city, Utah",place,1.0
+49035103700,P67000,"Salt Lake City city, Utah",place,1.0
+49035103800,P67000,"Salt Lake City city, Utah",place,1.0
+49035103900,P67000,"Salt Lake City city, Utah",place,1.0
+49035104000,P67000,"Salt Lake City city, Utah",place,1.0
+49035104100,P67000,"Salt Lake City city, Utah",place,1.0
+49035104200,P67000,"Salt Lake City city, Utah",place,1.0
+49035104300,P67000,"Salt Lake City city, Utah",place,1.0
+49035104400,P67000,"Salt Lake City city, Utah",place,1.0
+49035104700,P67000,"Salt Lake City city, Utah",place,1.0
+49035104800,P67000,"Salt Lake City city, Utah",place,0.964468934068022
+49035104900,P67000,"Salt Lake City city, Utah",place,0.9779904306220095
+49035110103,P50150,"Millcreek city, Utah",place,0.5679393599101629
+49035110104,P50150,"Millcreek city, Utah",place,0.9420550656829224
+49035110105,P16270,"Cottonwood Heights city, Utah",place,1.0
+49035110106,P67440,"Sandy city, Utah",place,0.4462088130210401
+49035110200,P50150,"Millcreek city, Utah",place,1.0
+49035110300,P50150,"Millcreek city, Utah",place,0.96794208893485
+49035110401,P50150,"Millcreek city, Utah",place,1.0
+49035110402,P50150,"Millcreek city, Utah",place,1.0
+49035110500,P50150,"Millcreek city, Utah",place,1.0
+49035110600,P36070,"Holladay city, Utah",place,1.0
+49035110701,P50150,"Millcreek city, Utah",place,1.0
+49035110702,P36070,"Holladay city, Utah",place,1.0
+49035110800,P36070,"Holladay city, Utah",place,0.6961981765009462
+49035110900,P36070,"Holladay city, Utah",place,1.0
+49035111001,P36070,"Holladay city, Utah",place,1.0
+49035111002,P16270,"Cottonwood Heights city, Utah",place,0.9987559978674249
+49035111104,P53230,"Murray city, Utah",place,1.0
+49035111105,P53230,"Murray city, Utah",place,0.5898102417468157
+49035111106,P36070,"Holladay city, Utah",place,1.0
+49035111107,P36070,"Holladay city, Utah",place,0.6673139158576051
+49035111108,P53230,"Murray city, Utah",place,1.0
+49035111109,P53230,"Murray city, Utah",place,0.543767398700897
+49035111201,P16270,"Cottonwood Heights city, Utah",place,1.0
+49035111202,P16270,"Cottonwood Heights city, Utah",place,1.0
+49035111302,P16270,"Cottonwood Heights city, Utah",place,1.0
+49035111304,P16270,"Cottonwood Heights city, Utah",place,0.9574756229685807
+49035111305,P16270,"Cottonwood Heights city, Utah",place,1.0
+49035111306,P16270,"Cottonwood Heights city, Utah",place,1.0
+49035111400,P71070,"South Salt Lake city, Utah",place,0.991829128440367
+49035111500,P71070,"South Salt Lake city, Utah",place,1.0
+49035111601,P50150,"Millcreek city, Utah",place,0.5061811643065858
+49035111602,P71070,"South Salt Lake city, Utah",place,0.7808340727595386
+49035111701,P71070,"South Salt Lake city, Utah",place,1.0
+49035111702,P71070,"South Salt Lake city, Utah",place,1.0
+49035111801,P50150,"Millcreek city, Utah",place,1.0
+49035111802,P50150,"Millcreek city, Utah",place,0.6935541951746489
+49035111903,P50150,"Millcreek city, Utah",place,1.0
+49035111904,P50150,"Millcreek city, Utah",place,0.9994481236203091
+49035111905,P50150,"Millcreek city, Utah",place,0.5423016290068313
+49035111906,P50150,"Millcreek city, Utah",place,1.0
+49035112001,P53230,"Murray city, Utah",place,0.9259369422962522
+49035112002,P53230,"Murray city, Utah",place,1.0
+49035112101,P53230,"Murray city, Utah",place,1.0
+49035112102,P53230,"Murray city, Utah",place,1.0
+49035112201,P53230,"Murray city, Utah",place,1.0
+49035112202,P53230,"Murray city, Utah",place,1.0
+49035112301,P53230,"Murray city, Utah",place,1.0
+49035112302,P53230,"Murray city, Utah",place,1.0
+49035112402,P49710,"Midvale city, Utah",place,0.6477727393971726
+49035112404,P49710,"Midvale city, Utah",place,1.0
+49035112405,P49710,"Midvale city, Utah",place,1.0
+49035112406,P49710,"Midvale city, Utah",place,0.9941072480848556
+49035112501,P49710,"Midvale city, Utah",place,0.9704494661037993
+49035112503,P49710,"Midvale city, Utah",place,0.7990480132450332
+49035112504,P49710,"Midvale city, Utah",place,0.8717863105175292
+49035112505,P49710,"Midvale city, Utah",place,0.9682779456193353
+49035112604,P84050,"White City metro township, Utah",place,0.5842248793790644
+49035112608,P67440,"Sandy city, Utah",place,0.8700871248789932
+49035112609,P67440,"Sandy city, Utah",place,0.9398370973713439
+49035112610,P67440,"Sandy city, Utah",place,0.5626191989828353
+49035112611,P67440,"Sandy city, Utah",place,0.917377638078132
+49035112612,P67440,"Sandy city, Utah",place,0.9463235294117647
+49035112613,P67440,"Sandy city, Utah",place,0.859612462006079
+49035112614,P67440,"Sandy city, Utah",place,0.44783216783216784
+49035112615,P67440,"Sandy city, Utah",place,0.9333333333333333
+49035112616,P67440,"Sandy city, Utah",place,0.9754659117716442
+49035112617,P67440,"Sandy city, Utah",place,0.9660107334525939
+49035112618,P67440,"Sandy city, Utah",place,0.5535668626949629
+49035112619,P67440,"Sandy city, Utah",place,0.7351333976213437
+49035112620,P67440,"Sandy city, Utah",place,1.0
+49035112621,P67440,"Sandy city, Utah",place,1.0
+49035112700,P67440,"Sandy city, Utah",place,1.0
+49035112804,P67440,"Sandy city, Utah",place,0.9885798489592927
+49035112805,P67440,"Sandy city, Utah",place,0.7298364354201917
+49035112812,P67440,"Sandy city, Utah",place,0.544163491513682
+49035112813,P67440,"Sandy city, Utah",place,0.9870609981515711
+49035112814,P67440,"Sandy city, Utah",place,0.9131048387096774
+49035112815,P67440,"Sandy city, Utah",place,0.6749902458056964
+49035112816,P20120,"Draper city, Utah",place,1.0
+49035112818,P20120,"Draper city, Utah",place,1.0
+49035112821,P20120,"Draper city, Utah",place,1.0
+49035112822,P67440,"Sandy city, Utah",place,1.0
+49035112823,P20120,"Draper city, Utah",place,1.0
+49035112824,P70850,"South Jordan city, Utah",place,0.6918909472212513
+49035112825,P20120,"Draper city, Utah",place,0.8081657775954042
+49035112826,P06810,"Bluffdale city, Utah",place,0.9960022844089091
+49035112827,P06810,"Bluffdale city, Utah",place,1.0
+49035112828,P20120,"Draper city, Utah",place,1.0
+49035112829,P20120,"Draper city, Utah",place,1.0
+49035112830,P20120,"Draper city, Utah",place,1.0
+49035112831,P20120,"Draper city, Utah",place,1.0
+49035112904,P82950,"West Jordan city, Utah",place,0.7285894206549118
+49035112905,P75360,"Taylorsville city, Utah",place,0.5969782813975448
+49035112907,P82950,"West Jordan city, Utah",place,0.8042507970244421
+49035112912,P82950,"West Jordan city, Utah",place,1.0
+49035112913,P82950,"West Jordan city, Utah",place,1.0
+49035112914,P82950,"West Jordan city, Utah",place,0.8045204642638973
+49035112916,P82950,"West Jordan city, Utah",place,1.0
+49035112917,P82950,"West Jordan city, Utah",place,1.0
+49035112918,P82950,"West Jordan city, Utah",place,1.0
+49035112920,P82950,"West Jordan city, Utah",place,1.0
+49035112921,P82950,"West Jordan city, Utah",place,1.0
+49035113007,P70850,"South Jordan city, Utah",place,1.0
+49035113008,P70850,"South Jordan city, Utah",place,1.0
+49035113010,P70850,"South Jordan city, Utah",place,1.0
+49035113011,P70850,"South Jordan city, Utah",place,1.0
+49035113012,P70850,"South Jordan city, Utah",place,1.0
+49035113013,P64340,"Riverton city, Utah",place,1.0
+49035113014,P64340,"Riverton city, Utah",place,1.0
+49035113016,P64340,"Riverton city, Utah",place,1.0
+49035113017,P64340,"Riverton city, Utah",place,1.0
+49035113021,P70850,"South Jordan city, Utah",place,1.0
+49035113022,P70850,"South Jordan city, Utah",place,1.0
+49035113023,P70850,"South Jordan city, Utah",place,1.0
+49035113024,P70850,"South Jordan city, Utah",place,1.0
+49035113025,P70850,"South Jordan city, Utah",place,1.0
+49035113101,P82950,"West Jordan city, Utah",place,1.0
+49035113102,P82950,"West Jordan city, Utah",place,0.9808815719596389
+49035113105,P34970,"Herriman city, Utah",place,0.8033223433933553
+49035113108,P82950,"West Jordan city, Utah",place,1.0
+49035113109,P34970,"Herriman city, Utah",place,0.5934065934065934
+49035113110,P34970,"Herriman city, Utah",place,0.5799045237553989
+49035113111,P64340,"Riverton city, Utah",place,0.7994241842610365
+49035113112,P34970,"Herriman city, Utah",place,1.0
+49035113113,P34970,"Herriman city, Utah",place,0.6592339507282863
+49035113114,P34970,"Herriman city, Utah",place,1.0
+49035113307,P83470,"West Valley City city, Utah",place,1.0
+49035113308,P83470,"West Valley City city, Utah",place,1.0
+49035113309,P83470,"West Valley City city, Utah",place,1.0
+49035113310,P83470,"West Valley City city, Utah",place,1.0
+49035113311,P83470,"West Valley City city, Utah",place,1.0
+49035113312,P83470,"West Valley City city, Utah",place,1.0
+49035113313,P83470,"West Valley City city, Utah",place,1.0
+49035113314,P83470,"West Valley City city, Utah",place,1.0
+49035113406,P83470,"West Valley City city, Utah",place,1.0
+49035113408,P83470,"West Valley City city, Utah",place,1.0
+49035113409,P83470,"West Valley City city, Utah",place,1.0
+49035113410,P83470,"West Valley City city, Utah",place,1.0
+49035113411,P83470,"West Valley City city, Utah",place,1.0
+49035113412,P83470,"West Valley City city, Utah",place,1.0
+49035113413,P83470,"West Valley City city, Utah",place,1.0
+49035113414,P83470,"West Valley City city, Utah",place,1.0
+49035113415,P83470,"West Valley City city, Utah",place,1.0
+49035113505,P83470,"West Valley City city, Utah",place,0.9995425434583715
+49035113509,P83470,"West Valley City city, Utah",place,1.0
+49035113510,P75360,"Taylorsville city, Utah",place,1.0
+49035113511,P75360,"Taylorsville city, Utah",place,1.0
+49035113512,P75360,"Taylorsville city, Utah",place,1.0
+49035113513,P75360,"Taylorsville city, Utah",place,1.0
+49035113514,P75360,"Taylorsville city, Utah",place,1.0
+49035113515,P75360,"Taylorsville city, Utah",place,0.8430609597924773
+49035113520,P83470,"West Valley City city, Utah",place,0.8627164106315532
+49035113521,P75360,"Taylorsville city, Utah",place,1.0
+49035113522,P75360,"Taylorsville city, Utah",place,1.0
+49035113523,P75360,"Taylorsville city, Utah",place,1.0
+49035113526,P40470,"Kearns metro township, Utah",place,0.8883134817883652
+49035113527,P82950,"West Jordan city, Utah",place,1.0
+49035113528,P82950,"West Jordan city, Utah",place,1.0
+49035113532,P75360,"Taylorsville city, Utah",place,1.0
+49035113533,P75360,"Taylorsville city, Utah",place,0.7019113460756405
+49035113536,P83470,"West Valley City city, Utah",place,1.0
+49035113537,P83470,"West Valley City city, Utah",place,1.0
+49035113538,P83470,"West Valley City city, Utah",place,1.0
+49035113539,P83470,"West Valley City city, Utah",place,1.0
+49035113540,,,,0.5302776225079188
+49035113541,P83470,"West Valley City city, Utah",place,1.0
+49035113542,P82950,"West Jordan city, Utah",place,1.0
+49035113543,P82950,"West Jordan city, Utah",place,1.0
+49035113544,P83470,"West Valley City city, Utah",place,1.0
+49035113545,P83470,"West Valley City city, Utah",place,1.0
+49035113600,P40470,"Kearns metro township, Utah",place,1.0
+49035113701,P40470,"Kearns metro township, Utah",place,1.0
+49035113702,P40470,"Kearns metro township, Utah",place,1.0
+49035113801,P40470,"Kearns metro township, Utah",place,1.0
+49035113802,P40470,"Kearns metro township, Utah",place,1.0
+49035113804,P40470,"Kearns metro township, Utah",place,1.0
+49035113805,P40470,"Kearns metro township, Utah",place,1.0
+49035113903,P47290,"Magna metro township, Utah",place,1.0
+49035113904,P47290,"Magna metro township, Utah",place,1.0
+49035113905,P47290,"Magna metro township, Utah",place,0.9998695708882223
+49035113906,P47290,"Magna metro township, Utah",place,0.9965220949263502
+49035113908,P47290,"Magna metro township, Utah",place,1.0
+49035113909,P82950,"West Jordan city, Utah",place,0.7385287691187181
+49035114000,P67000,"Salt Lake City city, Utah",place,1.0
+49035114100,P67000,"Salt Lake City city, Utah",place,1.0
+49035114200,P82950,"West Jordan city, Utah",place,0.8866498740554156
+49035114301,P82950,"West Jordan city, Utah",place,0.7468698965704954
+49035114302,P82950,"West Jordan city, Utah",place,1.0
+49035114303,P82950,"West Jordan city, Utah",place,1.0
+49035114304,P82950,"West Jordan city, Utah",place,1.0
+49035114500,P83470,"West Valley City city, Utah",place,0.9822358755175638
+49035114601,P64340,"Riverton city, Utah",place,1.0
+49035114602,P64340,"Riverton city, Utah",place,1.0
+49035114700,P67000,"Salt Lake City city, Utah",place,0.9863636363636363
+49035114800,P67000,"Salt Lake City city, Utah",place,1.0
+49035115107,P34970,"Herriman city, Utah",place,0.944954128440367
+49035115108,P34970,"Herriman city, Utah",place,1.0
+49035115109,P34970,"Herriman city, Utah",place,1.0
+49035115210,P70850,"South Jordan city, Utah",place,0.9998791394730481
+49035115211,P82950,"West Jordan city, Utah",place,0.5745769941703398
+49035980000,P67000,"Salt Lake City city, Utah",place,1.0
+49035980100,P82950,"West Jordan city, Utah",place,1.0
+49037942000,,,,1.0
+49037942100,,,,1.0
+49037978100,P51580,"Monticello city, Utah",place,0.5120718697361033
+49037978200,P06370,"Blanding city, Utah",place,0.6956343513014962
+49039972101,P53010,"Mount Pleasant city, Utah",place,0.5578142076502732
+49039972102,,,,0.3556859457949148
+49039972200,P52130,"Moroni city, Utah",place,0.3731271145480909
+49039972300,P32660,"Gunnison city, Utah",place,0.6288530465949821
+49039972401,P23530,"Ephraim city, Utah",place,0.9105829088851161
+49039972402,P23530,"Ephraim city, Utah",place,0.9587925251557259
+49039972500,P47730,"Manti city, Utah",place,0.7324826989619377
+49041975100,P65880,"Salina city, Utah",place,0.5303063219639366
+49041975200,P01750,"Annabella town, Utah",place,0.31859756097560976
+49041975300,P63570,"Richfield city, Utah",place,0.9978235061337555
+49041975400,P63570,"Richfield city, Utah",place,0.7704318126372286
+49041975500,P51360,"Monroe city, Utah",place,0.4891092959937767
+49043964101,P34640,"Henefer town, Utah",place,0.36932569413838695
+49043964103,,,,1.0
+49043964104,,,,0.6746174617461747
+49043964201,P39810,"Kamas city, Utah",place,0.3593961243803515
+49043964202,P55650,"Oakley city, Utah",place,0.4937810945273632
+49043964203,,,,1.0
+49043964303,,,,1.0
+49043964304,,,,1.0
+49043964305,,,,1.0
+49043964306,,,,1.0
+49043964307,,,,1.0
+49043964308,P58070,"Park City city, Utah",place,0.8709079678814082
+49043964401,P58070,"Park City city, Utah",place,0.9694501018329938
+49043964402,P58070,"Park City city, Utah",place,1.0
+49045130600,P82730,"Wendover city, Utah",place,0.6493884682585905
+49045130701,,,,0.8214914856136231
+49045130704,,,,1.0
+49045130705,,,,1.0
+49045130706,P76680,"Tooele city, Utah",place,0.6803956303513433
+49045130707,,,,0.38193911486313636
+49045130708,P31120,"Grantsville city, Utah",place,0.6489479512735327
+49045130800,P31120,"Grantsville city, Utah",place,0.9991413852318259
+49045130900,P76680,"Tooele city, Utah",place,1.0
+49045131001,P76680,"Tooele city, Utah",place,1.0
+49045131003,P76680,"Tooele city, Utah",place,1.0
+49045131004,P76680,"Tooele city, Utah",place,1.0
+49045131005,P76680,"Tooele city, Utah",place,1.0
+49045131101,P76680,"Tooele city, Utah",place,1.0
+49045131102,P76680,"Tooele city, Utah",place,1.0
+49045131200,P76680,"Tooele city, Utah",place,1.0
+49045980000,,,,1.0
+49047940201,,,,0.7962896253602305
+49047968201,,,,0.7673045602605864
+49047968202,,,,0.7657557166759621
+49047968301,,,,0.5024489106569836
+49047968302,,,,0.9993686868686869
+49047968401,P80090,"Vernal city, Utah",place,0.8292003343549735
+49047968403,P80090,"Vernal city, Utah",place,0.6066900458591853
+49047968404,P80090,"Vernal city, Utah",place,0.5290197167453485
+49049000102,P44320,"Lehi city, Utah",place,0.9985370950888193
+49049000103,P44320,"Lehi city, Utah",place,0.9905158454776776
+49049000104,P44320,"Lehi city, Utah",place,1.0
+49049000105,P44320,"Lehi city, Utah",place,0.9982813650871594
+49049000203,P01310,"American Fork city, Utah",place,0.9962113239318038
+49049000205,P01310,"American Fork city, Utah",place,0.6867096774193548
+49049000206,P01310,"American Fork city, Utah",place,1.0
+49049000207,P01310,"American Fork city, Utah",place,0.5970207761662093
+49049000208,P01310,"American Fork city, Utah",place,1.0
+49049000400,P01310,"American Fork city, Utah",place,0.9984596953619715
+49049000504,P60930,"Pleasant Grove city, Utah",place,1.0
+49049000505,P60930,"Pleasant Grove city, Utah",place,1.0
+49049000506,P60930,"Pleasant Grove city, Utah",place,1.0
+49049000507,P60930,"Pleasant Grove city, Utah",place,1.0
+49049000508,P60930,"Pleasant Grove city, Utah",place,1.0
+49049000510,P60930,"Pleasant Grove city, Utah",place,0.7958911419423693
+49049000511,P60930,"Pleasant Grove city, Utah",place,1.0
+49049000601,P45090,"Lindon city, Utah",place,0.9955828220858896
+49049000603,P45090,"Lindon city, Utah",place,0.9763963542883851
+49049000604,P45090,"Lindon city, Utah",place,1.0
+49049000703,P57300,"Orem city, Utah",place,1.0
+49049000706,P57300,"Orem city, Utah",place,1.0
+49049000707,P57300,"Orem city, Utah",place,1.0
+49049000708,P57300,"Orem city, Utah",place,1.0
+49049000709,P57300,"Orem city, Utah",place,1.0
+49049000710,P57300,"Orem city, Utah",place,1.0
+49049000711,P57300,"Orem city, Utah",place,1.0
+49049000801,P57300,"Orem city, Utah",place,1.0
+49049000803,P57300,"Orem city, Utah",place,1.0
+49049000804,P57300,"Orem city, Utah",place,1.0
+49049000901,P57300,"Orem city, Utah",place,1.0
+49049000903,P57300,"Orem city, Utah",place,1.0
+49049000904,P57300,"Orem city, Utah",place,1.0
+49049001001,P57300,"Orem city, Utah",place,1.0
+49049001002,P57300,"Orem city, Utah",place,1.0
+49049001103,P57300,"Orem city, Utah",place,1.0
+49049001105,P57300,"Orem city, Utah",place,1.0
+49049001106,P57300,"Orem city, Utah",place,1.0
+49049001107,P57300,"Orem city, Utah",place,1.0
+49049001108,P57300,"Orem city, Utah",place,1.0
+49049001201,P57300,"Orem city, Utah",place,1.0
+49049001202,P57300,"Orem city, Utah",place,1.0
+49049001300,P57300,"Orem city, Utah",place,1.0
+49049001401,P62470,"Provo city, Utah",place,0.9814016172506739
+49049001403,P62470,"Provo city, Utah",place,1.0
+49049001404,P62470,"Provo city, Utah",place,1.0
+49049001501,P62470,"Provo city, Utah",place,0.9887854927225006
+49049001503,P62470,"Provo city, Utah",place,1.0
+49049001504,P62470,"Provo city, Utah",place,1.0
+49049001601,P62470,"Provo city, Utah",place,1.0
+49049001602,P62470,"Provo city, Utah",place,1.0
+49049001701,P62470,"Provo city, Utah",place,1.0
+49049001702,P62470,"Provo city, Utah",place,1.0
+49049001801,P62470,"Provo city, Utah",place,1.0
+49049001802,P62470,"Provo city, Utah",place,1.0
+49049001803,P62470,"Provo city, Utah",place,1.0
+49049001900,P62470,"Provo city, Utah",place,1.0
+49049002001,P62470,"Provo city, Utah",place,1.0
+49049002002,P62470,"Provo city, Utah",place,1.0
+49049002101,P62470,"Provo city, Utah",place,1.0
+49049002102,P62470,"Provo city, Utah",place,1.0
+49049002204,P62470,"Provo city, Utah",place,0.995353982300885
+49049002205,P62470,"Provo city, Utah",place,0.9990964535803026
+49049002206,P62470,"Provo city, Utah",place,1.0
+49049002208,P80420,"Vineyard town, Utah",place,1.0
+49049002209,P80420,"Vineyard town, Utah",place,0.9896614112173688
+49049002210,P57300,"Orem city, Utah",place,1.0
+49049002211,P57300,"Orem city, Utah",place,0.9985829003306566
+49049002212,P57300,"Orem city, Utah",place,0.614140312613595
+49049002213,P62470,"Provo city, Utah",place,1.0
+49049002300,P62470,"Provo city, Utah",place,1.0
+49049002400,P62470,"Provo city, Utah",place,1.0
+49049002500,P62470,"Provo city, Utah",place,1.0
+49049002702,P62470,"Provo city, Utah",place,0.9989949748743718
+49049002703,P62470,"Provo city, Utah",place,1.0
+49049002901,P72280,"Springville city, Utah",place,1.0
+49049002902,P72280,"Springville city, Utah",place,1.0
+49049003001,P72280,"Springville city, Utah",place,1.0
+49049003002,P72280,"Springville city, Utah",place,1.0
+49049003103,P72280,"Springville city, Utah",place,0.9680170575692963
+49049003104,P72280,"Springville city, Utah",place,1.0
+49049003105,P72280,"Springville city, Utah",place,1.0
+49049003106,P72280,"Springville city, Utah",place,0.9779411764705882
+49049003201,P71290,"Spanish Fork city, Utah",place,1.0
+49049003203,P71290,"Spanish Fork city, Utah",place,0.9965122072745392
+49049003204,P71290,"Spanish Fork city, Utah",place,1.0
+49049003205,P71290,"Spanish Fork city, Utah",place,1.0
+49049003301,P71290,"Spanish Fork city, Utah",place,1.0
+49049003302,P71290,"Spanish Fork city, Utah",place,1.0
+49049003401,P58730,"Payson city, Utah",place,0.9815195071868583
+49049003403,P58730,"Payson city, Utah",place,1.0
+49049003404,P58730,"Payson city, Utah",place,0.9851757729775519
+49049003405,P58730,"Payson city, Utah",place,1.0
+49049010107,P20810,"Eagle Mountain city, Utah",place,0.8787510841283608
+49049010110,P44320,"Lehi city, Utah",place,0.9953060458129929
+49049010114,P20810,"Eagle Mountain city, Utah",place,1.0
+49049010115,P20810,"Eagle Mountain city, Utah",place,1.0
+49049010116,P67825,"Saratoga Springs city, Utah",place,0.9984929442389369
+49049010117,P67825,"Saratoga Springs city, Utah",place,1.0
+49049010118,P67825,"Saratoga Springs city, Utah",place,1.0
+49049010119,P20810,"Eagle Mountain city, Utah",place,1.0
+49049010120,P20810,"Eagle Mountain city, Utah",place,1.0
+49049010121,P20810,"Eagle Mountain city, Utah",place,0.663617994257152
+49049010122,P20810,"Eagle Mountain city, Utah",place,1.0
+49049010123,P67825,"Saratoga Springs city, Utah",place,1.0
+49049010124,P44320,"Lehi city, Utah",place,0.7416493678052463
+49049010125,P67825,"Saratoga Springs city, Utah",place,1.0
+49049010126,P44320,"Lehi city, Utah",place,0.9849117174959872
+49049010127,P44320,"Lehi city, Utah",place,0.8673134094820841
+49049010128,P44320,"Lehi city, Utah",place,1.0
+49049010129,P44320,"Lehi city, Utah",place,0.9988342723916844
+49049010130,P44320,"Lehi city, Utah",place,0.9955294117647059
+49049010131,P44320,"Lehi city, Utah",place,0.48794466403162057
+49049010132,P67825,"Saratoga Springs city, Utah",place,0.9986295111923252
+49049010208,P35190,"Highland city, Utah",place,0.5300706111516922
+49049010209,P00540,"Alpine city, Utah",place,0.7893432465923172
+49049010210,P11440,"Cedar Hills city, Utah",place,0.799079754601227
+49049010211,P00540,"Alpine city, Utah",place,0.9923037455105183
+49049010212,P44320,"Lehi city, Utah",place,1.0
+49049010213,P60930,"Pleasant Grove city, Utah",place,0.5194444444444445
+49049010216,P44320,"Lehi city, Utah",place,1.0
+49049010217,P35190,"Highland city, Utah",place,0.5397337070777856
+49049010219,P35190,"Highland city, Utah",place,1.0
+49049010220,P11440,"Cedar Hills city, Utah",place,0.8412247474747475
+49049010221,P44320,"Lehi city, Utah",place,1.0
+49049010222,P44320,"Lehi city, Utah",place,0.9995777621393385
+49049010223,P35190,"Highland city, Utah",place,0.9570108477300121
+49049010224,P35190,"Highland city, Utah",place,0.7129041171594364
+49049010225,P60930,"Pleasant Grove city, Utah",place,0.8287965616045845
+49049010226,P60930,"Pleasant Grove city, Utah",place,1.0
+49049010303,P47950,"Mapleton city, Utah",place,0.9967339097022094
+49049010305,P47950,"Mapleton city, Utah",place,0.9964771011575239
+49049010306,P71290,"Spanish Fork city, Utah",place,0.9522348816827344
+49049010307,P71290,"Spanish Fork city, Utah",place,0.9812365426022762
+49049010308,P47950,"Mapleton city, Utah",place,0.40394389103476314
+49049010404,P71290,"Spanish Fork city, Utah",place,1.0
+49049010405,P71290,"Spanish Fork city, Utah",place,1.0
+49049010406,P71290,"Spanish Fork city, Utah",place,0.5670886075949367
+49049010407,P65770,"Salem city, Utah",place,0.9057315233785822
+49049010408,P65770,"Salem city, Utah",place,0.9704952581664911
+49049010409,P67770,"Santaquin city, Utah",place,0.9965063155065843
+49049010410,P58730,"Payson city, Utah",place,0.8687074829931973
+49049010411,P22370,"Elk Ridge city, Utah",place,0.5924661863228416
+49049010503,,,,0.5454298887984812
+49049010504,,,,0.5494672754946728
+49049010505,P67770,"Santaquin city, Utah",place,1.0
+49049010506,P67770,"Santaquin city, Utah",place,0.9928876244665719
+49049010600,P67770,"Santaquin city, Utah",place,0.46872875594833446
+49049010700,P01310,"American Fork city, Utah",place,0.9826741996233521
+49049010900,,,,1.0
+49049980100,,,,0.5757575757575758
+49049980200,P62470,"Provo city, Utah",place,1.0
+49049980300,P62470,"Provo city, Utah",place,0.9991907202589695
+49049980400,P62470,"Provo city, Utah",place,1.0
+49049980500,P62470,"Provo city, Utah",place,0.9969059405940595
+49049980600,P62470,"Provo city, Utah",place,0.6
+49051940501,,,,0.7662692498758072
+49051960100,P34200,"Heber city, Utah",place,0.9958133971291866
+49051960201,P34200,"Heber city, Utah",place,1.0
+49051960202,P34200,"Heber city, Utah",place,0.8674560733384262
+49051960203,,,,0.9648991784914115
+49051960204,P34200,"Heber city, Utah",place,0.7582997987927566
+49051960401,P49820,"Midway city, Utah",place,0.7488584474885844
+49051960402,P49820,"Midway city, Utah",place,0.8995389468575589
+49051960500,,,,0.6975425330812854
+49051980100,P34200,"Heber city, Utah",place,0.8
+49053270101,P76900,"Toquerville city, Utah",place,0.3652248028979331
+49053270102,P35300,"Hildale city, Utah",place,0.32357163364915303
+49053270200,P23420,"Enterprise city, Utah",place,0.5711468019160327
+49053270301,P65330,"St. George city, Utah",place,0.6714961110263841
+49053270302,,,,0.5379139585267719
+49053270401,P38710,"Ivins city, Utah",place,0.8874143835616438
+49053270402,P38710,"Ivins city, Utah",place,0.9475229357798165
+49053270501,P67660,"Santa Clara city, Utah",place,0.8682256867112101
+49053270502,P67660,"Santa Clara city, Utah",place,0.8605554476597398
+49053270601,P65330,"St. George city, Utah",place,1.0
+49053270602,P65330,"St. George city, Utah",place,1.0
+49053270701,P65330,"St. George city, Utah",place,1.0
+49053270702,P65330,"St. George city, Utah",place,1.0
+49053270802,P81960,"Washington city, Utah",place,0.9978340327602545
+49053270803,P81960,"Washington city, Utah",place,0.9980336074365391
+49053270804,P81960,"Washington city, Utah",place,0.9991319444444444
+49053270805,P81960,"Washington city, Utah",place,1.0
+49053270806,P81960,"Washington city, Utah",place,1.0
+49053270901,P37170,"Hurricane city, Utah",place,0.9248470012239902
+49053270903,P37170,"Hurricane city, Utah",place,1.0
+49053270904,P37170,"Hurricane city, Utah",place,1.0
+49053270905,P37170,"Hurricane city, Utah",place,0.9987694200892171
+49053271000,P43440,"La Verkin city, Utah",place,0.9423035053342043
+49053271101,P65330,"St. George city, Utah",place,0.9217765992707988
+49053271102,P65330,"St. George city, Utah",place,1.0
+49053271200,P65330,"St. George city, Utah",place,0.9888166449934981
+49053271300,P65330,"St. George city, Utah",place,1.0
+49053271400,P65330,"St. George city, Utah",place,1.0
+49053271501,P65330,"St. George city, Utah",place,0.9972637339507472
+49053271502,P65330,"St. George city, Utah",place,1.0
+49053271600,P65330,"St. George city, Utah",place,1.0
+49053271702,P65330,"St. George city, Utah",place,0.9998120889445662
+49053271703,P65330,"St. George city, Utah",place,0.9439922747965237
+49053271704,P65330,"St. George city, Utah",place,1.0
+49053271800,P65330,"St. George city, Utah",place,1.0
+49055979100,,,,0.42719227674979887
+49057200100,P55980,"Ogden city, Utah",place,1.0
+49057200202,P55980,"Ogden city, Utah",place,1.0
+49057200203,P55980,"Ogden city, Utah",place,0.9996309963099631
+49057200204,P55980,"Ogden city, Utah",place,0.8026492608946055
+49057200301,P55980,"Ogden city, Utah",place,1.0
+49057200302,P55980,"Ogden city, Utah",place,1.0
+49057200400,P55980,"Ogden city, Utah",place,1.0
+49057200500,P55980,"Ogden city, Utah",place,1.0
+49057200600,P55980,"Ogden city, Utah",place,1.0
+49057200700,P55980,"Ogden city, Utah",place,0.9990825688073395
+49057200800,P55980,"Ogden city, Utah",place,1.0
+49057200900,P55980,"Ogden city, Utah",place,1.0
+49057201100,P55980,"Ogden city, Utah",place,1.0
+49057201200,P55980,"Ogden city, Utah",place,1.0
+49057201301,P55980,"Ogden city, Utah",place,1.0
+49057201302,P55980,"Ogden city, Utah",place,1.0
+49057201400,P55980,"Ogden city, Utah",place,1.0
+49057201500,P55980,"Ogden city, Utah",place,1.0
+49057201600,P55980,"Ogden city, Utah",place,1.0
+49057201700,P55980,"Ogden city, Utah",place,1.0
+49057201800,P55980,"Ogden city, Utah",place,1.0
+49057201900,P55980,"Ogden city, Utah",place,0.9929906542056075
+49057202000,P55980,"Ogden city, Utah",place,0.9811151079136691
+49057210101,,,,0.6993694829760404
+49057210102,,,,0.9962799348988607
+49057210201,P55100,"North Ogden city, Utah",place,1.0
+49057210203,P55100,"North Ogden city, Utah",place,1.0
+49057210204,P55100,"North Ogden city, Utah",place,0.9821786143372047
+49057210303,P61150,"Pleasant View city, Utah",place,0.574718275355218
+49057210304,P61150,"Pleasant View city, Utah",place,0.9092329052412357
+49057210305,P33540,"Harrisville city, Utah",place,0.547104580812446
+49057210306,P33540,"Harrisville city, Utah",place,0.7230514096185738
+49057210404,P48300,"Marriott-Slaterville city, Utah",place,0.4600084638171815
+49057210405,P24850,"Farr West city, Utah",place,0.41519756838905775
+49057210406,P24850,"Farr West city, Utah",place,1.0
+49057210407,P60710,"Plain City city, Utah",place,0.794348026416833
+49057210408,P60710,"Plain City city, Utah",place,0.6625595071408569
+49057210508,P65110,"Roy city, Utah",place,1.0
+49057210509,P65110,"Roy city, Utah",place,0.9927868852459016
+49057210510,P65110,"Roy city, Utah",place,1.0
+49057210511,P64010,"Riverdale city, Utah",place,0.9978581627796288
+49057210512,P64010,"Riverdale city, Utah",place,0.9970958373668926
+49057210513,P65110,"Roy city, Utah",place,0.7198836675340579
+49057210514,P82930,"West Haven city, Utah",place,0.6398206575888409
+49057210515,P36400,"Hooper city, Utah",place,0.6144238517324738
+49057210516,P36400,"Hooper city, Utah",place,0.9988360492184902
+49057210517,P82930,"West Haven city, Utah",place,0.8141840913990084
+49057210518,P82930,"West Haven city, Utah",place,0.7414309031556039
+49057210600,P65110,"Roy city, Utah",place,1.0
+49057210701,P65110,"Roy city, Utah",place,1.0
+49057210703,P65110,"Roy city, Utah",place,1.0
+49057210704,P65110,"Roy city, Utah",place,1.0
+49057210800,P70960,"South Ogden city, Utah",place,1.0
+49057210900,P70960,"South Ogden city, Utah",place,1.0
+49057211000,P82070,"Washington Terrace city, Utah",place,0.9990947495473748
+49057211100,P82070,"Washington Terrace city, Utah",place,1.0
+49057211201,,,,0.49329540837058106
+49057211202,P70960,"South Ogden city, Utah",place,0.7616754232340922

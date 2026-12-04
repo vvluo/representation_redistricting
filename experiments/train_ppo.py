@@ -7,7 +7,9 @@ h_theta is the Q-network's embedding (same class, same 120 -> 84 default), so
 --init-embedding can start it from a trained DQN/DDQN model.pt.  x_state is the map's
 features that belong to no single flip: districts + family blocks by default; add
 --critic-phi (objective levels phi(s)) and --critic-time (t / horizon) to give the
-critic more.
+critic more.  --baseline expected adds b(s) = sum_a pi(a|s) r(s, a), the policy's exact expected
+immediate reward (every candidate's reward is computed anyway), to V_phi, which then only learns the
+remainder; the advantage becomes r(s, a) - E_pi[r] + gamma-discounted future terms.
 
 Same loop and defaults as CleanRL where they apply (Adam 2.5e-4 annealed to 0, 4 envs
 x 128 steps per rollout, GAE gamma 0.99 lambda 0.95, 4 epochs x 4 minibatches, clip
@@ -55,6 +57,8 @@ def parse(argv=None):
     a("--pool-pp-min", type=float, default=0.05, help="recom pools: drop plans with a district below this PP")
     a("--moves", default="flip", help="move types, comma-separated from flip,patch,recom,recomp (redistricting/rl/moves.py); "
       "recomp = previewed ReCom (sampled redraws, polished, offered with their exact reward)")
+    a("--county-recom", action="store_true",
+      help="county-aware ReCom: ReCom starts and ReCom moves cut along county lines (search.recom.tree_region)")
     a("--recomp-every", type=int, default=None, help="recomp: offer every this many moves (default 25)")
     a("--recomp-until", type=float, default=None, help="recomp: offer while t < this fraction of the horizon (default 0.5)")
     a("--recomp-pairs", type=int, default=None, help="recomp: district pairs per offer (default 2)")
@@ -98,6 +102,10 @@ def parse(argv=None):
     a("--critic-hidden", default="64,64")
     a("--critic-phi", action="store_true", help="critic also sees the objective levels phi(s)")
     a("--critic-time", action="store_true", help="critic also sees t / horizon")
+    a("--baseline", default="critic", choices=["critic", "expected"],
+      help="value baseline: 'critic' = V_phi(s); 'expected' = b(s) + V_phi(s), b(s) = sum_a pi(a|s) r(s, a), "
+           "the policy's exact expected immediate reward (every candidate's reward is known), so the critic "
+           "learns only the remainder")
     a("--arch", default="mlp", choices=["mlp", "gnn"],
       help="mlp: actor on the flip rows only; gnn: rows + graph context (redistricting/rl/gnn.py)")
     a("--gnn-hidden", type=int, default=32); a("--gnn-layers", type=int, default=3, help="tract-graph hops")
@@ -156,7 +164,7 @@ def main(argv=None):
                                        weights=weights, horizon=horizon, pool_strategy=args.pool_strategy, pool_pp_min=args.pool_pp_min, valid_pp_min=args.valid_pp_min, water=args.water, feature_set=args.feature_set, moves=args.moves,
                                        patch_sizes=tuple(int(k) for k in args.patch_sizes.split(",")), patch_max=args.patch_max,
                                        explore_tol_final=args.explore_tol_final, reward_groups=args.reward_groups,
-                                       anneal="default" if args.anneal else None,
+                                       anneal="default" if args.anneal else None, county_recom=args.county_recom,
                                        recomp={k: getattr(args, f"recomp_{k}") for k in ("every", "until", "pairs", "k", "polish")
                                                if getattr(args, f"recomp_{k}") is not None}, **kw)
     envs = [mk(pool_size=args.pool_size) for _ in range(args.num_envs)]
@@ -180,6 +188,9 @@ def main(argv=None):
         raise SystemExit("patch / recom / recomp moves are for the MLP actor (their rows have no tract-graph context)")
     if gnn and args.anneal:
         raise SystemExit("--anneal is for the MLP actor (the GNN actor has no schedule inputs)")
+    if gnn and args.baseline == "expected":
+        raise SystemExit("--baseline expected is for the MLP actor")
+    expected = args.baseline == "expected"
     gk = dict(gnn_hidden=args.gnn_hidden, gnn_layers=args.gnn_layers, district_layers=args.district_layers, readout=args.gnn_readout)
     if gnn:
         from redistricting.rl.gnn import TractGraph, GraphActor, GraphCritic, build_ctx, extras
@@ -210,6 +221,17 @@ def main(argv=None):
     eps_log = csv.writer(open(out / "episodes.csv", "w"))
     eps_log.writerow(["step", "return", "length", "J_final", "best_J", "final_within_tol", "cracked_final"])
 
+    def eb(e, o, probs=None):
+        """b(s) = sum_a pi(a|s) r(s, a) in scaled reward units, for e's current observation o (--baseline expected)."""
+        n = legal(o)
+        if not expected or n == 0:
+            return 0.0
+        if probs is None:
+            with torch.no_grad():
+                probs = torch.softmax(actor(torch.as_tensor(o["x"][:n])), 0)
+        cr = np.asarray(e.cand_reward[:n], float)
+        return scale * float(probs.numpy().astype(float) @ np.where(np.isfinite(cr), cr, 0.0))
+
     obs = [e.reset(seed=args.seed + k)[0] for k, e in enumerate(envs)]
     done = torch.zeros(E); ep_ret = np.zeros(E); ep_len = np.zeros(E, int)
     step = 0; t0 = time.time(); recent = []; kinds = {"flip": 0, "patch": 0, "recom": 0, "recomp": 0}; fails = 0
@@ -221,6 +243,7 @@ def main(argv=None):
             actor.cache(); critic.body.cache(graph)
         S = torch.zeros(T, E, env.F.state_dim); A = torch.zeros(T, E, dtype=torch.long)
         LP = torch.zeros(T, E); R = torch.zeros(T, E); D = torch.zeros(T, E); V = torch.zeros(T, E)
+        B = torch.zeros(T, E)                                  # b(s) part of V (--baseline expected)
         for t in range(T):
             step += E
             D[t] = done
@@ -241,6 +264,8 @@ def main(argv=None):
                         if n:
                             dist = actor.dist(torch.as_tensor(x), torch.ones(n, dtype=torch.bool))
                             a = dist.sample(); A[t, k] = a; LP[t, k] = dist.log_prob(a)
+                        if expected:
+                            B[t, k] = eb(e, obs[k], dist.probs if n else None); V[t, k] += B[t, k]
                 nobs, r, term, trunc, info = e.step(int(A[t, k]) if n else 0)
                 if "kind" in info:
                     kinds[info["kind"]] += 1
@@ -249,7 +274,7 @@ def main(argv=None):
                 if trunc and not term:                         # time limit: bootstrap from V(s_T)
                     with torch.no_grad():
                         sT = torch.as_tensor(nobs["s"])
-                        rr += args.gamma * float(critic(sT[None], vctx([nobs]))[0] if gnn else critic(sT))
+                        rr += args.gamma * (float(critic(sT[None], vctx([nobs]))[0] if gnn else critic(sT)) + eb(e, nobs))
                 R[t, k] = rr; ep_ret[k] += r; ep_len[k] += 1
                 if n == 0:
                     term = True                               # no legal flip: nothing to learn here
@@ -263,6 +288,8 @@ def main(argv=None):
         with torch.no_grad():
             sN = torch.as_tensor(np.array([o["s"] for o in obs]))
             nv = critic(sN, vctx(obs)) if gnn else critic(sN)
+            if expected:
+                nv = nv + torch.tensor([eb(e, obs[k]) for k, e in enumerate(envs)], dtype=nv.dtype)
         if gnn:
             actor.uncache(); critic.body.uncache()
         adv, ret = gae(R, V, D, nv, done, args.gamma, args.gae_lambda)
@@ -273,7 +300,7 @@ def main(argv=None):
         keep = np.array([len(x) > 0 for x in flat_rows])
         idx_all = np.flatnonzero(keep)
         bS, bA, bLP = S.reshape(-1, env.F.state_dim), A.reshape(-1), LP.reshape(-1)
-        bAdv, bRet, bV = adv.reshape(-1), ret.reshape(-1), V.reshape(-1)
+        bAdv, bRet, bV, bB = adv.reshape(-1), ret.reshape(-1), V.reshape(-1), B.reshape(-1)
         rng = np.random.default_rng(args.seed * 100003 + it)
         clipfracs = []
         for epoch in range(args.update_epochs):
@@ -286,7 +313,7 @@ def main(argv=None):
                     ctx = build_ctx(graph, [flat_items[i] for i in ix], X.shape[1])
                     dist = actor.dist(X, M, ctx); newv = critic(bS[ix_t], ctx)
                 else:
-                    dist = actor.dist(X, M); newv = critic(bS[ix_t])
+                    dist = actor.dist(X, M); newv = critic(bS[ix_t]) + bB[ix_t]
                 newlp = dist.log_prob(bA[ix_t]); ent = dist.entropy()
                 logratio = newlp - bLP[ix_t]; ratio = logratio.exp()
                 with torch.no_grad():

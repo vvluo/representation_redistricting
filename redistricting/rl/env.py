@@ -48,6 +48,19 @@ ANNEAL_TERMS = ("compactness", "ppfloor", "excess", "maxdev", "population")
 RECOMP_DEFAULTS = dict(every=25, until=0.5, pairs=2, k=4, polish=10)
 
 
+def load_localities(g, state):
+    """(N,) locality id per unit from data/localities/<ST>_tract_locality.csv (-1 = none), or None
+    when the state has no table (experiments/build_localities.py)."""
+    import pandas as pd
+    f = Path(__file__).resolve().parents[2] / "data" / "localities" / f"{state}_tract_locality.csv"
+    if not f.exists():
+        return None
+    L = pd.read_csv(f, dtype=str, keep_default_na=False).set_index("geoid")["loc"]
+    loc = L.reindex(list(g.gid)).fillna("").to_numpy()
+    ids = {v: k for k, v in enumerate(sorted(set(loc) - {""}))}
+    return np.array([ids.get(v, -1) for v in loc], np.int64)
+
+
 def default_weights(families, explore=False):
     w = {"compactness": 1.0, **{f: 1.0 for f in families}}
     if explore:
@@ -64,7 +77,7 @@ def run_env_kw(args):
                 patch_sizes=tuple(int(k) for k in str(sizes).split(",")), patch_max=args.get("patch_max") or 64,
                 explore_tol_final=args.get("explore_tol_final"), reward_groups=args.get("reward_groups"),
                 d_gate=None if args.get("no_gate") else "default",
-                anneal="default" if args.get("anneal") else None,
+                anneal="default" if args.get("anneal") else None, county_recom=bool(args.get("county_recom")),
                 recomp={k: args[f"recomp_{k}"] for k in RECOMP_DEFAULTS if args.get(f"recomp_{k}") is not None})
 
 
@@ -77,7 +90,8 @@ class RedistrictingEnv(gym.Env):
                  max_actions=None, families=None, alpha=0.25, tau=None, data_dir=None,
                  pool_dir=None, pair=None, pair_boost=0.7, pair_reach=5.0, d_gate="default",
                  tm=None, tm_kw=None, water="drop", feature_set=None, moves=("flip",), patch_sizes=(3, 6),
-                 patch_max=64, explore_tol_final=None, reward_groups=None, county=None,
+                 patch_max=64, explore_tol_final=None, reward_groups=None, county=None, place=None,
+                 county_out=None, county_recom=False,
                  anneal=None, recomp=None):
         super().__init__()
         self.g, self.p, self.tol = load_state(state, level, p=p, tol=tol, data_dir=data_dir, water=water)
@@ -88,8 +102,13 @@ class RedistrictingEnv(gym.Env):
         if tm is None:                                # on when the reward uses a tm_ term
             tm = any(k.startswith("tm_") for k in (weights or {}))
         gate_kw.update(tm=tm, tm_kw=tm_kw)
-        if county is None:                            # on when the reward uses a county_ term
-            county = any(k.startswith("county_") for k in (weights or {}))
+        if county is None:                            # on when the reward uses county_pieces / county_cut
+            county = any(k in ("county_pieces", "county_cut") for k in (weights or {}))
+        if county_out is None:                        # on when the reward uses county_out
+            county_out = "county_out" in (weights or {})
+        if place is None:                             # on when the reward uses a place_ term
+            place = any(k.startswith("place_") for k in (weights or {}))
+        place_ids = load_localities(self.g, self.state_abbr)      # None when no table for this state
         self.moves = tuple(moves.split(",")) if isinstance(moves, str) else tuple(moves or ("flip",))
         if not set(self.moves) <= {"flip", "patch", "recom", "recomp"} or "flip" not in self.moves:
             raise ValueError(f"moves must include flip and be drawn from flip, patch, recom, recomp: {self.moves}")
@@ -105,6 +124,7 @@ class RedistrictingEnv(gym.Env):
                               pair=pair, pair_boost=pair_boost, pair_reach=pair_reach,
                               explore_tol=explore_tol, feature_set=feature_set or DEFAULT_FEATURE_SET,
                               move_cols=self.moves != ("flip",), reward_groups=reward_groups, county=county,
+                              place_ids=place_ids, place=place, county_out=county_out,
                               sched_cols=self.anneal is not None, **gate_kw)
         self.explore_tol = self.F.explore_tol
         # the band may narrow over an episode: explore_tol -> explore_tol_final (>= tol) linearly in t / horizon
@@ -112,7 +132,8 @@ class RedistrictingEnv(gym.Env):
         self.mgen = None
         if self.moves != ("flip",):
             from .moves import MoveGen
-            self.mgen = MoveGen(self.F, patch_sizes, patch_max if "patch" in self.moves else 0)
+            self.mgen = MoveGen(self.F, patch_sizes, patch_max if "patch" in self.moves else 0,
+                                region=self.F.cid if county_recom else None)
         self._pair_args, self._eval_pairs = (pair_boost, pair_reach), None
         self._eval_tm, self._tm_kw = None, tm_kw
         self.weights = dict(weights) if weights is not None else \
@@ -122,6 +143,8 @@ class RedistrictingEnv(gym.Env):
             raise ValueError(f"unknown reward terms {sorted(unknown)}")
         self.horizon = horizon or self.g.N
         self.pool_strategy, self.pool_pp_min, self.valid_pp_min = pool_strategy, pool_pp_min, valid_pp_min
+        # county_recom: ReCom starts (pool_strategy recom) and ReCom moves follow county lines
+        self.county_recom = bool(county_recom)
         self.pool = np.asarray(pool) if pool is not None else self._pool(pool_size, pool_seed, strict_pool, pool_dir)
 
         if max_actions is None:                      # headroom over the pool's legal-move counts
@@ -150,12 +173,13 @@ class RedistrictingEnv(gym.Env):
         tag = "strict" if strict else "loose"
         if self.pool_strategy == "recom":                 # ReCom pools: own cache name incl. the PP floor
             from .pool import RECOM_POOL_VERSION
-            tag = f"recom{RECOM_POOL_VERSION}_pp{self.pool_pp_min or 0}"
+            tag = f"recom{RECOM_POOL_VERSION}_pp{self.pool_pp_min or 0}" + ("_cty" if self.county_recom else "")
         f = d / f"{self.state_abbr}_{self.level}_p{self.p}_tol{self.tol}_n{n}_s{seed}_{tag}_{key}.npz"
         if f.exists():
             return np.load(f)["pool"]
         if self.pool_strategy == "recom":
-            P, names = build_recom_pool(self.F, n=n, seed=seed, pp_min=self.pool_pp_min)
+            P, names = build_recom_pool(self.F, n=n, seed=seed, pp_min=self.pool_pp_min,
+                                        region=self.F.cid if self.county_recom else None)
         else:
             P, names = build_pool(self.F, n=n, seed=seed, strict=strict)
         d.mkdir(parents=True, exist_ok=True)
@@ -376,6 +400,8 @@ class RedistrictingEnv(gym.Env):
                **{f"tm_coh_{f}": float(tc[k]) for k, f in enumerate(self.F.families)},
                **{f"tmstat_{k}": v for k, v in tm_stats(tm, st.a, sh, self.p, self.F.families, self.F.groups).items()}}
         phi = {**phi, **self.F.county_metrics(st.a)}          # county splits, rewarded or not
+        if self.F.lid is not None:                            # locality splits, where a table exists
+            phi = {**phi, **self.F.place_metrics(st.a)}
         rows, fam = self.F.representation(st)
         r = st.sums[:, 0] / self.F.ideal - 1
         pp = self.F._pp(st.sums[:, 1], st.perim)

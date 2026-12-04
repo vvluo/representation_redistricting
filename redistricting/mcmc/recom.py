@@ -11,12 +11,15 @@ the uniform ZDD sample has no power.
 import random
 from collections import defaultdict
 import numpy as np
-from ..search.recom import induced, tree_ust
+from ..search.recom import induced, tree_ust, tree_region, region_cut
 
 
 class ReComChain:
-    def __init__(self, g, labels, p, walk_tol, seed):
+    def __init__(self, g, labels, p, walk_tol, seed, region=None):
+        """region: optional (N,) ids (counties); then trees and cuts follow region lines
+        (search.recom.tree_region / region_cut), a county-aware ReCom."""
         self.g, self.p = g, p
+        self.region = None if region is None else [int(x) for x in region]
         self.rng = random.Random(seed)
         self.a = [int(x) for x in labels]
         ideal = g.pop.sum() / p
@@ -35,7 +38,8 @@ class ReComChain:
         self.steps += 1
         d1, d2 = self.rng.choice(self._pairs())
         nodes = [u for u, d in enumerate(self.a) if d in (d1, d2)]
-        parent = tree_ust(self.g, induced(self.g, nodes), self.rng)
+        sub_ = induced(self.g, nodes)
+        parent = tree_ust(self.g, sub_, self.rng) if self.region is None else tree_region(self.g, sub_, self.rng, self.region)
         children = defaultdict(list); root = None
         for v, q in parent.items():
             if q is None: root = v
@@ -51,7 +55,7 @@ class ReComChain:
               and self.lo <= sub[v] <= self.hi and self.lo <= tot - sub[v] <= self.hi]
         if not ok:
             return False
-        v = self.rng.choice(ok)
+        v = self.rng.choice(ok) if self.region is None else region_cut(ok, parent, self.region, self.rng)
         A = set(); st = [v]
         while st:
             u = st.pop(); A.add(u); st.extend(children[u])

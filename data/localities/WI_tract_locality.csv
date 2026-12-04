@@ -1,0 +1,1543 @@
+geoid,loc,name,kind,share
+55001950100,M00169275,"Rome town, Adams County, Wisconsin",mcd,0.9133251079580506
+55001950201,M00177800,"Strongs Prairie town, Adams County, Wisconsin",mcd,0.575036075036075
+55001950203,M00107300,"Big Flats town, Adams County, Wisconsin",mcd,0.5422459893048128
+55001950204,M00107300,"Big Flats town, Adams County, Wisconsin",mcd,0.26792223572296475
+55001950400,P00275,"Adams city, Wisconsin",place,0.3921175684702739
+55001950501,M00165825,"Quincy town, Adams County, Wisconsin",mcd,0.7785613540197461
+55001950502,M00156525,"New Chester town, Adams County, Wisconsin",mcd,0.45456953642384107
+55001950700,M00119575,"Dell Prairie town, Adams County, Wisconsin",mcd,0.43366126030311086
+55003940000,M00371350,"Sanborn town, Ashland County, Wisconsin",mcd,0.6684414327202324
+55003950300,P03225,"Ashland city, Wisconsin",place,1.0
+55003950400,P03225,"Ashland city, Wisconsin",place,1.0
+55003950500,M00386850,"White River town, Ashland County, Wisconsin",mcd,0.310126582278481
+55003950600,P50700,"Mellen city, Wisconsin",place,0.5147492625368731
+55003950700,M00337775,"Jacobs town, Ashland County, Wisconsin",mcd,0.315712187958884
+55003950800,P03225,"Ashland city, Wisconsin",place,0.8670848267622461
+55003990000,,,,1.0
+55005000100,M00513500,"Cedar Lake town, Barron County, Wisconsin",mcd,0.2737216993131519
+55005000200,P18025,"Cumberland city, Wisconsin",place,0.5560186320176513
+55005000300,P81075,"Turtle Lake village, Wisconsin",place,0.22931611669057866
+55005000400,P04875,"Barron city, Wisconsin",place,0.6584935614746869
+55005000500,P67350,"Rice Lake city, Wisconsin",place,0.9602309172546504
+55005000601,P67350,"Rice Lake city, Wisconsin",place,0.7818329278183292
+55005000602,P67350,"Rice Lake city, Wisconsin",place,0.7104906478720521
+55005000800,M00576600,"Stanley town, Barron County, Wisconsin",mcd,0.35136602134973766
+55005000900,M00548825,"Maple Grove town, Barron County, Wisconsin",mcd,0.1711348518443862
+55005001001,M00565200,"Prairie Lake town, Barron County, Wisconsin",mcd,0.4144702842377261
+55005001003,P14325,"Chetek city, Wisconsin",place,0.5432482887367766
+55005001004,P14325,"Chetek city, Wisconsin",place,0.3257271815446339
+55007960100,M00770300,"Russell town, Bayfield County, Wisconsin",mcd,0.47917309472385067
+55007960200,M00760775,"Oulu town, Bayfield County, Wisconsin",mcd,0.29442691903259727
+55007960300,P83525,"Washburn city, Wisconsin",place,0.5587033505856714
+55007960401,M00737200,"Iron River town, Bayfield County, Wisconsin",mcd,0.5379807692307692
+55007960402,M00722925,"Eileen town, Bayfield County, Wisconsin",mcd,0.23335488041370395
+55007960600,M00711675,"Cable town, Bayfield County, Wisconsin",mcd,0.382168458781362
+55007990000,,,,1.0
+55009000100,P31000,"Green Bay city, Wisconsin",place,1.0
+55009000200,P31000,"Green Bay city, Wisconsin",place,1.0
+55009000302,P31000,"Green Bay city, Wisconsin",place,1.0
+55009000303,P31000,"Green Bay city, Wisconsin",place,1.0
+55009000401,P31000,"Green Bay city, Wisconsin",place,1.0
+55009000402,P31000,"Green Bay city, Wisconsin",place,1.0
+55009000500,P31000,"Green Bay city, Wisconsin",place,1.0
+55009000600,P31000,"Green Bay city, Wisconsin",place,1.0
+55009000700,P31000,"Green Bay city, Wisconsin",place,1.0
+55009000800,P31000,"Green Bay city, Wisconsin",place,1.0
+55009000900,P31000,"Green Bay city, Wisconsin",place,1.0
+55009001000,P31000,"Green Bay city, Wisconsin",place,1.0
+55009001100,P31000,"Green Bay city, Wisconsin",place,1.0
+55009001200,P31000,"Green Bay city, Wisconsin",place,1.0
+55009001300,P31000,"Green Bay city, Wisconsin",place,1.0
+55009001400,P31000,"Green Bay city, Wisconsin",place,1.0
+55009001600,P31000,"Green Bay city, Wisconsin",place,1.0
+55009001701,P31000,"Green Bay city, Wisconsin",place,1.0
+55009001702,P31000,"Green Bay city, Wisconsin",place,1.0
+55009001801,P31000,"Green Bay city, Wisconsin",place,1.0
+55009001802,P31000,"Green Bay city, Wisconsin",place,0.794934765924789
+55009002001,P31000,"Green Bay city, Wisconsin",place,1.0
+55009002002,P31000,"Green Bay city, Wisconsin",place,1.0
+55009002003,P31000,"Green Bay city, Wisconsin",place,1.0
+55009010100,P19775,"De Pere city, Wisconsin",place,1.0
+55009010201,P19775,"De Pere city, Wisconsin",place,1.0
+55009010202,P19775,"De Pere city, Wisconsin",place,1.0
+55009010300,P19775,"De Pere city, Wisconsin",place,0.6850048017560708
+55009020100,M00972200,"Scott town, Brown County, Wisconsin",mcd,0.39539281416537736
+55009020203,P77975,"Suamico village, Wisconsin",place,1.0
+55009020204,P77975,"Suamico village, Wisconsin",place,1.0
+55009020502,P35950,"Howard village, Wisconsin",place,1.0
+55009020504,P35950,"Howard village, Wisconsin",place,1.0
+55009020505,P35950,"Howard village, Wisconsin",place,1.0
+55009020506,P35950,"Howard village, Wisconsin",place,1.0
+55009020600,P19700,"Denmark village, Wisconsin",place,0.4275568181818182
+55009020702,M00943090,"Ledgeview town, Brown County, Wisconsin",mcd,0.8673684210526316
+55009020703,P06350,"Bellevue village, Wisconsin",place,1.0
+55009020704,P06350,"Bellevue village, Wisconsin",place,1.0
+55009020800,P01150,"Allouez village, Wisconsin",place,1.0
+55009020900,P01150,"Allouez village, Wisconsin",place,1.0
+55009021000,P01150,"Allouez village, Wisconsin",place,1.0
+55009021200,P01150,"Allouez village, Wisconsin",place,1.0
+55009021301,P03425,"Ashwaubenon village, Wisconsin",place,1.0
+55009021302,P03425,"Ashwaubenon village, Wisconsin",place,0.9244644870349493
+55009021303,P03425,"Ashwaubenon village, Wisconsin",place,1.0
+55009021304,P03425,"Ashwaubenon village, Wisconsin",place,1.0
+55009021400,P89150,"Wrightstown village, Wisconsin",place,0.3541717641301688
+55009021500,M00954300,"Morrison town, Brown County, Wisconsin",mcd,0.5200123152709359
+55009021600,P65675,"Pulaski village, Wisconsin",place,0.5666821922061792
+55009940002,P31000,"Green Bay city, Wisconsin",place,0.9655172413793104
+55009940003,P31000,"Green Bay city, Wisconsin",place,1.0
+55009940004,P31000,"Green Bay city, Wisconsin",place,1.0
+55009940005,P35150,"Hobart village, Wisconsin",place,1.0
+55009940006,M00942900,"Lawrence town, Brown County, Wisconsin",mcd,0.4917770671539516
+55009940007,P19775,"De Pere city, Wisconsin",place,0.7615546218487395
+55009940008,M00942900,"Lawrence town, Brown County, Wisconsin",mcd,0.5315315315315315
+55009980000,P01150,"Allouez village, Wisconsin",place,1.0
+55011960100,M01155450,"Naples town, Buffalo County, Wisconsin",mcd,0.2238749046529367
+55011960200,P53600,"Mondovi city, Wisconsin",place,0.9499832158442431
+55011960300,P01225,"Alma city, Wisconsin",place,0.34829268292682924
+55011960400,P11062,"Buffalo City city, Wisconsin",place,0.4075273168757588
+55011960500,P26850,"Fountain City city, Wisconsin",place,0.25226917057902976
+55013970400,P85025,"Webster village, Wisconsin",place,0.15729817256534814
+55013970600,M01319925,"Dewey town, Burnett County, Wisconsin",mcd,0.2617675312199808
+55013970700,M01350650,"Meenon town, Burnett County, Wisconsin",mcd,0.27076923076923076
+55013970800,P74175,"Siren village, Wisconsin",place,0.3338735818476499
+55013970900,P30450,"Grantsburg village, Wisconsin",place,0.4380764163372859
+55013971000,M01380375,"Trade Lake town, Burnett County, Wisconsin",mcd,0.4481903817550818
+55015020100,P09725,"Brillion city, Wisconsin",place,0.6640879478827362
+55015020200,P34575,"Hilbert village, Wisconsin",place,0.325
+55015020303,P02375,"Appleton city, Wisconsin",place,1.0
+55015020304,P02375,"Appleton city, Wisconsin",place,1.0
+55015020306,P32790,"Harrison village, Wisconsin",place,0.5358308500070952
+55015020308,P32790,"Harrison village, Wisconsin",place,0.595792029132106
+55015020400,M01577425,"Stockbridge town, Calumet County, Wisconsin",mcd,0.4200636021971668
+55015020500,P14475,"Chilton city, Wisconsin",place,0.7792434529582929
+55015020600,P56800,"New Holstein city, Wisconsin",place,0.6294326241134752
+55015020700,P32790,"Harrison village, Wisconsin",place,1.0
+55015020800,P02375,"Appleton city, Wisconsin",place,0.6363343533580287
+55017010100,P22300,"Eau Claire city, Wisconsin",place,0.6260343730108211
+55017010200,P41525,"Lake Hallie village, Wisconsin",place,0.6658027554221798
+55017010300,P14575,"Chippewa Falls city, Wisconsin",place,0.9850746268656716
+55017010400,M01786537,"Wheaton town, Chippewa County, Wisconsin",mcd,0.4876138433515483
+55017010500,P14575,"Chippewa Falls city, Wisconsin",place,0.9014349162965494
+55017010700,M01740900,"Lafayette town, Chippewa County, Wisconsin",mcd,0.6813228585909782
+55017010800,P76625,"Stanley city, Wisconsin",place,0.20974690360796985
+55017010900,P76625,"Stanley city, Wisconsin",place,0.43773143636717987
+55017011001,P17100,"Cornell city, Wisconsin",place,0.42508813160987075
+55017011002,M01721600,"Eagle Point town, Chippewa County, Wisconsin",mcd,0.5169885113664141
+55017011100,M01708250,"Bloomer town, Chippewa County, Wisconsin",mcd,0.2428842504743833
+55017011200,P08225,"Bloomer city, Wisconsin",place,0.5397127784290738
+55019950100,P00100,"Abbotsford city, Wisconsin",place,0.3382084095063985
+55019950200,P60825,"Owen city, Wisconsin",place,0.19669315009662874
+55019950300,P79625,"Thorp city, Wisconsin",place,0.38150903294367694
+55019950400,P31575,"Greenwood city, Wisconsin",place,0.2631186272071624
+55019950500,P46075,"Loyal city, Wisconsin",place,0.24451219512195121
+55019950600,M01927775,"Fremont town, Clark County, Wisconsin",mcd,0.2748795306934842
+55019950700,P55800,"Neillsville city, Wisconsin",place,0.6730660643704122
+55019950800,M01951125,"Mentor town, Clark County, Wisconsin",mcd,0.17511225144323284
+55021970100,M02172250,"Scott town, Columbia County, Wisconsin",mcd,0.19053427665284214
+55021970200,P61100,"Pardeeville village, Wisconsin",place,0.35027866914372574
+55021970300,P88150,"Wisconsin Dells city, Wisconsin",place,0.6052891744933268
+55021970401,P64100,"Portage city, Wisconsin",place,0.8803908355795148
+55021970402,P64100,"Portage city, Wisconsin",place,0.9259927797833934
+55021970500,P64100,"Portage city, Wisconsin",place,0.9930779880018459
+55021970600,M02160925,"Pacific town, Columbia County, Wisconsin",mcd,0.522623495226235
+55021970700,P64900,"Poynette village, Wisconsin",place,0.5613315093479252
+55021970800,P45350,"Lodi city, Wisconsin",place,0.5516464471403812
+55021970900,M02145375,"Lodi town, Columbia County, Wisconsin",mcd,0.5940286128965374
+55021971000,P68100,"Rio village, Wisconsin",place,0.28422656845313693
+55021971100,P25150,"Fall River village, Wisconsin",place,0.48245379051701043
+55021971200,P16450,"Columbus city, Wisconsin",place,0.9586290462177601
+55023960100,M02315075,"Clayton town, Crawford County, Wisconsin",mcd,0.3666782851167654
+55023960200,M02372500,"Seneca town, Crawford County, Wisconsin",mcd,0.3653184165232358
+55023960300,M02321925,"Eastman town, Crawford County, Wisconsin",mcd,0.2685258964143426
+55023960400,M02365075,"Prairie du Chien town, Crawford County, Wisconsin",mcd,0.27192386131883073
+55023960500,P65050,"Prairie du Chien city, Wisconsin",place,1.0
+55023960600,P65050,"Prairie du Chien city, Wisconsin",place,0.8946519752754636
+55025000100,P48000,"Madison city, Wisconsin",place,0.981514397440455
+55025000201,P48000,"Madison city, Wisconsin",place,1.0
+55025000202,P48000,"Madison city, Wisconsin",place,1.0
+55025000204,P48000,"Madison city, Wisconsin",place,1.0
+55025000205,P48000,"Madison city, Wisconsin",place,0.8495541642952001
+55025000301,P48000,"Madison city, Wisconsin",place,1.0
+55025000302,P48000,"Madison city, Wisconsin",place,1.0
+55025000401,P48000,"Madison city, Wisconsin",place,1.0
+55025000402,P48000,"Madison city, Wisconsin",place,1.0
+55025000406,P48000,"Madison city, Wisconsin",place,0.9683153013910355
+55025000407,P48000,"Madison city, Wisconsin",place,0.9994747899159664
+55025000408,P48000,"Madison city, Wisconsin",place,1.0
+55025000409,P48000,"Madison city, Wisconsin",place,0.9927634554500226
+55025000410,P48000,"Madison city, Wisconsin",place,1.0
+55025000501,P48000,"Madison city, Wisconsin",place,0.8908645003065604
+55025000504,P48000,"Madison city, Wisconsin",place,0.9910351589858524
+55025000505,P48000,"Madison city, Wisconsin",place,1.0
+55025000506,P25950,"Fitchburg city, Wisconsin",place,0.8305516265912305
+55025000600,P25950,"Fitchburg city, Wisconsin",place,0.5777357842295139
+55025000700,P48000,"Madison city, Wisconsin",place,1.0
+55025000800,P48000,"Madison city, Wisconsin",place,1.0
+55025000901,P48000,"Madison city, Wisconsin",place,1.0
+55025000902,P48000,"Madison city, Wisconsin",place,1.0
+55025001000,P48000,"Madison city, Wisconsin",place,1.0
+55025001101,P48000,"Madison city, Wisconsin",place,1.0
+55025001102,P48000,"Madison city, Wisconsin",place,1.0
+55025001200,P48000,"Madison city, Wisconsin",place,1.0
+55025001300,P48000,"Madison city, Wisconsin",place,1.0
+55025001401,P48000,"Madison city, Wisconsin",place,0.5656783170448898
+55025001402,P48000,"Madison city, Wisconsin",place,0.6253453674709891
+55025001404,P25950,"Fitchburg city, Wisconsin",place,1.0
+55025001405,P25950,"Fitchburg city, Wisconsin",place,0.9955621301775148
+55025001501,P48000,"Madison city, Wisconsin",place,0.9394194362641985
+55025001502,P48000,"Madison city, Wisconsin",place,0.632703954399715
+55025001603,P48000,"Madison city, Wisconsin",place,1.0
+55025001604,P48000,"Madison city, Wisconsin",place,1.0
+55025001605,P48000,"Madison city, Wisconsin",place,1.0
+55025001606,P48000,"Madison city, Wisconsin",place,1.0
+55025001704,P48000,"Madison city, Wisconsin",place,1.0
+55025001706,P48000,"Madison city, Wisconsin",place,1.0
+55025001707,P48000,"Madison city, Wisconsin",place,1.0
+55025001802,P48000,"Madison city, Wisconsin",place,1.0
+55025001804,P48000,"Madison city, Wisconsin",place,0.8524035206499662
+55025001901,P48000,"Madison city, Wisconsin",place,1.0
+55025001902,P48000,"Madison city, Wisconsin",place,1.0
+55025002000,P48000,"Madison city, Wisconsin",place,0.9082438408085913
+55025002100,P48000,"Madison city, Wisconsin",place,0.9930686830497795
+55025002200,P48000,"Madison city, Wisconsin",place,1.0
+55025002301,P48000,"Madison city, Wisconsin",place,1.0
+55025002302,P48000,"Madison city, Wisconsin",place,0.7925445705024311
+55025002401,P48000,"Madison city, Wisconsin",place,1.0
+55025002402,P48000,"Madison city, Wisconsin",place,0.9912140575079872
+55025002500,P48000,"Madison city, Wisconsin",place,0.9975093399750934
+55025002601,P48000,"Madison city, Wisconsin",place,1.0
+55025002602,P48000,"Madison city, Wisconsin",place,0.9956925115970842
+55025002603,P48000,"Madison city, Wisconsin",place,0.9876132371972638
+55025002700,P48000,"Madison city, Wisconsin",place,1.0
+55025002800,P48000,"Madison city, Wisconsin",place,1.0
+55025002900,P48000,"Madison city, Wisconsin",place,0.7417797888386124
+55025003001,P48000,"Madison city, Wisconsin",place,1.0
+55025003002,P48000,"Madison city, Wisconsin",place,0.9435075885328836
+55025003100,P48000,"Madison city, Wisconsin",place,0.9991971740526654
+55025003200,P48000,"Madison city, Wisconsin",place,0.9860426929392446
+55025010100,P73750,"Shorewood Hills village, Wisconsin",place,1.0
+55025010200,P48750,"Maple Bluff village, Wisconsin",place,1.0
+55025010300,P53675,"Monona city, Wisconsin",place,1.0
+55025010400,P53675,"Monona city, Wisconsin",place,1.0
+55025010501,P48000,"Madison city, Wisconsin",place,0.7625847047434656
+55025010503,P46850,"McFarland village, Wisconsin",place,0.9705304518664047
+55025010504,P46850,"McFarland village, Wisconsin",place,1.0
+55025010600,M02521125,"Dunn town, Dane County, Wisconsin",mcd,0.8998239092154178
+55025010701,P25950,"Fitchburg city, Wisconsin",place,1.0
+55025010702,P25950,"Fitchburg city, Wisconsin",place,0.5631677497521753
+55025010801,P48000,"Madison city, Wisconsin",place,0.6935677787796813
+55025010802,P82600,"Verona city, Wisconsin",place,0.9638042474607571
+55025010903,P48000,"Madison city, Wisconsin",place,0.9593818984547461
+55025010905,P48000,"Madison city, Wisconsin",place,0.9164145234493192
+55025010906,P48000,"Madison city, Wisconsin",place,0.9744277170550629
+55025010907,M02551600,"Middleton town, Dane County, Wisconsin",mcd,0.6980762379764873
+55025010908,M02551600,"Middleton town, Dane County, Wisconsin",mcd,0.47213177552193064
+55025011000,P51575,"Middleton city, Wisconsin",place,0.9656154183092422
+55025011101,P51575,"Middleton city, Wisconsin",place,1.0
+55025011103,P51575,"Middleton city, Wisconsin",place,0.8606465997770345
+55025011104,P51575,"Middleton city, Wisconsin",place,0.9311438278595696
+55025011201,P48000,"Madison city, Wisconsin",place,0.39248802621628437
+55025011202,P84350,"Waunakee village, Wisconsin",place,0.4958230198019802
+55025011301,P84350,"Waunakee village, Wisconsin",place,0.9756991582948683
+55025011302,P84350,"Waunakee village, Wisconsin",place,0.984843492586491
+55025011403,P48000,"Madison city, Wisconsin",place,1.0
+55025011404,P78600,"Sun Prairie city, Wisconsin",place,0.6865824077620324
+55025011405,P48000,"Madison city, Wisconsin",place,0.8258517034068136
+55025011406,P48000,"Madison city, Wisconsin",place,0.9969167523124358
+55025011407,P48000,"Madison city, Wisconsin",place,0.7750129600829445
+55025011504,P78600,"Sun Prairie city, Wisconsin",place,0.9961916215674483
+55025011505,P78600,"Sun Prairie city, Wisconsin",place,1.0
+55025011506,P78600,"Sun Prairie city, Wisconsin",place,0.9967718268525312
+55025011507,P78600,"Sun Prairie city, Wisconsin",place,0.9827682045580878
+55025011508,M02509775,"Bristol town, Dane County, Wisconsin",mcd,0.5067630597014925
+55025011600,P78600,"Sun Prairie city, Wisconsin",place,0.969316031359827
+55025011700,M02509775,"Bristol town, Dane County, Wisconsin",mcd,0.4994357932746558
+55025011800,P49575,"Marshall village, Wisconsin",place,0.6497940974605353
+55025011900,P19250,"Deerfield village, Wisconsin",place,0.3495538204127161
+55025012002,M02563375,"Pleasant Springs town, Dane County, Wisconsin",mcd,0.6161595394736842
+55025012003,P17175,"Cottage Grove village, Wisconsin",place,0.8097128894318876
+55025012004,P17175,"Cottage Grove village, Wisconsin",place,0.7376681614349776
+55025012100,M02500875,"Albion town, Dane County, Wisconsin",mcd,0.7300635144671842
+55025012201,P77675,"Stoughton city, Wisconsin",place,0.9218508997429306
+55025012202,P77675,"Stoughton city, Wisconsin",place,0.9945193304695601
+55025012300,P77675,"Stoughton city, Wisconsin",place,0.7998265394622723
+55025012400,M02560225,"Oregon town, Dane County, Wisconsin",mcd,0.478714859437751
+55025012501,P60200,"Oregon village, Wisconsin",place,0.8586450353011867
+55025012502,P60200,"Oregon village, Wisconsin",place,0.7851394078758264
+55025012600,P06300,"Belleville village, Wisconsin",place,0.4280269058295964
+55025012700,M02575850,"Springdale town, Dane County, Wisconsin",mcd,0.4120996441281139
+55025012800,P54725,"Mount Horeb village, Wisconsin",place,0.9327559244556718
+55025012900,M02569850,"Roxbury town, Dane County, Wisconsin",mcd,0.4762025960804276
+55025013000,P17775,"Cross Plains village, Wisconsin",place,0.8717077315208156
+55025013100,P50225,"Mazomanie village, Wisconsin",place,0.3649122807017544
+55025013201,M02582750,"Vienna town, Dane County, Wisconsin",mcd,0.38360402165506574
+55025013202,P87725,"Windsor village, Wisconsin",place,0.861875
+55025013301,P19350,"DeForest village, Wisconsin",place,0.7780172413793104
+55025013302,P19350,"DeForest village, Wisconsin",place,0.897843567251462
+55025013700,P82600,"Verona city, Wisconsin",place,0.9620092866188266
+55025991702,P48000,"Madison city, Wisconsin",place,0.75
+55025991703,P48000,"Madison city, Wisconsin",place,1.0
+55027960100,P45475,"Lomira village, Wisconsin",place,0.42916666666666664
+55027960200,M02743650,"Leroy town, Dodge County, Wisconsin",mcd,0.30771789753825685
+55027960300,P84425,"Waupun city, Wisconsin",place,0.9558553034947884
+55027960400,M02705925,"Beaver Dam town, Dodge County, Wisconsin",mcd,0.6577044735652959
+55027960500,M02727025,"Fox Lake town, Dodge County, Wisconsin",mcd,0.5958803334968121
+55027960600,P66150,"Randolph village, Wisconsin",place,0.3272367770637667
+55027960700,P05900,"Beaver Dam city, Wisconsin",place,0.952958705832269
+55027960800,P05900,"Beaver Dam city, Wisconsin",place,1.0
+55027960900,P05900,"Beaver Dam city, Wisconsin",place,0.9967919340054996
+55027961000,P05900,"Beaver Dam city, Wisconsin",place,0.9080610021786493
+55027961100,P38675,"Juneau city, Wisconsin",place,0.605604921394395
+55027961200,P35750,"Horicon city, Wisconsin",place,0.9455762514551804
+55027961300,P50200,"Mayville city, Wisconsin",place,0.9670575097710776
+55027961400,M02736100,"Hubbard town, Dodge County, Wisconsin",mcd,0.3344904537565088
+55027961500,M02703200,"Ashippun town, Dodge County, Wisconsin",mcd,0.4691123360577837
+55027961600,M02743050,"Lebanon town, Dodge County, Wisconsin",mcd,0.3599812996727443
+55027961700,M02724000,"Emmet town, Dodge County, Wisconsin",mcd,0.3815747529486771
+55027961800,M02745975,"Lowell town, Dodge County, Wisconsin",mcd,0.24938492507269067
+55027961900,P83975,"Watertown city, Wisconsin",place,0.9904470079307859
+55027962000,P83975,"Watertown city, Wisconsin",place,1.0
+55029100100,M02943925,"Liberty Grove town, Door County, Wisconsin",mcd,0.6957713390759592
+55029100300,M02928950,"Gibraltar town, Door County, Wisconsin",mcd,0.38857142857142857
+55029100400,M02922875,"Egg Harbor town, Door County, Wisconsin",mcd,0.4576651699807569
+55029100500,M02972600,"Sevastopol town, Door County, Wisconsin",mcd,0.7572896417661761
+55029100600,M02910700,"Brussels town, Door County, Wisconsin",mcd,0.33522050059594755
+55029100700,P77875,"Sturgeon Bay city, Wisconsin",place,0.9454434000817328
+55029100800,P77875,"Sturgeon Bay city, Wisconsin",place,0.8737846597047173
+55029100900,M02955500,"Nasewaupee town, Door County, Wisconsin",mcd,0.8214084507042253
+55029101000,M02928300,"Gardner town, Door County, Wisconsin",mcd,0.506029477445288
+55029990000,M02977900,"Sturgeon Bay town, Door County, Wisconsin",mcd,0.3076923076923077
+55031020300,P78650,"Superior city, Wisconsin",place,1.0
+55031020400,P78650,"Superior city, Wisconsin",place,1.0
+55031020500,P78650,"Superior city, Wisconsin",place,1.0
+55031020600,P78650,"Superior city, Wisconsin",place,1.0
+55031020700,P78650,"Superior city, Wisconsin",place,0.9624113475177305
+55031020800,P78650,"Superior city, Wisconsin",place,0.938717067583047
+55031020900,P78650,"Superior city, Wisconsin",place,1.0
+55031021000,P78650,"Superior city, Wisconsin",place,0.9076757917337628
+55031021100,P78650,"Superior city, Wisconsin",place,1.0
+55031030101,M03101825,"Amnicon town, Douglas County, Wisconsin",mcd,0.28746397694524495
+55031030102,M03148725,"Maple town, Douglas County, Wisconsin",mcd,0.3360537686029765
+55031030200,M03178675,"Superior town, Douglas County, Wisconsin",mcd,0.422145988183724
+55031030301,M03178275,"Summit town, Douglas County, Wisconsin",mcd,0.3277123767101495
+55031030302,P74575,"Solon Springs village, Wisconsin",place,0.2630021141649049
+55031990000,,,,1.0
+55033970100,M03356775,"New Haven town, Dunn County, Wisconsin",mcd,0.16243914937227774
+55033970200,P09050,"Boyceville village, Wisconsin",place,0.22998118335772527
+55033970300,M03378975,"Tainter town, Dunn County, Wisconsin",mcd,0.4167074563550334
+55033970400,M03375750,"Spring Brook town, Dunn County, Wisconsin",mcd,0.25556733828207845
+55033970500,P51025,"Menomonie city, Wisconsin",place,0.8394246293849993
+55033970600,M03321150,"Dunn town, Dunn County, Wisconsin",mcd,0.29210981944100917
+55033970700,P51025,"Menomonie city, Wisconsin",place,0.7144727272727273
+55033970801,P51025,"Menomonie city, Wisconsin",place,1.0
+55033970802,P51025,"Menomonie city, Wisconsin",place,0.9768769626034828
+55035000100,M03509500,"Bridge Creek town, Eau Claire County, Wisconsin",mcd,0.43462897526501765
+55035000200,P25125,"Fall Creek village, Wisconsin",place,0.29416632188663633
+55035000301,M03572675,"Seymour town, Eau Claire County, Wisconsin",mcd,0.7962915271697142
+55035000302,M03583612,"Washington town, Eau Claire County, Wisconsin",mcd,0.5312462659815987
+55035000401,P01550,"Altoona city, Wisconsin",place,0.6681835419036785
+55035000402,P01550,"Altoona city, Wisconsin",place,0.9819401444788441
+55035000501,P22300,"Eau Claire city, Wisconsin",place,1.0
+55035000502,P22300,"Eau Claire city, Wisconsin",place,0.9593035027333469
+55035000600,P22300,"Eau Claire city, Wisconsin",place,0.9879591836734694
+55035000700,P22300,"Eau Claire city, Wisconsin",place,1.0
+55035000801,P22300,"Eau Claire city, Wisconsin",place,0.9957660756813972
+55035000802,P22300,"Eau Claire city, Wisconsin",place,0.8344320486815415
+55035000803,P22300,"Eau Claire city, Wisconsin",place,0.8043096568236233
+55035000900,P22300,"Eau Claire city, Wisconsin",place,0.9119857594936709
+55035001101,P22300,"Eau Claire city, Wisconsin",place,1.0
+55035001200,P22300,"Eau Claire city, Wisconsin",place,1.0
+55035001300,P22300,"Eau Claire city, Wisconsin",place,0.8862717525048339
+55035001401,P22300,"Eau Claire city, Wisconsin",place,1.0
+55035001402,P22300,"Eau Claire city, Wisconsin",place,1.0
+55035001500,M03581550,"Union town, Eau Claire County, Wisconsin",mcd,0.5309665716506867
+55035001600,M03563400,"Pleasant Valley town, Eau Claire County, Wisconsin",mcd,0.5790438368718497
+55035001700,P22300,"Eau Claire city, Wisconsin",place,1.0
+55037190101,M03726200,"Florence town, Florence County, Wisconsin",mcd,0.8063209076175041
+55037190102,M03726200,"Florence town, Florence County, Wisconsin",mcd,0.7399317406143344
+55037190200,M03703875,"Aurora town, Florence County, Wisconsin",mcd,0.5309306078536847
+55039040100,P26275,"Fond du Lac city, Wisconsin",place,0.9932005828071879
+55039040200,P26275,"Fond du Lac city, Wisconsin",place,1.0
+55039040300,P26275,"Fond du Lac city, Wisconsin",place,1.0
+55039040400,P26275,"Fond du Lac city, Wisconsin",place,0.9951338199513382
+55039040500,P26275,"Fond du Lac city, Wisconsin",place,1.0
+55039040700,P26275,"Fond du Lac city, Wisconsin",place,0.5485331401666063
+55039040800,P26275,"Fond du Lac city, Wisconsin",place,1.0
+55039040900,P26275,"Fond du Lac city, Wisconsin",place,0.9937869822485207
+55039041000,P26275,"Fond du Lac city, Wisconsin",place,0.9837371390640558
+55039041101,P26275,"Fond du Lac city, Wisconsin",place,0.8957791558311662
+55039041102,P26275,"Fond du Lac city, Wisconsin",place,0.8822278089344421
+55039041300,P58000,"North Fond du Lac village, Wisconsin",place,0.7593582887700535
+55039041400,M03942125,"Lamartine town, Fond du Lac County, Wisconsin",mcd,0.298734610123119
+55039041500,P68175,"Ripon city, Wisconsin",place,0.8197848176927675
+55039041600,P68175,"Ripon city, Wisconsin",place,0.8780655119190534
+55039041700,M03901525,"Alto town, Fond du Lac County, Wisconsin",mcd,0.2718371553723267
+55039041800,P84425,"Waupun city, Wisconsin",place,0.7210483543275091
+55039041901,M03911600,"Byron town, Fond du Lac County, Wisconsin",mcd,0.44628984730779536
+55039041902,M03960425,"Osceola town, Fond du Lac County, Wisconsin",mcd,0.5404768913747424
+55039042001,M03924050,"Empire town, Fond du Lac County, Wisconsin",mcd,0.8777997364953887
+55039042002,M03979125,"Taycheedah town, Fond du Lac County, Wisconsin",mcd,0.7112709082382367
+55039042100,M03912075,"Calumet town, Fond du Lac County, Wisconsin",mcd,0.3105344182977788
+55039042200,M03903750,"Auburn town, Fond du Lac County, Wisconsin",mcd,0.3940557689096677
+55041950100,M04102625,"Argonne town, Forest County, Wisconsin",mcd,0.4130105900151286
+55041950200,M04183025,"Wabeno town, Forest County, Wisconsin",mcd,0.42417061611374407
+55041950300,P17425,"Crandon city, Wisconsin",place,0.3832896215811165
+55041950400,M04155575,"Nashville town, Forest County, Wisconsin",mcd,0.45180722891566266
+55043960100,P55200,"Muscoda village, Wisconsin",place,0.3302387267904509
+55043960200,P08850,"Boscobel city, Wisconsin",place,0.7361111111111112
+55043960300,P25600,"Fennimore city, Wisconsin",place,0.6223823463183967
+55043960400,P08375,"Bloomington village, Wisconsin",place,0.21968573969759858
+55043960500,P13050,"Cassville village, Wisconsin",place,0.2140495867768595
+55043960600,M04344050,"Lima town, Grant County, Wisconsin",mcd,0.19194006716610695
+55043960700,P42250,"Lancaster city, Wisconsin",place,0.946004842615012
+55043960800,M04364650,"Potosi town, Grant County, Wisconsin",mcd,0.23578595317725753
+55043960900,P63250,"Platteville city, Wisconsin",place,0.9571315685499803
+55043961000,P63250,"Platteville city, Wisconsin",place,0.9274343327142478
+55043961100,P17950,"Cuba City city, Wisconsin",place,0.4322964318389753
+55043961200,M04337800,"Jamestown town, Grant County, Wisconsin",mcd,0.481265999534559
+55045960100,M04524725,"Exeter town, Green County, Wisconsin",mcd,0.3214392803598201
+55045960200,P56700,"New Glarus village, Wisconsin",place,0.38064841256509324
+55045960300,M04519075,"Decatur town, Green County, Wisconsin",mcd,0.23944239442394424
+55045960400,P53750,"Monroe city, Wisconsin",place,0.94287680660702
+55045960500,P53750,"Monroe city, Wisconsin",place,0.892271662763466
+55045960600,P53750,"Monroe city, Wisconsin",place,0.9570815450643777
+55045960700,M04537875,"Jefferson town, Green County, Wisconsin",mcd,0.2959770114942529
+55045960800,P09925,"Brodhead city, Wisconsin",place,0.7416279069767442
+55047100100,P06925,"Berlin city, Wisconsin",place,0.8188976377952756
+55047100200,P06925,"Berlin city, Wisconsin",place,0.944954128440367
+55047100300,P65600,"Princeton city, Wisconsin",place,0.41166883963494133
+55047100400,M04710125,"Brooklyn town, Green Lake County, Wisconsin",mcd,0.5515519086692829
+55047100500,M04739775,"Kingston town, Green Lake County, Wisconsin",mcd,0.34494884910485935
+55047100600,P49450,"Markesan city, Wisconsin",place,0.36313291139240506
+55049950100,M04902575,"Arena town, Iowa County, Wisconsin",mcd,0.38517366511145673
+55049950200,P34450,"Highland village, Wisconsin",place,0.2911392405063291
+55049950300,M04944650,"Linden town, Iowa County, Wisconsin",mcd,0.22697583278902678
+55049950400,P20350,"Dodgeville city, Wisconsin",place,0.921768078416867
+55049950500,P04775,"Barneveld village, Wisconsin",place,0.2748864105741429
+55049950600,P53100,"Mineral Point city, Wisconsin",place,0.7295081967213115
+55051180100,P36525,"Hurley city, Wisconsin",place,0.595565749235474
+55051180200,M05139625,"Kimball town, Iron County, Wisconsin",mcd,0.29363905325443784
+55051180300,M05151200,"Mercer town, Iron County, Wisconsin",mcd,0.7597971415398801
+55051990000,,,,1.0
+55053960100,M05309900,"Brockway town, Jackson County, Wisconsin",mcd,0.5019799673887724
+55053960200,M05301275,"Alma town, Jackson County, Wisconsin",mcd,0.3097991479001826
+55053960300,M05328325,"Garfield town, Jackson County, Wisconsin",mcd,0.17573221757322174
+55053960400,M05300900,"Albion town, Jackson County, Wisconsin",mcd,0.22548365577051369
+55053960500,P07900,"Black River Falls city, Wisconsin",place,0.724564715754143
+55055100100,P83975,"Watertown city, Wisconsin",place,0.9406968124536694
+55055100200,P83975,"Watertown city, Wisconsin",place,1.0
+55055100301,P83975,"Watertown city, Wisconsin",place,0.9793952368209794
+55055100302,P83975,"Watertown city, Wisconsin",place,0.9974554707379135
+55055100400,P83925,"Waterloo city, Wisconsin",place,0.5897652423577099
+55055100500,P41675,"Lake Mills city, Wisconsin",place,0.9077080590902442
+55055100601,M05541700,"Lake Mills town, Jefferson County, Wisconsin",mcd,0.9903381642512077
+55055100602,M05559125,"Oakland town, Jefferson County, Wisconsin",mcd,0.8629618853651441
+55055100700,P38350,"Johnson Creek village, Wisconsin",place,0.6212364512244078
+55055100800,M05516650,"Concord town, Jefferson County, Wisconsin",mcd,0.48538880633977216
+55055100900,M05537925,"Jefferson town, Jefferson County, Wisconsin",mcd,0.331754801368061
+55055101000,P37900,"Jefferson city, Wisconsin",place,0.9434475258292551
+55055101100,P37900,"Jefferson city, Wisconsin",place,0.9689000686027899
+55055101201,M05540375,"Koshkonong town, Jefferson County, Wisconsin",mcd,0.5120772946859904
+55055101202,M05540375,"Koshkonong town, Jefferson County, Wisconsin",mcd,0.9767580452920143
+55055101300,P26675,"Fort Atkinson city, Wisconsin",place,0.9611101878012298
+55055101400,P26675,"Fort Atkinson city, Wisconsin",place,0.9341281669150522
+55055101500,P26675,"Fort Atkinson city, Wisconsin",place,0.9177565392354124
+55055101600,P86925,"Whitewater city, Wisconsin",place,0.4628872004675628
+55055101701,M05584000,"Watertown town, Jefferson County, Wisconsin",mcd,0.5425383542538355
+55055101702,M05537600,"Ixonia town, Jefferson County, Wisconsin",mcd,0.9126653379235369
+55057100100,P55700,"Necedah village, Wisconsin",place,0.3221000354735722
+55057100200,P12350,"Camp Douglas village, Wisconsin",place,0.1804238706079197
+55057100301,M05728850,"Germantown town, Juneau County, Wisconsin",mcd,0.4393103448275862
+55057100302,M05755725,"Necedah town, Juneau County, Wisconsin",mcd,0.5610924772400575
+55057100400,P56900,"New Lisbon city, Wisconsin",place,0.32294507206856254
+55057100500,P50025,"Mauston city, Wisconsin",place,0.9524605828953655
+55057100600,P23800,"Elroy city, Wisconsin",place,0.3871559633027523
+55057100700,M05746525,"Lyndon town, Juneau County, Wisconsin",mcd,0.35666507405637843
+55059000101,P74625,"Somers village, Wisconsin",place,0.9626324595649749
+55059000102,P39225,"Kenosha city, Wisconsin",place,0.6290447838467512
+55059000300,P39225,"Kenosha city, Wisconsin",place,0.9922585639636152
+55059000400,P39225,"Kenosha city, Wisconsin",place,1.0
+55059000501,P39225,"Kenosha city, Wisconsin",place,0.9931997136721546
+55059000502,P39225,"Kenosha city, Wisconsin",place,0.9988942130482861
+55059000601,P74625,"Somers village, Wisconsin",place,0.7964901477832512
+55059000603,P39225,"Kenosha city, Wisconsin",place,0.929081767663403
+55059000604,P39225,"Kenosha city, Wisconsin",place,0.9420215495125706
+55059000700,P39225,"Kenosha city, Wisconsin",place,0.9932948407524679
+55059000800,P39225,"Kenosha city, Wisconsin",place,1.0
+55059000900,P39225,"Kenosha city, Wisconsin",place,1.0
+55059001000,P39225,"Kenosha city, Wisconsin",place,1.0
+55059001100,P39225,"Kenosha city, Wisconsin",place,1.0
+55059001200,P39225,"Kenosha city, Wisconsin",place,1.0
+55059001300,P39225,"Kenosha city, Wisconsin",place,1.0
+55059001401,P39225,"Kenosha city, Wisconsin",place,0.9058192955589587
+55059001402,P39225,"Kenosha city, Wisconsin",place,0.9590809628008753
+55059001500,P39225,"Kenosha city, Wisconsin",place,0.9819358317605824
+55059001600,P39225,"Kenosha city, Wisconsin",place,1.0
+55059001700,P39225,"Kenosha city, Wisconsin",place,1.0
+55059001800,P39225,"Kenosha city, Wisconsin",place,1.0
+55059001900,P39225,"Kenosha city, Wisconsin",place,1.0
+55059002000,P63300,"Pleasant Prairie village, Wisconsin",place,0.9977316349677194
+55059002100,P39225,"Kenosha city, Wisconsin",place,0.9777242624924745
+55059002200,P39225,"Kenosha city, Wisconsin",place,1.0
+55059002300,P39225,"Kenosha city, Wisconsin",place,0.8804766912022433
+55059002400,P39225,"Kenosha city, Wisconsin",place,0.6347975882859603
+55059002500,P63300,"Pleasant Prairie village, Wisconsin",place,0.6288782816229117
+55059002603,P39225,"Kenosha city, Wisconsin",place,0.9814626196781422
+55059002604,P39225,"Kenosha city, Wisconsin",place,0.9218075653719218
+55059002605,P63300,"Pleasant Prairie village, Wisconsin",place,0.9710953346855984
+55059002606,P63300,"Pleasant Prairie village, Wisconsin",place,1.0
+55059002700,P09800,"Bristol village, Wisconsin",place,0.7947344252257769
+55059002801,M05986500,"Wheatland town, Kenosha County, Wisconsin",mcd,0.9944281524926686
+55059002802,M05909635,"Brighton town, Kenosha County, Wisconsin",mcd,0.5005351409204424
+55059002903,P71163,"Salem Lakes village, Wisconsin",place,0.9990616202690021
+55059002904,P71163,"Salem Lakes village, Wisconsin",place,1.0
+55059002905,P60975,"Paddock Lake village, Wisconsin",place,0.7722457627118644
+55059002906,P71163,"Salem Lakes village, Wisconsin",place,1.0
+55059003001,P81250,"Twin Lakes village, Wisconsin",place,0.5690376569037657
+55059003002,P81250,"Twin Lakes village, Wisconsin",place,0.7364570976670621
+55059990000,,,,1.0
+55061960100,P01000,"Algoma city, Wisconsin",place,0.986674930275798
+55061960200,M06144425,"Lincoln town, Kewaunee County, Wisconsin",mcd,0.3627294493216281
+55061960401,P46400,"Luxemburg village, Wisconsin",place,0.4143862392494136
+55061960402,M06166700,"Red River town, Kewaunee County, Wisconsin",mcd,0.3630118890356671
+55061960500,P39350,"Kewaunee city, Wisconsin",place,0.45302749198853093
+55061990000,,,,1.0
+55063000100,P40775,"La Crosse city, Wisconsin",place,0.9860021208907741
+55063000200,P40775,"La Crosse city, Wisconsin",place,1.0
+55063000300,P40775,"La Crosse city, Wisconsin",place,1.0
+55063000401,P40775,"La Crosse city, Wisconsin",place,1.0
+55063000402,P40775,"La Crosse city, Wisconsin",place,1.0
+55063000500,P40775,"La Crosse city, Wisconsin",place,1.0
+55063000600,P40775,"La Crosse city, Wisconsin",place,0.9703529411764706
+55063000700,P40775,"La Crosse city, Wisconsin",place,0.8174264540759039
+55063000800,P40775,"La Crosse city, Wisconsin",place,1.0
+55063000900,P40775,"La Crosse city, Wisconsin",place,0.9958656330749354
+55063001000,P40775,"La Crosse city, Wisconsin",place,0.9989074023490849
+55063001101,P40775,"La Crosse city, Wisconsin",place,1.0
+55063001102,P40775,"La Crosse city, Wisconsin",place,0.8666338582677166
+55063001200,P40775,"La Crosse city, Wisconsin",place,0.8778226764915616
+55063010101,M06325325,"Farmington town, La Crosse County, Wisconsin",mcd,0.2643080124869927
+55063010102,P86275,"West Salem village, Wisconsin",place,0.9538341158059468
+55063010202,P35450,"Holmen village, Wisconsin",place,0.5377072993584312
+55063010203,M06359950,"Onalaska town, La Crosse County, Wisconsin",mcd,1.0
+55063010204,P35450,"Holmen village, Wisconsin",place,0.9314231136580706
+55063010205,M06359950,"Onalaska town, La Crosse County, Wisconsin",mcd,0.3551141637274921
+55063010300,M06312300,"Campbell town, La Crosse County, Wisconsin",mcd,0.9601075750784401
+55063010401,P59925,"Onalaska city, Wisconsin",place,0.6505602240896359
+55063010403,P59925,"Onalaska city, Wisconsin",place,1.0
+55063010404,P59925,"Onalaska city, Wisconsin",place,0.829895594601477
+55063010500,P59925,"Onalaska city, Wisconsin",place,0.9689516832373976
+55063010600,M06350400,"Medary town, La Crosse County, Wisconsin",mcd,0.3021831735889244
+55063010700,P40775,"La Crosse city, Wisconsin",place,0.516016713091922
+55063010800,M06331150,"Greenfield town, La Crosse County, Wisconsin",mcd,0.4907882814859559
+55065970100,P02650,"Argyle village, Wisconsin",place,0.26506431956668924
+55065970200,P18875,"Darlington city, Wisconsin",place,0.6105793450881613
+55065970300,P06425,"Belmont village, Wisconsin",place,0.28867483946293054
+55065970400,P73825,"Shullsburg city, Wisconsin",place,0.38459016393442624
+55065970500,M06588050,"Wiota town, Lafayette County, Wisconsin",mcd,0.25007785736530674
+55067960101,M06723050,"Elcho town, Langlade County, Wisconsin",mcd,0.4866723989681857
+55067960102,M06781950,"Upham town, Langlade County, Wisconsin",mcd,0.44229486324216144
+55067960300,M06756200,"Neva town, Langlade County, Wisconsin",mcd,0.3236009732360097
+55067960400,M06769175,"Rolling town, Langlade County, Wisconsin",mcd,0.3672360248447205
+55067960500,M06788450,"Wolf River town, Langlade County, Wisconsin",mcd,0.42833607907743
+55067960600,P02250,"Antigo city, Wisconsin",place,0.9806741573033708
+55067960700,P02250,"Antigo city, Wisconsin",place,0.8815042573320719
+55069960100,M06939675,"King town, Lincoln County, Wisconsin",mcd,0.4007884362680683
+55069960200,P80125,"Tomahawk city, Wisconsin",place,0.9453302961275627
+55069960300,M06909225,"Bradley town, Lincoln County, Wisconsin",mcd,0.6229065370070233
+55069960400,M06917125,"Corning town, Lincoln County, Wisconsin",mcd,0.4115772703133298
+55069960500,P80125,"Tomahawk city, Wisconsin",place,0.44096133751306166
+55069960600,M06962950,"Pine River town, Lincoln County, Wisconsin",mcd,0.3562415502478594
+55069960700,M06951275,"Merrill town, Lincoln County, Wisconsin",mcd,0.7011703511053315
+55069960800,P51250,"Merrill city, Wisconsin",place,0.9567474048442907
+55069960900,P51250,"Merrill city, Wisconsin",place,1.0
+55069961000,P51250,"Merrill city, Wisconsin",place,0.8694396302715194
+55071000100,P48500,"Manitowoc city, Wisconsin",place,0.9600418775082883
+55071000200,P48500,"Manitowoc city, Wisconsin",place,0.9436677631578947
+55071000300,P48500,"Manitowoc city, Wisconsin",place,0.895025668259869
+55071000400,P48500,"Manitowoc city, Wisconsin",place,1.0
+55071000500,P48500,"Manitowoc city, Wisconsin",place,1.0
+55071000600,P48500,"Manitowoc city, Wisconsin",place,0.9316724674848873
+55071000700,P48500,"Manitowoc city, Wisconsin",place,0.8871956269670366
+55071000800,P48500,"Manitowoc city, Wisconsin",place,0.9840772014475272
+55071005100,P81325,"Two Rivers city, Wisconsin",place,0.9627969520394442
+55071005200,P81325,"Two Rivers city, Wisconsin",place,0.945052490507036
+55071005300,P81325,"Two Rivers city, Wisconsin",place,1.0
+55071005400,P81325,"Two Rivers city, Wisconsin",place,0.9656681252103669
+55071010100,P53325,"Mishicot village, Wisconsin",place,0.3250851305334847
+55071010200,M07140425,"Kossuth town, Manitowoc County, Wisconsin",mcd,0.344170599545534
+55071010300,M07127275,"Franklin town, Manitowoc County, Wisconsin",mcd,0.28551850159890363
+55071010400,M07113237,"Cato town, Manitowoc County, Wisconsin",mcd,0.26648035508795004
+55071010500,M07157200,"Newton town, Manitowoc County, Wisconsin",mcd,0.5331274564851207
+55071010600,P15400,"Cleveland village, Wisconsin",place,0.31230221518987344
+55071010700,P39525,"Kiel city, Wisconsin",place,0.8763138596920068
+55071990000,,,,1.0
+55073000100,P84475,"Wausau city, Wisconsin",place,1.0
+55073000200,P84475,"Wausau city, Wisconsin",place,0.9714389009399855
+55073000300,P84475,"Wausau city, Wisconsin",place,0.9601769911504425
+55073000400,P84475,"Wausau city, Wisconsin",place,0.9803826981829876
+55073000500,P84475,"Wausau city, Wisconsin",place,1.0
+55073000601,P84475,"Wausau city, Wisconsin",place,0.9963636363636363
+55073000602,P84475,"Wausau city, Wisconsin",place,0.9989459815546772
+55073000700,P84475,"Wausau city, Wisconsin",place,0.9597989949748744
+55073000800,P84475,"Wausau city, Wisconsin",place,1.0
+55073000900,P72150,"Schofield city, Wisconsin",place,0.9826404751027866
+55073001000,P69725,"Rothschild village, Wisconsin",place,1.0
+55073001103,P86025,"Weston village, Wisconsin",place,0.9988706945228685
+55073001104,P86025,"Weston village, Wisconsin",place,0.7823952879581152
+55073001105,M07384500,"Wausau town, Marathon County, Wisconsin",mcd,0.7145154804985927
+55073001106,P86025,"Weston village, Wisconsin",place,0.8560868197546398
+55073001202,P54500,"Mosinee city, Wisconsin",place,0.6058342226965493
+55073001203,P40550,"Kronenwetter village, Wisconsin",place,0.988558352402746
+55073001204,P40550,"Kronenwetter village, Wisconsin",place,0.7518386714116252
+55073001300,M07367325,"Rib Mountain town, Marathon County, Wisconsin",mcd,1.0
+55073001401,P84475,"Wausau city, Wisconsin",place,0.7190707725553754
+55073001402,P84475,"Wausau city, Wisconsin",place,0.5660589060308555
+55073001500,P48225,"Maine village, Wisconsin",place,0.5818733940668068
+55073001600,M07368075,"Ringle town, Marathon County, Wisconsin",mcd,0.281401356151114
+55073001700,M07366950,"Reid town, Marathon County, Wisconsin",mcd,0.33008627887559144
+55073001800,M07340150,"Knowlton town, Marathon County, Wisconsin",mcd,0.3565139263252471
+55073001900,P49100,"Marathon City village, Wisconsin",place,0.26312258930068755
+55073002000,P77750,"Stratford village, Wisconsin",place,0.412148070907195
+55073002101,P75400,"Spencer village, Wisconsin",place,0.41802713267417796
+55073002102,M07346975,"McMillan town, Marathon County, Wisconsin",mcd,0.7428366762177651
+55073002200,M07335500,"Holton town, Marathon County, Wisconsin",mcd,0.2426553672316384
+55073002301,P03550,"Athens village, Wisconsin",place,0.31820913461538464
+55073002302,M07306975,"Berlin town, Marathon County, Wisconsin",mcd,0.2751522180342128
+55075960100,P57325,"Niagara city, Wisconsin",place,0.5325797872340425
+55075960200,M07501675,"Amberg town, Marinette County, Wisconsin",mcd,0.18124341412012646
+55075960600,M07584550,"Wausaukee town, Marinette County, Wisconsin",mcd,0.4179528838342811
+55075960700,M07577000,"Stephenson town, Marinette County, Wisconsin",mcd,0.7016055740684641
+55075960800,P17725,"Crivitz village, Wisconsin",place,0.3885531461073587
+55075960900,M07564275,"Porterfield town, Marinette County, Wisconsin",mcd,0.703119128147313
+55075961000,M07564775,"Pound town, Marinette County, Wisconsin",mcd,0.35063322572634714
+55075961100,P62175,"Peshtigo city, Wisconsin",place,0.6381824981301422
+55075961200,M07562200,"Peshtigo town, Marinette County, Wisconsin",mcd,0.9974387120380535
+55075961300,P49300,"Marinette city, Wisconsin",place,0.9224054316197866
+55075961400,P49300,"Marinette city, Wisconsin",place,0.9553626782393057
+55075961500,P49300,"Marinette city, Wisconsin",place,0.9609601688208916
+55075990000,M07562200,"Peshtigo town, Marinette County, Wisconsin",mcd,1.0
+55077960100,M07775925,"Springfield town, Marquette County, Wisconsin",mcd,0.29073135409123824
+55077960200,M07732775,"Harris town, Marquette County, Wisconsin",mcd,0.2861635220125786
+55077960300,P53875,"Montello city, Wisconsin",place,0.35070041779306954
+55077960400,M07720525,"Douglas town, Marquette County, Wisconsin",mcd,0.282022044849867
+55077960500,P85575,"Westfield village, Wisconsin",place,0.3630786391522588
+55078940101,M07850975,"Menominee town, Menominee County, Wisconsin",mcd,1.0
+55078940103,M07850975,"Menominee town, Menominee County, Wisconsin",mcd,1.0
+55078940104,M07850975,"Menominee town, Menominee County, Wisconsin",mcd,1.0
+55079000101,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079000102,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079000201,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079000202,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079000301,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079000302,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079000303,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079000304,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079000400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079000501,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079000502,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079000600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079000700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079000800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079000900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079001000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079001100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079001200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079001300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079001400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079001500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079001600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079001700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079001800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079001900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079002000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079002100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079002200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079002300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079002400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079002500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079002600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079002700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079002800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079002900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079003000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079003100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079003200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079003300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079003400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079003500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079003600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079003700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079003800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079003900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079004000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079004100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079004200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079004300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079004400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079004500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079004600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079004700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079004800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079004900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079005000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079005100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079005200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079005300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079005400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079005500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079005600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079005700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079005800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079005900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079006000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079006100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079006200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079006300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079006400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079006500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079006600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079006700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079006800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079006900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079007000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079007100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079007200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079007300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079007400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079007500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079007600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079007700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079007800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079007900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079008000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079008100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079008400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079008500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079008600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079008700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079008800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079008900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079009000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079009100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079009200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079009300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079009400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079009500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079009600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079009700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079009800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079009900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079010600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079010700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079010800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079011000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079011100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079011200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079011300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079011400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079012200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079012300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079012400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079012500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079012600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079012700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079012800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079012900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079013000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079013300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079013400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079013500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079013600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079013700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079014100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079014300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079014400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079014600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079014700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079014800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079014900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079015700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079015800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079015900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079016000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079016100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079016200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079016300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079016400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079016500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079016600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079016700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079016800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079016900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079017000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079017100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079017200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079017300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079017400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079017500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079017600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079017900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079018000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079018100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079018200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079018300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079018400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079018500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079018600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079018700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079018800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079018900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079019000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079019100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079019200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079019300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079019400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079019500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079019600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079019700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079019800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079019900,P53000,"Milwaukee city, Wisconsin",place,0.9329300368227249
+55079020000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079020100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079020200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079020300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079020400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079020500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079020600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079020700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079020800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079020900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079021000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079021100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079021200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079021300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079021400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079021500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079021600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079021700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079021800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079030100,P05450,"Bayside village, Wisconsin",place,1.0
+55079035100,P27075,"Fox Point village, Wisconsin",place,1.0
+55079035200,P27075,"Fox Point village, Wisconsin",place,1.0
+55079040100,P68325,"River Hills village, Wisconsin",place,1.0
+55079050101,P10375,"Brown Deer village, Wisconsin",place,1.0
+55079050103,P10375,"Brown Deer village, Wisconsin",place,1.0
+55079050104,P10375,"Brown Deer village, Wisconsin",place,1.0
+55079060101,P29400,"Glendale city, Wisconsin",place,1.0
+55079060102,P29400,"Glendale city, Wisconsin",place,1.0
+55079060200,P29400,"Glendale city, Wisconsin",place,1.0
+55079070100,P86700,"Whitefish Bay village, Wisconsin",place,1.0
+55079070200,P86700,"Whitefish Bay village, Wisconsin",place,1.0
+55079070300,P86700,"Whitefish Bay village, Wisconsin",place,1.0
+55079080100,P73725,"Shorewood village, Wisconsin",place,1.0
+55079080200,P73725,"Shorewood village, Wisconsin",place,1.0
+55079080300,P73725,"Shorewood village, Wisconsin",place,1.0
+55079080400,P73725,"Shorewood village, Wisconsin",place,1.0
+55079090100,P84675,"Wauwatosa city, Wisconsin",place,1.0
+55079090200,P84675,"Wauwatosa city, Wisconsin",place,1.0
+55079090300,P84675,"Wauwatosa city, Wisconsin",place,1.0
+55079090600,P84675,"Wauwatosa city, Wisconsin",place,1.0
+55079090700,P84675,"Wauwatosa city, Wisconsin",place,1.0
+55079090800,P84675,"Wauwatosa city, Wisconsin",place,1.0
+55079090900,P84675,"Wauwatosa city, Wisconsin",place,1.0
+55079091000,P84675,"Wauwatosa city, Wisconsin",place,1.0
+55079091100,P84675,"Wauwatosa city, Wisconsin",place,1.0
+55079091200,P84675,"Wauwatosa city, Wisconsin",place,1.0
+55079091300,P84675,"Wauwatosa city, Wisconsin",place,1.0
+55079091400,P84675,"Wauwatosa city, Wisconsin",place,1.0
+55079100100,P85300,"West Allis city, Wisconsin",place,1.0
+55079100200,P85300,"West Allis city, Wisconsin",place,1.0
+55079100300,P85300,"West Allis city, Wisconsin",place,1.0
+55079100400,P85300,"West Allis city, Wisconsin",place,1.0
+55079100500,P85300,"West Allis city, Wisconsin",place,1.0
+55079100600,P85300,"West Allis city, Wisconsin",place,1.0
+55079100700,P85300,"West Allis city, Wisconsin",place,1.0
+55079100800,P85300,"West Allis city, Wisconsin",place,1.0
+55079100900,P85300,"West Allis city, Wisconsin",place,1.0
+55079101000,P85300,"West Allis city, Wisconsin",place,1.0
+55079101100,P85300,"West Allis city, Wisconsin",place,1.0
+55079101200,P85300,"West Allis city, Wisconsin",place,1.0
+55079101300,P85300,"West Allis city, Wisconsin",place,1.0
+55079101400,P85300,"West Allis city, Wisconsin",place,1.0
+55079101500,P85300,"West Allis city, Wisconsin",place,1.0
+55079101600,P85300,"West Allis city, Wisconsin",place,1.0
+55079101700,P85300,"West Allis city, Wisconsin",place,1.0
+55079101800,P85300,"West Allis city, Wisconsin",place,1.0
+55079110100,P85875,"West Milwaukee village, Wisconsin",place,1.0
+55079120101,P31175,"Greenfield city, Wisconsin",place,1.0
+55079120102,P31175,"Greenfield city, Wisconsin",place,1.0
+55079120201,P31175,"Greenfield city, Wisconsin",place,1.0
+55079120202,P31175,"Greenfield city, Wisconsin",place,1.0
+55079120203,P31175,"Greenfield city, Wisconsin",place,1.0
+55079120300,P31175,"Greenfield city, Wisconsin",place,1.0
+55079120400,P31175,"Greenfield city, Wisconsin",place,1.0
+55079120501,P31175,"Greenfield city, Wisconsin",place,1.0
+55079120502,P31175,"Greenfield city, Wisconsin",place,1.0
+55079130100,P32075,"Hales Corners village, Wisconsin",place,1.0
+55079130200,P32075,"Hales Corners village, Wisconsin",place,1.0
+55079140100,P31125,"Greendale village, Wisconsin",place,1.0
+55079140201,P31125,"Greendale village, Wisconsin",place,1.0
+55079140202,P31125,"Greendale village, Wisconsin",place,1.0
+55079150100,P27300,"Franklin city, Wisconsin",place,1.0
+55079150301,P27300,"Franklin city, Wisconsin",place,1.0
+55079150303,P27300,"Franklin city, Wisconsin",place,1.0
+55079150304,P27300,"Franklin city, Wisconsin",place,1.0
+55079160101,P58800,"Oak Creek city, Wisconsin",place,1.0
+55079160102,P58800,"Oak Creek city, Wisconsin",place,1.0
+55079160202,P58800,"Oak Creek city, Wisconsin",place,1.0
+55079160203,P58800,"Oak Creek city, Wisconsin",place,1.0
+55079160205,P58800,"Oak Creek city, Wisconsin",place,1.0
+55079160206,P58800,"Oak Creek city, Wisconsin",place,1.0
+55079160301,P58800,"Oak Creek city, Wisconsin",place,1.0
+55079160302,P58800,"Oak Creek city, Wisconsin",place,1.0
+55079170100,P75125,"South Milwaukee city, Wisconsin",place,1.0
+55079170200,P75125,"South Milwaukee city, Wisconsin",place,1.0
+55079170300,P75125,"South Milwaukee city, Wisconsin",place,1.0
+55079170400,P75125,"South Milwaukee city, Wisconsin",place,1.0
+55079170500,P75125,"South Milwaukee city, Wisconsin",place,1.0
+55079170600,P75125,"South Milwaukee city, Wisconsin",place,1.0
+55079170700,P75125,"South Milwaukee city, Wisconsin",place,1.0
+55079180100,P17975,"Cudahy city, Wisconsin",place,1.0
+55079180200,P17975,"Cudahy city, Wisconsin",place,1.0
+55079180300,P17975,"Cudahy city, Wisconsin",place,1.0
+55079180400,P17975,"Cudahy city, Wisconsin",place,1.0
+55079180500,P17975,"Cudahy city, Wisconsin",place,1.0
+55079185100,P70650,"St. Francis city, Wisconsin",place,1.0
+55079185200,P70650,"St. Francis city, Wisconsin",place,1.0
+55079185300,P84675,"Wauwatosa city, Wisconsin",place,1.0
+55079185400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079185500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079185600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079185700,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079185800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079185900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079186000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079186100,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079186200,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079186300,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079186400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079186500,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079186600,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079186800,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079186900,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079187000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079187200,P27300,"Franklin city, Wisconsin",place,1.0
+55079187300,P27300,"Franklin city, Wisconsin",place,1.0
+55079187400,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079980000,P53000,"Milwaukee city, Wisconsin",place,1.0
+55079990000,,,,1.0
+55081950100,M08141000,"La Grange town, Monroe County, Wisconsin",mcd,0.3445841606000441
+55081950200,M08144975,"Little Falls town, Monroe County, Wisconsin",mcd,0.28814206606835974
+55081950300,P75325,"Sparta city, Wisconsin",place,0.8807709547288212
+55081950400,P75325,"Sparta city, Wisconsin",place,0.9150022192632046
+55081950500,P80075,"Tomah city, Wisconsin",place,0.8456173720082422
+55081950600,P80075,"Tomah city, Wisconsin",place,0.9794180269694819
+55081950700,M08158875,"Oakdale town, Monroe County, Wisconsin",mcd,0.1636284722222222
+55081950800,M08187550,"Wilton town, Monroe County, Wisconsin",mcd,0.14732041049030786
+55081950900,P12950,"Cashton village, Wisconsin",place,0.2004847645429363
+55083100300,M08380325,"Townsend town, Oconto County, Wisconsin",mcd,0.35534377127297484
+55083100500,M08309375,"Brazeau town, Oconto County, Wisconsin",mcd,0.5236853541938288
+55083100600,M08381475,"Underhill town, Oconto County, Wisconsin",mcd,0.30938628158844766
+55083100700,P29050,"Gillett city, Wisconsin",place,0.4598644309668213
+55083100800,M08376450,"Spruce town, Oconto County, Wisconsin",mcd,0.35677999218444706
+55083100900,P59350,"Oconto city, Wisconsin",place,0.6785590578455144
+55083101000,P59350,"Oconto city, Wisconsin",place,0.6442985655239485
+55083101100,M08300175,"Abrams town, Oconto County, Wisconsin",mcd,0.4086548710296312
+55083101200,P59400,"Oconto Falls city, Wisconsin",place,0.7033777354900095
+55083101301,M08345275,"Little Suamico town, Oconto County, Wisconsin",mcd,0.5496340776881216
+55083101302,M08345275,"Little Suamico town, Oconto County, Wisconsin",mcd,0.5869565217391305
+55083990000,,,,1.0
+55085970101,M08579700,"Three Lakes town, Oneida County, Wisconsin",mcd,1.0
+55085970103,M08572125,"Schoepke town, Oneida County, Wisconsin",mcd,0.3643192488262911
+55085970104,M08578075,"Sugar Camp town, Oneida County, Wisconsin",mcd,0.27086614173228346
+55085970400,M08561625,"Pelican town, Oneida County, Wisconsin",mcd,0.7506793478260869
+55085970500,M08517625,"Crescent town, Oneida County, Wisconsin",mcd,0.8551454138702461
+55085970601,M08556425,"Newbold town, Oneida County, Wisconsin",mcd,0.9546142208774584
+55085970603,M08562925,"Pine Lake town, Oneida County, Wisconsin",mcd,0.8871536523929471
+55085970604,M08578075,"Sugar Camp town, Oneida County, Wisconsin",mcd,0.5597176981541803
+55085970800,M08588950,"Woodruff town, Oneida County, Wisconsin",mcd,0.8480535789033068
+55085970900,M08533575,"Hazelhurst town, Oneida County, Wisconsin",mcd,0.4349341595662277
+55085971001,M08513025,"Cassian town, Oneida County, Wisconsin",mcd,0.6128787878787879
+55085971002,M08553225,"Minocqua town, Oneida County, Wisconsin",mcd,0.9443000371333086
+55085971100,M08557450,"Nokomis town, Oneida County, Wisconsin",mcd,0.6815697963238947
+55085971300,M08553225,"Minocqua town, Oneida County, Wisconsin",mcd,0.9971112181030333
+55085971400,P67200,"Rhinelander city, Wisconsin",place,0.9113065326633166
+55085971500,P67200,"Rhinelander city, Wisconsin",place,0.9115702479338843
+55087010100,P02375,"Appleton city, Wisconsin",place,1.0
+55087010200,P02375,"Appleton city, Wisconsin",place,1.0
+55087010300,P02375,"Appleton city, Wisconsin",place,1.0
+55087010501,P02375,"Appleton city, Wisconsin",place,1.0
+55087010502,P02375,"Appleton city, Wisconsin",place,1.0
+55087010601,P02375,"Appleton city, Wisconsin",place,0.991995583770356
+55087010602,P02375,"Appleton city, Wisconsin",place,1.0
+55087010700,P02375,"Appleton city, Wisconsin",place,1.0
+55087010800,P02375,"Appleton city, Wisconsin",place,1.0
+55087010900,P02375,"Appleton city, Wisconsin",place,0.9848214285714286
+55087011001,M08730075,"Grand Chute town, Outagamie County, Wisconsin",mcd,0.9074344023323615
+55087011002,P02375,"Appleton city, Wisconsin",place,0.9960188201230546
+55087011101,P02375,"Appleton city, Wisconsin",place,0.7264783580573054
+55087011103,M08730075,"Grand Chute town, Outagamie County, Wisconsin",mcd,1.0
+55087011104,M08730075,"Grand Chute town, Outagamie County, Wisconsin",mcd,0.9906711583311739
+55087011200,P02375,"Appleton city, Wisconsin",place,1.0
+55087011300,P02375,"Appleton city, Wisconsin",place,1.0
+55087011400,P02375,"Appleton city, Wisconsin",place,0.6906857352401907
+55087011501,P02375,"Appleton city, Wisconsin",place,1.0
+55087011502,P02375,"Appleton city, Wisconsin",place,0.9053669222343921
+55087011600,P39650,"Kimberly village, Wisconsin",place,0.6257104194857916
+55087011700,P39650,"Kimberly village, Wisconsin",place,1.0
+55087011800,P44950,"Little Chute village, Wisconsin",place,1.0
+55087011901,P44950,"Little Chute village, Wisconsin",place,0.9958572339069471
+55087011902,P44950,"Little Chute village, Wisconsin",place,0.9969657563935848
+55087012000,P16500,"Combined Locks village, Wisconsin",place,0.542810016494227
+55087012101,P38800,"Kaukauna city, Wisconsin",place,0.9811545801526718
+55087012102,P38800,"Kaukauna city, Wisconsin",place,0.9966973342769521
+55087012200,P38800,"Kaukauna city, Wisconsin",place,1.0
+55087012300,P38800,"Kaukauna city, Wisconsin",place,1.0
+55087012400,P38800,"Kaukauna city, Wisconsin",place,0.919767065674539
+55087012503,P02375,"Appleton city, Wisconsin",place,0.9535974973931178
+55087012504,P02375,"Appleton city, Wisconsin",place,0.8659013190034196
+55087012505,M08730075,"Grand Chute town, Outagamie County, Wisconsin",mcd,1.0
+55087012506,M08730075,"Grand Chute town, Outagamie County, Wisconsin",mcd,1.0
+55087012602,M08718525,"Dale town, Outagamie County, Wisconsin",mcd,0.5405048982667672
+55087012603,M08731550,"Greenville town, Outagamie County, Wisconsin",mcd,1.0
+55087012604,M08731550,"Greenville town, Outagamie County, Wisconsin",mcd,1.0
+55087012700,P35850,"Hortonville village, Wisconsin",place,0.4554753309265945
+55087012800,M08723425,"Ellington town, Outagamie County, Wisconsin",mcd,0.4030988061976124
+55087012902,M08713600,"Center town, Outagamie County, Wisconsin",mcd,0.9622741764080766
+55087012903,M08727650,"Freedom town, Outagamie County, Wisconsin",mcd,1.0
+55087012904,M08727650,"Freedom town, Outagamie County, Wisconsin",mcd,0.8973025674358142
+55087013100,P72725,"Seymour city, Wisconsin",place,0.5972713491662456
+55087013200,M08714750,"Cicero town, Outagamie County, Wisconsin",mcd,0.2647754137115839
+55087013300,P38800,"Kaukauna city, Wisconsin",place,0.25164918351897914
+55087940000,M08760000,"Oneida town, Outagamie County, Wisconsin",mcd,1.0
+55089610101,P27550,"Fredonia village, Wisconsin",place,0.523066330043608
+55089610102,P06150,"Belgium village, Wisconsin",place,0.6254197881684319
+55089620100,P71700,"Saukville village, Wisconsin",place,0.6794340924775707
+55089630100,P64450,"Port Washington city, Wisconsin",place,0.9981231231231231
+55089630201,P64450,"Port Washington city, Wisconsin",place,0.8188389923329682
+55089630202,P64450,"Port Washington city, Wisconsin",place,0.8822460776218002
+55089640101,P30000,"Grafton village, Wisconsin",place,1.0
+55089640102,P30000,"Grafton village, Wisconsin",place,0.907184599518735
+55089640201,M08930025,"Grafton town, Ozaukee County, Wisconsin",mcd,0.7504065040650406
+55089640202,P30000,"Grafton village, Wisconsin",place,0.5818782444549315
+55089650102,P13375,"Cedarburg city, Wisconsin",place,0.99191473722896
+55089650103,P13375,"Cedarburg city, Wisconsin",place,0.5293080652269723
+55089650104,P13375,"Cedarburg city, Wisconsin",place,0.5994506752117189
+55089650200,P13375,"Cedarburg city, Wisconsin",place,0.9126365054602185
+55089650300,M08913400,"Cedarburg town, Ozaukee County, Wisconsin",mcd,0.8545598731165741
+55089660100,P79475,"Thiensville village, Wisconsin",place,1.0
+55089660201,P51150,"Mequon city, Wisconsin",place,1.0
+55089660202,P51150,"Mequon city, Wisconsin",place,1.0
+55089660301,P51150,"Mequon city, Wisconsin",place,1.0
+55089660303,P51150,"Mequon city, Wisconsin",place,1.0
+55089660304,P51150,"Mequon city, Wisconsin",place,0.9670573329109915
+55089990000,,,,1.0
+55091950100,P21225,"Durand city, Wisconsin",place,0.46664988673546437
+55091950200,M09184025,"Waterville town, Pepin County, Wisconsin",mcd,0.24783258594917787
+55093960100,P76300,"Spring Valley village, Wisconsin",place,0.3662319351427564
+55093960200,M09368300,"River Falls town, Pierce County, Wisconsin",mcd,0.27858762552640104
+55093960300,P68275,"River Falls city, Wisconsin",place,0.9880848081303663
+55093960400,P68275,"River Falls city, Wisconsin",place,0.9530516431924883
+55093960500,P65375,"Prescott city, Wisconsin",place,0.5431866616522503
+55093960600,M09380550,"Trenton town, Pierce County, Wisconsin",mcd,0.3831194867682438
+55093960700,P23525,"Ellsworth village, Wisconsin",place,0.683152062384568
+55093960800,M09323775,"El Paso town, Pierce County, Wisconsin",mcd,0.18120260021668472
+55095960100,P27500,"Frederic village, Wisconsin",place,0.3084736701416734
+55095960200,P46200,"Luck village, Wisconsin",place,0.28410283315844703
+55095960301,M09524450,"Eureka town, Polk County, Wisconsin",mcd,0.8935400516795866
+55095960302,M09552100,"Milltown town, Polk County, Wisconsin",mcd,0.42430988423864646
+55095960303,M09528725,"Georgetown town, Polk County, Wisconsin",mcd,0.5209531635168447
+55095960500,M09502350,"Apple River town, Polk County, Wisconsin",mcd,0.393361581920904
+55095960600,M09504500,"Balsam Lake town, Polk County, Wisconsin",mcd,0.48917944093778176
+55095960701,P70550,"St. Croix Falls city, Wisconsin",place,0.5048416644857368
+55095960702,P20850,"Dresser village, Wisconsin",place,0.44333807491702226
+55095960800,P60450,"Osceola village, Wisconsin",place,0.4031787693205016
+55095960901,M09528350,"Garfield town, Polk County, Wisconsin",mcd,0.5690048939641109
+55095960902,M09500950,"Alden town, Polk County, Wisconsin",mcd,0.9545264914476429
+55095961000,P01725,"Amery city, Wisconsin",place,0.6104699093157461
+55095961100,P15250,"Clear Lake village, Wisconsin",place,0.2811048012390294
+55097960100,M09772850,"Sharon town, Portage County, Wisconsin",mcd,0.4423035289023598
+55097960200,M09712725,"Carson town, Portage County, Wisconsin",mcd,0.28877679697351827
+55097960300,P77200,"Stevens Point city, Wisconsin",place,0.9687115052968711
+55097960400,P77200,"Stevens Point city, Wisconsin",place,0.9816527672479151
+55097960500,M09736350,"Hull town, Portage County, Wisconsin",mcd,0.5837160751565762
+55097960600,M09777537,"Stockton town, Portage County, Wisconsin",mcd,0.40585774058577406
+55097960701,P63525,"Plover village, Wisconsin",place,0.8880407124681934
+55097960702,P63525,"Plover village, Wisconsin",place,0.7543053960964409
+55097960800,P77200,"Stevens Point city, Wisconsin",place,0.8313000381242852
+55097960900,P77200,"Stevens Point city, Wisconsin",place,1.0
+55097961000,P77200,"Stevens Point city, Wisconsin",place,1.0
+55097961101,P63525,"Plover village, Wisconsin",place,0.6196209016393442
+55097961102,P77200,"Stevens Point city, Wisconsin",place,0.6876675603217158
+55097961200,P63525,"Plover village, Wisconsin",place,0.5731181077193543
+55097961300,M09742225,"Lanark town, Portage County, Wisconsin",mcd,0.2764127764127764
+55099970100,M09941150,"Lake town, Price County, Wisconsin",mcd,0.34992458521870284
+55099970200,P61200,"Park Falls city, Wisconsin",place,0.8350130645763345
+55099970400,M09923200,"Elk town, Price County, Wisconsin",mcd,0.4769397721106891
+55099970500,P62450,"Phillips city, Wisconsin",place,0.6015660985720866
+55099970600,M09989100,"Worcester town, Price County, Wisconsin",mcd,0.23107747105966162
+55099970700,M09959525,"Ogema town, Price County, Wisconsin",mcd,0.2630937880633374
+55101000200,P66000,"Racine city, Wisconsin",place,1.0
+55101000400,P66000,"Racine city, Wisconsin",place,1.0
+55101000500,P66000,"Racine city, Wisconsin",place,1.0
+55101000600,P66000,"Racine city, Wisconsin",place,0.9911347517730497
+55101000700,P66000,"Racine city, Wisconsin",place,1.0
+55101000800,P66000,"Racine city, Wisconsin",place,0.5380026513477685
+55101000901,P66000,"Racine city, Wisconsin",place,0.9932687129779214
+55101000903,P54875,"Mount Pleasant village, Wisconsin",place,0.5385542168674698
+55101000904,P54875,"Mount Pleasant village, Wisconsin",place,0.6492523187582813
+55101001001,P66000,"Racine city, Wisconsin",place,0.9301900584795322
+55101001002,P66000,"Racine city, Wisconsin",place,1.0
+55101001003,P66000,"Racine city, Wisconsin",place,1.0
+55101001101,P66000,"Racine city, Wisconsin",place,0.9328396322778345
+55101001102,P66000,"Racine city, Wisconsin",place,0.5895645028759244
+55101001201,P66000,"Racine city, Wisconsin",place,0.695852534562212
+55101001202,P66000,"Racine city, Wisconsin",place,0.9359277892867712
+55101001301,P66000,"Racine city, Wisconsin",place,1.0
+55101001302,P66000,"Racine city, Wisconsin",place,1.0
+55101001401,P66000,"Racine city, Wisconsin",place,1.0
+55101001402,P66000,"Racine city, Wisconsin",place,0.9384570082449941
+55101001501,P11950,"Caledonia village, Wisconsin",place,1.0
+55101001504,P11950,"Caledonia village, Wisconsin",place,0.7501632919660353
+55101001505,P11950,"Caledonia village, Wisconsin",place,0.456795889771135
+55101001506,P11950,"Caledonia village, Wisconsin",place,1.0
+55101001507,P11950,"Caledonia village, Wisconsin",place,1.0
+55101001601,P11950,"Caledonia village, Wisconsin",place,1.0
+55101001602,P11950,"Caledonia village, Wisconsin",place,0.9984020453819111
+55101001701,P54875,"Mount Pleasant village, Wisconsin",place,0.94535666218035
+55101001702,P77925,"Sturtevant village, Wisconsin",place,0.9857102029151186
+55101001703,P54875,"Mount Pleasant village, Wisconsin",place,0.9954128440366973
+55101001705,P54875,"Mount Pleasant village, Wisconsin",place,1.0
+55101001706,P54875,"Mount Pleasant village, Wisconsin",place,1.0
+55101001801,P81775,"Union Grove village, Wisconsin",place,0.9468085106382979
+55101001802,P89550,"Yorkville village, Wisconsin",place,1.0
+55101001900,P66350,"Raymond village, Wisconsin",place,1.0
+55101002001,M10158600,"Norway town, Racine County, Wisconsin",mcd,1.0
+55101002002,M10158600,"Norway town, Racine County, Wisconsin",mcd,1.0
+55101002100,M10120625,"Dover town, Racine County, Wisconsin",mcd,1.0
+55101002401,P11200,"Burlington city, Wisconsin",place,0.9344399731723675
+55101002402,P11200,"Burlington city, Wisconsin",place,0.9015037593984963
+55101002600,M10111225,"Burlington town, Racine County, Wisconsin",mcd,0.8967297762478486
+55101002701,P83825,"Waterford village, Wisconsin",place,0.6256358087487284
+55101002702,P68550,"Rochester village, Wisconsin",place,0.6003172085646312
+55101002800,M10183850,"Waterford town, Racine County, Wisconsin",mcd,0.8356027897708402
+55101002900,P66000,"Racine city, Wisconsin",place,1.0
+55101980000,M10120625,"Dover town, Racine County, Wisconsin",mcd,1.0
+55101990000,,,,1.0
+55103970100,M10308175,"Bloom town, Richland County, Wisconsin",mcd,0.18892508143322476
+55103970200,M10337500,"Ithaca town, Richland County, Wisconsin",mcd,0.12970253718285216
+55103970300,P67625,"Richland Center city, Wisconsin",place,0.919773095623987
+55103970400,P67625,"Richland Center city, Wisconsin",place,0.8123914302258252
+55103970500,M10310950,"Buena Vista town, Richland County, Wisconsin",mcd,0.3395107487027428
+55105000100,P37825,"Janesville city, Wisconsin",place,1.0
+55105000200,P37825,"Janesville city, Wisconsin",place,1.0
+55105000300,P37825,"Janesville city, Wisconsin",place,1.0
+55105000400,P37825,"Janesville city, Wisconsin",place,1.0
+55105000500,P37825,"Janesville city, Wisconsin",place,0.9901081205429032
+55105000600,P37825,"Janesville city, Wisconsin",place,1.0
+55105000700,P37825,"Janesville city, Wisconsin",place,1.0
+55105000800,P37825,"Janesville city, Wisconsin",place,1.0
+55105000900,P37825,"Janesville city, Wisconsin",place,1.0
+55105001000,P37825,"Janesville city, Wisconsin",place,0.993491124260355
+55105001100,P37825,"Janesville city, Wisconsin",place,1.0
+55105001201,P37825,"Janesville city, Wisconsin",place,0.7258714310737432
+55105001202,M10537850,"Janesville town, Rock County, Wisconsin",mcd,0.5339171974522293
+55105001302,P37825,"Janesville city, Wisconsin",place,0.9115248499769195
+55105001303,P37825,"Janesville city, Wisconsin",place,0.5422845691382766
+55105001305,P37825,"Janesville city, Wisconsin",place,0.9969101123595505
+55105001306,P37825,"Janesville city, Wisconsin",place,1.0
+55105001400,P37825,"Janesville city, Wisconsin",place,0.6630897632430591
+55105001500,P06500,"Beloit city, Wisconsin",place,1.0
+55105001600,P06500,"Beloit city, Wisconsin",place,1.0
+55105001700,P06500,"Beloit city, Wisconsin",place,0.9958791208791209
+55105001800,P06500,"Beloit city, Wisconsin",place,1.0
+55105001900,P06500,"Beloit city, Wisconsin",place,0.9765625
+55105002000,P06500,"Beloit city, Wisconsin",place,0.9945269741985927
+55105002100,P06500,"Beloit city, Wisconsin",place,0.881837493361657
+55105002200,M10506525,"Beloit town, Rock County, Wisconsin",mcd,0.7578397212543554
+55105002300,M10506525,"Beloit town, Rock County, Wisconsin",mcd,0.9807486631016042
+55105002400,M10506525,"Beloit town, Rock County, Wisconsin",mcd,0.9991809991809992
+55105002500,P06500,"Beloit city, Wisconsin",place,1.0
+55105002601,P06500,"Beloit city, Wisconsin",place,0.8601462522851919
+55105002602,P06500,"Beloit city, Wisconsin",place,0.6251497005988024
+55105002700,M10556325,"Newark town, Rock County, Wisconsin",mcd,0.606425702811245
+55105002800,P60250,"Orfordville village, Wisconsin",place,0.28524399690162666
+55105002901,P24550,"Evansville city, Wisconsin",place,0.5324295587453483
+55105002902,P24550,"Evansville city, Wisconsin",place,0.7441673370876911
+55105003001,P22575,"Edgerton city, Wisconsin",place,0.9830922412173586
+55105003002,M10528075,"Fulton town, Rock County, Wisconsin",mcd,0.6131412508784259
+55105003101,P52200,"Milton city, Wisconsin",place,0.6543431442928931
+55105003102,P52200,"Milton city, Wisconsin",place,0.7859882899252978
+55105003200,M10544125,"Lima town, Rock County, Wisconsin",mcd,0.493209157935584
+55105003300,P15625,"Clinton village, Wisconsin",place,0.6198716159642758
+55107960100,M10726100,"Flambeau town, Rusk County, Wisconsin",mcd,0.20108695652173914
+55107960200,M10770275,"Rusk town, Rusk County, Wisconsin",mcd,0.24586051179126944
+55107960300,P10500,"Bruce village, Wisconsin",place,0.3414954088325317
+55107960400,M10749625,"Marshall town, Rusk County, Wisconsin",mcd,0.22857142857142856
+55107960500,P40850,"Ladysmith city, Wisconsin",place,0.8776732249786142
+55109120100,P36250,"Hudson city, Wisconsin",place,1.0
+55109120201,P36250,"Hudson city, Wisconsin",place,0.9514788966434031
+55109120202,M10936275,"Hudson town, St. Croix County, Wisconsin",mcd,1.0
+55109120300,P58050,"North Hudson village, Wisconsin",place,0.6583001557902025
+55109120401,M10974700,"Somerset town, St. Croix County, Wisconsin",mcd,0.5776440962506995
+55109120402,M10970825,"St. Joseph town, St. Croix County, Wisconsin",mcd,0.9626728110599079
+55109120501,P57100,"New Richmond city, Wisconsin",place,0.7458476966468192
+55109120502,P57100,"New Richmond city, Wisconsin",place,0.8392237298832439
+55109120601,M10967650,"Richmond town, St. Croix County, Wisconsin",mcd,0.8007676203768318
+55109120602,M10976850,"Star Prairie town, St. Croix County, Wisconsin",mcd,0.6105187059461413
+55109120700,P29625,"Glenwood City city, Wisconsin",place,0.2740243390684012
+55109120801,P04400,"Baldwin village, Wisconsin",place,0.9922314492365389
+55109120802,P89025,"Woodville village, Wisconsin",place,0.269126213592233
+55109120901,P68275,"River Falls city, Wisconsin",place,0.7926669576604103
+55109120904,M10939825,"Kinnickinnic town, St. Croix County, Wisconsin",mcd,0.3013729462075174
+55109120905,P36250,"Hudson city, Wisconsin",place,0.9710266053767934
+55109120906,M10980800,"Troy town, St. Croix County, Wisconsin",mcd,0.9939485627836612
+55109121000,M10932350,"Hammond town, St. Croix County, Wisconsin",mcd,0.3167780158830203
+55111000101,M11124900,"Fairfield town, Sauk County, Wisconsin",mcd,0.6899862825788752
+55111000102,P41300,"Lake Delton village, Wisconsin",place,0.9408754974417283
+55111000103,M11119675,"Delton town, Sauk County, Wisconsin",mcd,0.7186599423631124
+55111000104,P41300,"Lake Delton village, Wisconsin",place,0.7490196078431373
+55111000200,M11119550,"Dellona town, Sauk County, Wisconsin",mcd,0.3642870961501257
+55111000301,P04625,"Baraboo city, Wisconsin",place,0.9302838247451088
+55111000302,P04625,"Baraboo city, Wisconsin",place,0.6928571428571428
+55111000303,P04625,"Baraboo city, Wisconsin",place,0.4223918575063613
+55111000401,P04625,"Baraboo city, Wisconsin",place,0.8072505384063173
+55111000402,P04625,"Baraboo city, Wisconsin",place,0.8321033210332104
+55111000500,M11151350,"Merrimac town, Sauk County, Wisconsin",mcd,0.3421124828532236
+55111000601,M11135625,"Honey Creek town, Sauk County, Wisconsin",mcd,0.3906150919467343
+55111000602,P65100,"Prairie du Sac village, Wisconsin",place,0.7768130745658836
+55111000603,P65100,"Prairie du Sac village, Wisconsin",place,0.8607482185273159
+55111000700,P71650,"Sauk City village, Wisconsin",place,0.9457202505219207
+55111000800,M11176050,"Spring Green town, Sauk County, Wisconsin",mcd,0.4163909391702723
+55111000901,M11166825,"Reedsburg town, Sauk County, Wisconsin",mcd,0.2791111111111111
+55111000902,M11142850,"La Valle town, Sauk County, Wisconsin",mcd,0.6527581329561527
+55111000903,M11188775,"Woodland town, Sauk County, Wisconsin",mcd,0.6498838109992254
+55111001002,P66800,"Reedsburg city, Wisconsin",place,0.9195216548157724
+55111001003,P66800,"Reedsburg city, Wisconsin",place,0.9448705656759347
+55111001004,P66800,"Reedsburg city, Wisconsin",place,0.8984220907297831
+55111001005,P66800,"Reedsburg city, Wisconsin",place,0.9809069212410502
+55111001100,M11183700,"Washington town, Sauk County, Wisconsin",mcd,0.2230351663913146
+55113100300,P33450,"Hayward city, Wisconsin",place,0.5143147208121828
+55113100400,M11305200,"Bass Lake town, Sawyer County, Wisconsin",mcd,0.42393429800547516
+55113100501,M11369750,"Round Lake town, Sawyer County, Wisconsin",mcd,0.5027322404371585
+55113100502,M11343400,"Lenroot town, Sawyer County, Wisconsin",mcd,0.5526315789473685
+55113100700,M11366075,"Radisson town, Sawyer County, Wisconsin",mcd,0.23146576117713638
+55113100800,M11388000,"Winter town, Sawyer County, Wisconsin",mcd,0.5413576725613235
+55113940001,M11333475,"Hayward town, Sawyer County, Wisconsin",mcd,0.419559902200489
+55113940002,M11305200,"Bass Lake town, Sawyer County, Wisconsin",mcd,0.7066326530612245
+55115100100,M11583725,"Washington town, Shawano County, Wisconsin",mcd,0.41954022988505746
+55115100200,M11585275,"Wescott town, Shawano County, Wisconsin",mcd,0.5512387387387387
+55115100300,M11585275,"Wescott town, Shawano County, Wisconsin",mcd,0.5496348390586963
+55115100400,P72925,"Shawano city, Wisconsin",place,0.9466757431359202
+55115100500,P72925,"Shawano city, Wisconsin",place,0.9941176470588236
+55115100600,M11566750,"Red Springs town, Shawano County, Wisconsin",mcd,0.23858721768380586
+55115100700,P79825,"Tigerton village, Wisconsin",place,0.23031880286271958
+55115100800,P88325,"Wittenberg village, Wisconsin",place,0.22224655134661703
+55115100900,M11506275,"Belle Plaine town, Shawano County, Wisconsin",mcd,0.47508038585209006
+55115101000,P08725,"Bonduel village, Wisconsin",place,0.38568317909635275
+55115101100,M11543675,"Lessor town, Shawano County, Wisconsin",mcd,0.31371545547594676
+55117000100,P72975,"Sheboygan city, Wisconsin",place,0.9764383561643836
+55117000201,P72975,"Sheboygan city, Wisconsin",place,1.0
+55117000202,P72975,"Sheboygan city, Wisconsin",place,0.9533408833522083
+55117000300,P72975,"Sheboygan city, Wisconsin",place,0.8868653421633554
+55117000400,P72975,"Sheboygan city, Wisconsin",place,0.8717771639042358
+55117000500,P72975,"Sheboygan city, Wisconsin",place,1.0
+55117000800,P72975,"Sheboygan city, Wisconsin",place,1.0
+55117000900,P72975,"Sheboygan city, Wisconsin",place,0.9924160346695557
+55117001000,P72975,"Sheboygan city, Wisconsin",place,0.9445990722332671
+55117001100,P72975,"Sheboygan city, Wisconsin",place,0.9674666666666667
+55117010100,M11754475,"Mosel town, Sheboygan County, Wisconsin",mcd,0.523442967109867
+55117010200,P36025,"Howards Grove village, Wisconsin",place,0.6860958033064858
+55117010300,M11767150,"Rhine town, Sheboygan County, Wisconsin",mcd,0.6944805194805195
+55117010400,M11731100,"Greenbush town, Sheboygan County, Wisconsin",mcd,0.6366677818668451
+55117010502,P63700,"Plymouth city, Wisconsin",place,0.7606635071090048
+55117010503,P63700,"Plymouth city, Wisconsin",place,0.9679523539421441
+55117010504,P63700,"Plymouth city, Wisconsin",place,0.5923423423423423
+55117010601,P73025,"Sheboygan Falls city, Wisconsin",place,0.9760739532354541
+55117010602,P73025,"Sheboygan Falls city, Wisconsin",place,0.6130802652641207
+55117010700,M11773000,"Sheboygan town, Sheboygan County, Wisconsin",mcd,0.6978894691035683
+55117010800,M11787500,"Wilson town, Sheboygan County, Wisconsin",mcd,0.8027747551686616
+55117010900,M11744150,"Lima town, Sheboygan County, Wisconsin",mcd,0.9535483870967741
+55117011000,M11746575,"Lyndon town, Sheboygan County, Wisconsin",mcd,0.5620626151012892
+55117011100,M11753375,"Mitchell town, Sheboygan County, Wisconsin",mcd,0.5185589519650655
+55117011200,P66200,"Random Lake village, Wisconsin",place,0.44460267729991454
+55117011301,P60100,"Oostburg village, Wisconsin",place,0.6931276933545022
+55117011302,P13475,"Cedar Grove village, Wisconsin",place,0.628968253968254
+55117011400,P72975,"Sheboygan city, Wisconsin",place,1.0
+55117990000,,,,1.0
+55119960100,P67275,"Rib Lake village, Wisconsin",place,0.22315035799522673
+55119960200,M11914200,"Chelsea town, Taylor County, Wisconsin",mcd,0.2919597989949749
+55119960300,M11969400,"Roosevelt town, Taylor County, Wisconsin",mcd,0.16637660981552385
+55119960400,M11950450,"Medford town, Taylor County, Wisconsin",mcd,0.5186875271621034
+55119960500,P50425,"Medford city, Wisconsin",place,0.9675324675324676
+55119960600,M11944900,"Little Black town, Taylor County, Wisconsin",mcd,0.3469387755102041
+55121100100,P60575,"Osseo city, Wisconsin",place,0.5290680689453695
+55121100200,P77825,"Strum village, Wisconsin",place,0.3215780035863718
+55121100300,P36800,"Independence city, Wisconsin",place,0.5863013698630137
+55121100400,P86725,"Whitehall city, Wisconsin",place,0.40617283950617283
+55121100500,P08075,"Blair city, Wisconsin",place,0.43449637919684003
+55121100600,P02500,"Arcadia city, Wisconsin",place,0.7692466035405516
+55121100700,M12180500,"Trempealeau town, Trempealeau County, Wisconsin",mcd,0.34006072512948743
+55121100800,P28200,"Galesville city, Wisconsin",place,0.42611153945001284
+55123960100,P34825,"Hillsboro city, Wisconsin",place,0.31757217549443056
+55123960200,M12315675,"Clinton town, Vernon County, Wisconsin",mcd,0.2847881454040287
+55123960300,P85475,"Westby city, Wisconsin",place,0.5171878465291639
+55123960400,P82925,"Viroqua city, Wisconsin",place,0.8955551126171019
+55123960500,M12327400,"Franklin town, Vernon County, Wisconsin",mcd,0.30840078146804356
+55123960600,M12337975,"Jefferson town, Vernon County, Wisconsin",mcd,0.24020833333333333
+55123960700,M12306900,"Bergen town, Vernon County, Wisconsin",mcd,0.3031563494005383
+55125940000,M12540687,"Lac du Flambeau town, Vilas County, Wisconsin",mcd,0.9941225860621327
+55125950201,M12516750,"Conover town, Vilas County, Wisconsin",mcd,0.3282520325203252
+55125950202,M12562425,"Phelps town, Vilas County, Wisconsin",mcd,0.5638082376772451
+55125950501,M12515850,"Cloverland town, Vilas County, Wisconsin",mcd,0.32222222222222224
+55125950502,M12544525,"Lincoln town, Vilas County, Wisconsin",mcd,0.5882168599185208
+55125950601,M12508950,"Boulder Junction town, Vilas County, Wisconsin",mcd,0.25176383215744524
+55125950602,M12565425,"Presque Isle town, Vilas County, Wisconsin",mcd,0.33084004602991945
+55125950700,M12502450,"Arbor Vitae town, Vilas County, Wisconsin",mcd,0.7010782289515944
+55127000102,M12722125,"East Troy town, Walworth County, Wisconsin",mcd,0.7990884922142043
+55127000103,P22100,"East Troy village, Wisconsin",place,0.9604786076867295
+55127000104,M12722125,"East Troy town, Walworth County, Wisconsin",mcd,0.5068376068376068
+55127000201,M12780875,"Troy town, Walworth County, Wisconsin",mcd,0.6373268133659332
+55127000202,M12776175,"Spring Prairie town, Walworth County, Wisconsin",mcd,0.7351108033240997
+55127000301,M12786950,"Whitewater town, Walworth County, Wisconsin",mcd,0.4173798551678736
+55127000303,M12778100,"Sugar Creek town, Walworth County, Wisconsin",mcd,0.5420885160543825
+55127000304,M12778100,"Sugar Creek town, Walworth County, Wisconsin",mcd,0.6222067039106145
+55127000400,P86925,"Whitewater city, Wisconsin",place,0.9862740204641877
+55127000501,P86925,"Whitewater city, Wisconsin",place,1.0
+55127000502,P86925,"Whitewater city, Wisconsin",place,0.9708300185627154
+55127000600,P72875,"Sharon village, Wisconsin",place,0.28857350800582243
+55127000701,P19450,"Delavan city, Wisconsin",place,0.929047619047619
+55127000702,P19450,"Delavan city, Wisconsin",place,0.9692605331040413
+55127000801,M12719475,"Delavan town, Walworth County, Wisconsin",mcd,0.9486187845303867
+55127000802,M12719475,"Delavan town, Walworth County, Wisconsin",mcd,0.9996305873660879
+55127000901,P23300,"Elkhorn city, Wisconsin",place,0.9134914145543744
+55127000902,P23300,"Elkhorn city, Wisconsin",place,0.9963758015054363
+55127001000,M12746725,"Lyons town, Walworth County, Wisconsin",mcd,0.6814932486100079
+55127001501,M12728550,"Geneva town, Walworth County, Wisconsin",mcd,1.0
+55127001503,P41450,"Lake Geneva city, Wisconsin",place,0.932460953989025
+55127001504,P41450,"Lake Geneva city, Wisconsin",place,0.6685282522996058
+55127001603,P87200,"Williams Bay village, Wisconsin",place,0.8015737256243586
+55127001605,P41450,"Lake Geneva city, Wisconsin",place,0.9301435406698565
+55127001606,M12744750,"Linn town, Walworth County, Wisconsin",mcd,0.6677497969130788
+55127001607,P26350,"Fontana-on-Geneva Lake village, Wisconsin",place,0.7683260393873085
+55127001608,P83250,"Walworth village, Wisconsin",place,0.8449804895352963
+55127001701,P08265,"Bloomfield village, Wisconsin",place,0.7854004731328151
+55127001702,P28675,"Genoa City village, Wisconsin",place,0.5595864661654135
+55129950100,M12953275,"Minong town, Washburn County, Wisconsin",mcd,0.46266540642722115
+55129950200,M12980450,"Trego town, Washburn County, Wisconsin",mcd,0.47219251336898393
+55129950300,M12907575,"Birchwood town, Washburn County, Wisconsin",mcd,0.19829059829059828
+55129950501,P75625,"Spooner city, Wisconsin",place,0.7315655648383581
+55129950502,M12945650,"Long Lake town, Washburn County, Wisconsin",mcd,0.24476439790575916
+55129950600,P73200,"Shell Lake city, Wisconsin",place,0.2937647310906364
+55131400102,P85350,"West Bend city, Wisconsin",place,0.5456515849363316
+55131400103,M13125375,"Farmington town, Washington County, Wisconsin",mcd,1.0
+55131400104,M13180575,"Trenton town, Washington County, Wisconsin",mcd,0.4787359220036981
+55131410100,P39300,"Kewaskum village, Wisconsin",place,0.7939929979730975
+55131420104,P85350,"West Bend city, Wisconsin",place,0.5354452385551478
+55131420105,P85350,"West Bend city, Wisconsin",place,0.940580985915493
+55131420106,P85350,"West Bend city, Wisconsin",place,0.9383954154727794
+55131420107,M13185375,"West Bend town, Washington County, Wisconsin",mcd,0.544841735052755
+55131420108,M13185375,"West Bend town, Washington County, Wisconsin",mcd,1.0
+55131420200,P85350,"West Bend city, Wisconsin",place,1.0
+55131420300,P85350,"West Bend city, Wisconsin",place,1.0
+55131420401,P85350,"West Bend city, Wisconsin",place,1.0
+55131420402,P85350,"West Bend city, Wisconsin",place,1.0
+55131430100,M13100425,"Addison town, Washington County, Wisconsin",mcd,0.6135317038611406
+55131440103,P33000,"Hartford city, Wisconsin",place,0.9146882841150357
+55131440104,P33000,"Hartford city, Wisconsin",place,0.9022591055786077
+55131440105,M13133025,"Hartford town, Washington County, Wisconsin",mcd,0.5886026541764247
+55131440106,M13124225,"Erin town, Washington County, Wisconsin",mcd,1.0
+55131440200,P33000,"Hartford city, Wisconsin",place,1.0
+55131450103,P37675,"Jackson village, Wisconsin",place,0.6275333211612196
+55131450105,M13163875,"Polk town, Washington County, Wisconsin",mcd,0.721300597213006
+55131450106,P74400,"Slinger village, Wisconsin",place,0.7254231770833334
+55131450107,P37675,"Jackson village, Wisconsin",place,0.8804014496793978
+55131450108,M13137700,"Jackson town, Washington County, Wisconsin",mcd,0.8157401623985009
+55131460101,P67475,"Richfield village, Wisconsin",place,1.0
+55131460102,P67475,"Richfield village, Wisconsin",place,1.0
+55131470100,P28875,"Germantown village, Wisconsin",place,0.9583765112262521
+55131470202,P28875,"Germantown village, Wisconsin",place,1.0
+55131470203,P28875,"Germantown village, Wisconsin",place,1.0
+55131470204,P28875,"Germantown village, Wisconsin",place,1.0
+55133200101,P51000,"Menomonee Falls village, Wisconsin",place,1.0
+55133200102,P51000,"Menomonee Falls village, Wisconsin",place,1.0
+55133200103,P51000,"Menomonee Falls village, Wisconsin",place,1.0
+55133200201,P51000,"Menomonee Falls village, Wisconsin",place,1.0
+55133200202,P51000,"Menomonee Falls village, Wisconsin",place,1.0
+55133200300,P51000,"Menomonee Falls village, Wisconsin",place,0.7437594553706506
+55133200400,P51000,"Menomonee Falls village, Wisconsin",place,1.0
+55133200500,P51000,"Menomonee Falls village, Wisconsin",place,1.0
+55133200600,P11475,"Butler village, Wisconsin",place,1.0
+55133200700,P10025,"Brookfield city, Wisconsin",place,1.0
+55133200801,P62240,"Pewaukee city, Wisconsin",place,0.4787113790504898
+55133200803,P10025,"Brookfield city, Wisconsin",place,0.99812734082397
+55133200804,P10025,"Brookfield city, Wisconsin",place,1.0
+55133200901,P10025,"Brookfield city, Wisconsin",place,1.0
+55133200902,P10025,"Brookfield city, Wisconsin",place,1.0
+55133201001,P23575,"Elm Grove village, Wisconsin",place,1.0
+55133201002,P23575,"Elm Grove village, Wisconsin",place,0.9751047572097609
+55133201101,P10025,"Brookfield city, Wisconsin",place,1.0
+55133201102,P10025,"Brookfield city, Wisconsin",place,1.0
+55133201201,M13310050,"Brookfield town, Waukesha County, Wisconsin",mcd,0.6555232558139535
+55133201203,P10025,"Brookfield city, Wisconsin",place,0.8410329985652798
+55133201204,P10025,"Brookfield city, Wisconsin",place,0.6750730994152047
+55133201205,P10025,"Brookfield city, Wisconsin",place,0.8096452585207512
+55133201300,P56375,"New Berlin city, Wisconsin",place,0.6880315287284796
+55133201402,P56375,"New Berlin city, Wisconsin",place,1.0
+55133201403,P56375,"New Berlin city, Wisconsin",place,1.0
+55133201404,P56375,"New Berlin city, Wisconsin",place,1.0
+55133201504,P56375,"New Berlin city, Wisconsin",place,0.759697567389875
+55133201505,P56375,"New Berlin city, Wisconsin",place,1.0
+55133201506,P56375,"New Berlin city, Wisconsin",place,1.0
+55133201507,P56375,"New Berlin city, Wisconsin",place,1.0
+55133201508,P56375,"New Berlin city, Wisconsin",place,1.0
+55133201600,P56375,"New Berlin city, Wisconsin",place,0.8525429930479327
+55133201701,P55275,"Muskego city, Wisconsin",place,1.0
+55133201703,P55275,"Muskego city, Wisconsin",place,1.0
+55133201704,P55275,"Muskego city, Wisconsin",place,1.0
+55133201800,P55275,"Muskego city, Wisconsin",place,1.0
+55133201900,P55275,"Muskego city, Wisconsin",place,1.0
+55133202001,M13382575,"Vernon town, Waukesha County, Wisconsin",mcd,0.927990927990928
+55133202002,M13382575,"Vernon town, Waukesha County, Wisconsin",mcd,0.6288937944567083
+55133202101,P84250,"Waukesha city, Wisconsin",place,0.5687485157919734
+55133202102,P84250,"Waukesha city, Wisconsin",place,0.7226505521983747
+55133202103,M13384275,"Waukesha town, Waukesha County, Wisconsin",mcd,0.6452184179456907
+55133202201,P84250,"Waukesha city, Wisconsin",place,0.9320826407029209
+55133202203,P84250,"Waukesha city, Wisconsin",place,0.9820627802690582
+55133202204,P84250,"Waukesha city, Wisconsin",place,0.9947628745999418
+55133202301,P84250,"Waukesha city, Wisconsin",place,0.8312937062937062
+55133202303,P84250,"Waukesha city, Wisconsin",place,0.9941141848145968
+55133202304,P84250,"Waukesha city, Wisconsin",place,1.0
+55133202400,P84250,"Waukesha city, Wisconsin",place,0.984655241131925
+55133202500,P84250,"Waukesha city, Wisconsin",place,0.8955479452054794
+55133202600,P84250,"Waukesha city, Wisconsin",place,1.0
+55133202700,P84250,"Waukesha city, Wisconsin",place,1.0
+55133202800,P84250,"Waukesha city, Wisconsin",place,0.9843219231774236
+55133202901,P84250,"Waukesha city, Wisconsin",place,0.9628235294117647
+55133202902,M13310050,"Brookfield town, Waukesha County, Wisconsin",mcd,0.7067251461988304
+55133203000,P84250,"Waukesha city, Wisconsin",place,0.8864229765013055
+55133203103,P84250,"Waukesha city, Wisconsin",place,1.0
+55133203104,P84250,"Waukesha city, Wisconsin",place,1.0
+55133203105,P84250,"Waukesha city, Wisconsin",place,0.8047267355982275
+55133203106,P84250,"Waukesha city, Wisconsin",place,1.0
+55133203107,P84250,"Waukesha city, Wisconsin",place,0.9085303186022611
+55133203200,M13319425,"Delafield town, Waukesha County, Wisconsin",mcd,0.6256532066508314
+55133203303,P62250,"Pewaukee village, Wisconsin",place,0.5334051724137931
+55133203304,P62250,"Pewaukee village, Wisconsin",place,0.4962419470293486
+55133203305,P62240,"Pewaukee city, Wisconsin",place,0.7430096051227322
+55133203307,P62240,"Pewaukee city, Wisconsin",place,0.7786831812255541
+55133203308,P62240,"Pewaukee city, Wisconsin",place,0.5601436265709157
+55133203402,P78750,"Sussex village, Wisconsin",place,0.9571174828723674
+55133203403,P78750,"Sussex village, Wisconsin",place,0.6206239168110919
+55133203404,P78750,"Sussex village, Wisconsin",place,0.8876498466685252
+55133203405,P51375,"Merton village, Wisconsin",place,0.809266227657573
+55133203406,M13344850,"Lisbon town, Waukesha County, Wisconsin",mcd,0.8891793754538853
+55133203501,M13351400,"Merton town, Waukesha County, Wisconsin",mcd,0.9818923743942872
+55133203502,M13351400,"Merton town, Waukesha County, Wisconsin",mcd,0.609118086696562
+55133203601,P33100,"Hartland village, Wisconsin",place,0.7804518664047151
+55133203602,P33100,"Hartland village, Wisconsin",place,0.8382154882154882
+55133203702,M13319425,"Delafield town, Waukesha County, Wisconsin",mcd,0.6912010008340284
+55133203703,P19400,"Delafield city, Wisconsin",place,0.612536443148688
+55133203704,P19400,"Delafield city, Wisconsin",place,0.6909357952161141
+55133203802,M13355075,"Mukwonago town, Waukesha County, Wisconsin",mcd,0.987265306122449
+55133203803,P58400,"North Prairie village, Wisconsin",place,0.5459955368212249
+55133203805,P83175,"Wales village, Wisconsin",place,0.38710968775020016
+55133203806,M13328487,"Genesee town, Waukesha County, Wisconsin",mcd,1.0
+55133203901,P55050,"Mukwonago village, Wisconsin",place,0.6992219492219492
+55133203902,P55050,"Mukwonago village, Wisconsin",place,0.9815880322209436
+55133204002,M13321450,"Eagle town, Waukesha County, Wisconsin",mcd,0.6110009017132552
+55133204003,P20550,"Dousman village, Wisconsin",place,0.618130457113508
+55133204004,M13360700,"Ottawa town, Waukesha County, Wisconsin",mcd,0.5185710906079962
+55133204100,P78375,"Summit village, Wisconsin",place,0.7642124883504194
+55133204201,P59250,"Oconomowoc city, Wisconsin",place,1.0
+55133204202,P59250,"Oconomowoc city, Wisconsin",place,0.9829995342338146
+55133204301,P59250,"Oconomowoc city, Wisconsin",place,0.861878453038674
+55133204302,P59250,"Oconomowoc city, Wisconsin",place,0.9352357320099256
+55133204400,M13359275,"Oconomowoc town, Waukesha County, Wisconsin",mcd,0.5017841213202497
+55133204501,M13359275,"Oconomowoc town, Waukesha County, Wisconsin",mcd,0.765015015015015
+55133204503,M13359275,"Oconomowoc town, Waukesha County, Wisconsin",mcd,1.0
+55133204504,M13359275,"Oconomowoc town, Waukesha County, Wisconsin",mcd,0.431881051175657
+55135100100,P49400,"Marion city, Wisconsin",place,0.35224522721161605
+55135100200,M13505625,"Bear Creek town, Waupaca County, Wisconsin",mcd,0.2654097171863669
+55135100300,P37025,"Iola village, Wisconsin",place,0.3338679497460572
+55135100400,P48350,"Manawa city, Wisconsin",place,0.31908768821966343
+55135100500,M13525400,"Farmington town, Waupaca County, Wisconsin",mcd,0.8134459697289687
+55135100600,M13519025,"Dayton town, Waupaca County, Wisconsin",mcd,0.5153337342152736
+55135100700,P86400,"Weyauwega city, Wisconsin",place,0.5321481481481481
+55135100800,M13512000,"Caledonia town, Waupaca County, Wisconsin",mcd,0.36271186440677966
+55135100900,P56925,"New London city, Wisconsin",place,0.924640555280119
+55135101000,P84375,"Waupaca city, Wisconsin",place,0.8842337375964718
+55135101100,P15725,"Clintonville city, Wisconsin",place,0.9015513126491647
+55135101200,M13543075,"Lebanon town, Waupaca County, Wisconsin",mcd,0.4104697986577181
+55137960100,M13708300,"Bloomfield town, Waushara County, Wisconsin",mcd,0.3562014193984454
+55137960201,M13776400,"Springwater town, Waushara County, Wisconsin",mcd,0.9171499585749793
+55137960202,M13743500,"Leon town, Waushara County, Wisconsin",mcd,0.5131282820705176
+55137960300,P63150,"Plainfield village, Wisconsin",place,0.2773941759231462
+55137960400,M13716400,"Coloma town, Waushara County, Wisconsin",mcd,0.20916905444126074
+55137960600,M13749425,"Marion town, Waushara County, Wisconsin",mcd,0.9047853971386285
+55137960700,P66625,"Redgranite village, Wisconsin",place,0.46576271186440676
+55137960800,P84625,"Wautoma city, Wisconsin",place,0.5003397508493771
+55139000100,P60500,"Oshkosh city, Wisconsin",place,1.0
+55139000200,P60500,"Oshkosh city, Wisconsin",place,1.0
+55139000300,P60500,"Oshkosh city, Wisconsin",place,0.9859223300970874
+55139000400,P60500,"Oshkosh city, Wisconsin",place,0.9967180833606827
+55139000501,P60500,"Oshkosh city, Wisconsin",place,1.0
+55139000502,P60500,"Oshkosh city, Wisconsin",place,1.0
+55139000700,P60500,"Oshkosh city, Wisconsin",place,1.0
+55139000800,P60500,"Oshkosh city, Wisconsin",place,1.0
+55139000900,P60500,"Oshkosh city, Wisconsin",place,0.9929182649749189
+55139001000,P60500,"Oshkosh city, Wisconsin",place,1.0
+55139001100,P60500,"Oshkosh city, Wisconsin",place,1.0
+55139001200,P60500,"Oshkosh city, Wisconsin",place,1.0
+55139001300,P60500,"Oshkosh city, Wisconsin",place,1.0
+55139001400,P60500,"Oshkosh city, Wisconsin",place,1.0
+55139001500,P60500,"Oshkosh city, Wisconsin",place,1.0
+55139001600,P60500,"Oshkosh city, Wisconsin",place,0.7590274434280212
+55139001700,P60500,"Oshkosh city, Wisconsin",place,0.7477511244377811
+55139001801,P60500,"Oshkosh city, Wisconsin",place,0.9634594197576203
+55139001803,P60500,"Oshkosh city, Wisconsin",place,0.6767078189300412
+55139001804,M13901025,"Algoma town, Winnebago County, Wisconsin",mcd,0.9953439153439153
+55139001900,M13908000,"Black Wolf town, Winnebago County, Wisconsin",mcd,0.45555138784696175
+55139002001,P59875,"Omro city, Wisconsin",place,0.5178743961352656
+55139002002,P59875,"Omro city, Wisconsin",place,0.4862036156041865
+55139002100,M13970125,"Rushford town, Winnebago County, Wisconsin",mcd,0.44983370288248337
+55139002201,M13987925,"Winneconne town, Winnebago County, Wisconsin",mcd,0.5044799376704324
+55139002202,M13987650,"Winchester town, Winnebago County, Wisconsin",mcd,0.5985985985985987
+55139002300,M13915150,"Clayton town, Winnebago County, Wisconsin",mcd,0.7606747496046389
+55139002401,P26982,"Fox Crossing village, Wisconsin",place,1.0
+55139002402,P26982,"Fox Crossing village, Wisconsin",place,1.0
+55139002500,P26982,"Fox Crossing village, Wisconsin",place,0.6644790812141099
+55139002601,P26982,"Fox Crossing village, Wisconsin",place,0.5035732516590097
+55139002602,P50825,"Menasha city, Wisconsin",place,0.5723009814612868
+55139002700,P50825,"Menasha city, Wisconsin",place,1.0
+55139002800,P50825,"Menasha city, Wisconsin",place,0.9231779382797111
+55139002900,P50825,"Menasha city, Wisconsin",place,1.0
+55139003000,P50825,"Menasha city, Wisconsin",place,1.0
+55139003100,P55750,"Neenah city, Wisconsin",place,1.0
+55139003200,P55750,"Neenah city, Wisconsin",place,1.0
+55139003300,P55750,"Neenah city, Wisconsin",place,1.0
+55139003400,P55750,"Neenah city, Wisconsin",place,0.9464663066447523
+55139003500,P55750,"Neenah city, Wisconsin",place,1.0
+55139003600,P55750,"Neenah city, Wisconsin",place,0.8916726318301121
+55139003701,P55750,"Neenah city, Wisconsin",place,0.993181222134802
+55139003703,P55750,"Neenah city, Wisconsin",place,0.5492073457855909
+55139003704,P55750,"Neenah city, Wisconsin",place,0.6475566475566475
+55141010100,M14103050,"Arpin town, Wood County, Wisconsin",mcd,0.19046572934973638
+55141010200,P49675,"Marshfield city, Wisconsin",place,0.6752083333333333
+55141010300,P49675,"Marshfield city, Wisconsin",place,1.0
+55141010400,P49675,"Marshfield city, Wisconsin",place,0.9615495808037005
+55141010500,P49675,"Marshfield city, Wisconsin",place,0.9851668726823238
+55141010600,P49675,"Marshfield city, Wisconsin",place,1.0
+55141010700,M14144550,"Lincoln town, Wood County, Wisconsin",mcd,0.31327433628318585
+55141010800,P63100,"Pittsville city, Wisconsin",place,0.29628279883381925
+55141010900,M14164200,"Port Edwards town, Wood County, Wisconsin",mcd,0.2533535813718046
+55141011000,P88200,"Wisconsin Rapids city, Wisconsin",place,0.7733099209833187
+55141011100,P88200,"Wisconsin Rapids city, Wisconsin",place,0.5090497737556561
+55141011200,P88200,"Wisconsin Rapids city, Wisconsin",place,0.9180121089808274
+55141011300,P88200,"Wisconsin Rapids city, Wisconsin",place,0.916685280321644
+55141011400,P88200,"Wisconsin Rapids city, Wisconsin",place,0.8453249913103927
+55141011500,M14130125,"Grand Rapids town, Wood County, Wisconsin",mcd,0.9879497907949791
+55141011600,M14171600,"Saratoga town, Wood County, Wisconsin",mcd,0.9994044073853484
+55141011700,P55875,"Nekoosa city, Wisconsin",place,0.5397839982367203

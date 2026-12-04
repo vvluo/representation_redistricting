@@ -55,7 +55,7 @@ def articulation(nodes, nbr, a=None, d=None):
 
 
 class DistrictState:
-    def __init__(self, g, a, p, C, clusters, pairs=None, county=None):
+    def __init__(self, g, a, p, C, clusters, pairs=None, county=None, place=None):
         """g: Geo;  a: assignment;  C: (N, K) count matrix;  clusters: list of int arrays
         (unit -> cluster id or -1), one per protected group, ids global across groups;
         pairs: optional pairs.Pairs, whose partner sums Q (N, p, F) are kept current."""
@@ -89,6 +89,12 @@ class DistrictState:
             self.cid, nC = county
             self.ccnt = np.zeros((nC, p), np.int64); np.add.at(self.ccnt, (self.cid, self.a), 1)
             self.npieces = (self.ccnt > 0).sum(1)
+            self.cdpop = np.zeros((nC, p)); np.add.at(self.cdpop, (self.cid, self.a), g.pop)   # county pop by district
+        self.lid = None
+        if place is not None:                          # the same for localities (rl/features.py place terms)
+            self.lid, nL = place
+            self.lcnt = np.zeros((nL, p), np.int64); np.add.at(self.lcnt, (self.lid, self.a), 1)
+            self.lpieces = (self.lcnt > 0).sum(1)
         self.members = [set(np.flatnonzero(self.a == d).tolist()) for d in range(p)]
         self.artic = [articulation(self.members[d], self.nbr) for d in range(p)]
         self.is_art = np.zeros(g.N, bool)             # u is an articulation unit of its district
@@ -119,6 +125,15 @@ class DistrictState:
             if self.ccnt[c, t] == 0:
                 self.npieces[c] += 1
             self.ccnt[c, t] += 1
+            self.cdpop[c, s] -= self.g.pop[i]; self.cdpop[c, t] += self.g.pop[i]
+        if self.lid is not None:
+            c = self.lid[i]
+            self.lcnt[c, s] -= 1
+            if self.lcnt[c, s] == 0:
+                self.lpieces[c] -= 1
+            if self.lcnt[c, t] == 0:
+                self.lpieces[c] += 1
+            self.lcnt[c, t] += 1
         if self.pairs is not None:                     # i's partners now see i in t, not s
             P = self.pairs; k = slice(P.ptr[i], P.ptr[i + 1])
             np.add.at(self.Q, (P.dst[k], s, P.fam[k]), -P.w[k])

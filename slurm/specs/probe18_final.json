@@ -1,0 +1,69 @@
+{
+ "name": "probe18_final",
+ "level": "congress",
+ "states": [
+  "MI",
+  "OH",
+  "WI",
+  "MO",
+  "UT"
+ ],
+ "common": {
+  "horizon": 400,
+  "explore-tol": 0.03,
+  "normalized-weights": true,
+  "eval-episodes": 16,
+  "pool-size": 64,
+  "pool-strategy": "recom",
+  "pool-pp-min": 0.05,
+  "valid-pp-min": 0.05,
+  "eval-horizon": 1600,
+  "gamma": 0.3,
+  "feature-set": "v2"
+ },
+ "grid": {
+  "total-timesteps": [
+   65536
+  ],
+  "seed": [
+   1,
+   2,
+   3
+  ]
+ },
+ "algos": {
+  "ppo_final": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch,recomp",
+   "anneal": true,
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8,
+    "pair_poverty": 1,
+    "county_out": 4
+   },
+   "recomp-every": 25,
+   "recomp-until": 0.75
+  },
+  "ppo_final_cty": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch,recomp",
+   "anneal": true,
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8,
+    "pair_poverty": 1,
+    "county_out": 4
+   },
+   "recomp-every": 25,
+   "recomp-until": 0.75,
+   "county-recom": true
+  }
+ }
+}

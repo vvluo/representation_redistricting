@@ -1,0 +1,80 @@
+{
+ "name": "probe16_recomp_schedule",
+ "level": "congress",
+ "states": [
+  "MI",
+  "OH",
+  "WI"
+ ],
+ "common": {
+  "horizon": 400,
+  "explore-tol": 0.03,
+  "normalized-weights": true,
+  "eval-episodes": 16,
+  "pool-size": 64,
+  "pool-strategy": "recom",
+  "pool-pp-min": 0.05,
+  "valid-pp-min": 0.05,
+  "eval-horizon": 1600,
+  "gamma": 0.3,
+  "feature-set": "v2"
+ },
+ "grid": {
+  "total-timesteps": [
+   65536
+  ],
+  "seed": [
+   1,
+   2,
+   3
+  ]
+ },
+ "algos": {
+  "ppo_rca_spread": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch,recomp",
+   "anneal": true,
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8,
+    "pair_poverty": 1
+   },
+   "recomp-every": 50,
+   "recomp-until": 1.0
+  },
+  "ppo_rca_often_k2": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch,recomp",
+   "anneal": true,
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8,
+    "pair_poverty": 1
+   },
+   "recomp-every": 12,
+   "recomp-until": 0.5,
+   "recomp-k": 2
+  },
+  "ppo_rca_longer": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "moves": "flip,patch,recomp",
+   "anneal": true,
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8,
+    "pair_poverty": 1
+   },
+   "recomp-every": 25,
+   "recomp-until": 0.75
+  }
+ }
+}

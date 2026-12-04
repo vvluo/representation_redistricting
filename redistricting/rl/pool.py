@@ -56,14 +56,15 @@ RECOM_POOL_VERSION = 2      # in the cache name; v1 (burn 40 p, 4 chains) stayed
 
 
 def build_recom_pool(F, n=50, seed=0, chains=8, n_seeds=4, burn=None, thin=None, pp_min=0.05,
-                     max_steps=None, verbose=False):
+                     max_steps=None, verbose=False, region=None):
     """n plans from `chains` ReCom chains (redistricting.mcmc.recom) at the final tolerance.
     Chains start from n_seeds seed maps (build_pool; chain c from seed c mod n_seeds, each with
     its own random stream), drop `burn` steps, then offer every `thin`-th plan; a plan is kept
     if it is new and its least compact district has PP >= pp_min.  Defaults scale with the
     number of districts p: burn = max(2000, 200 p), thin = max(20, 5 p).  The long burn-in
     matters: with 40 p, GA chains still carried their seed map's character (community-split
-    medians 0.15-0.24 by chain against 0.195 for the long-run ReCom ensemble)."""
+    medians 0.15-0.24 by chain against 0.195 for the long-run ReCom ensemble).
+    region: (N,) county ids for county-aware chains (mcmc.recom.ReComChain)."""
     from ..mcmc.recom import ReComChain
     p = F.p
     burn = burn or max(2000, 200 * p); thin = thin or max(20, 5 * p)
@@ -72,7 +73,7 @@ def build_recom_pool(F, n=50, seed=0, chains=8, n_seeds=4, burn=None, thin=None,
     seeds, _ = build_pool(F, n=min(n_seeds, chains), seed=seed)
     out, seen = [], set()
     for c in range(chains):
-        ch = ReComChain(F.g, seeds[c % len(seeds)], p, F.tol, seed * 1000 + c)
+        ch = ReComChain(F.g, seeds[c % len(seeds)], p, F.tol, seed * 1000 + c, region=region)
         kept = 0
         for step in range(1, max_steps + 1):
             ch.step()

@@ -86,7 +86,7 @@ def make(spec_path, root=None):
         a = parse_args(t)
         key = (t["state"], a.level, a.tol, a.pool_size, a.eval_episodes, a.eval_pool_seed,
                getattr(a, "pool_strategy", "mixed"), getattr(a, "pool_pp_min", 0.05),
-               getattr(a, "water", "drop"))
+               getattr(a, "water", "drop"), getattr(a, "county_recom", False))
         if key not in seen:
             seen.add(key); prep.append({"id": len(prep), "state": t["state"], "args": t["args"],
                                         "trainer": t["trainer"]})
@@ -122,7 +122,7 @@ def prep(d, task=None, per_task=1):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             pk = dict(pool_strategy=getattr(a, "pool_strategy", "mixed"), pool_pp_min=getattr(a, "pool_pp_min", 0.05),
-                      water=getattr(a, "water", "drop"))
+                      water=getattr(a, "water", "drop"), county_recom=getattr(a, "county_recom", False))
             e = RedistrictingEnv(a.state, a.level, tol=a.tol, explore_tol=a.explore_tol, pool_size=a.pool_size, **pk)
             ev = RedistrictingEnv(a.state, a.level, tol=a.tol, explore_tol=a.explore_tol,
                                   pool_size=a.eval_episodes, pool_seed=a.eval_pool_seed, **pk)
@@ -149,6 +149,23 @@ def run(d, task=None, per_task=1):
                    "seconds": round(time.time() - t0, 1), "host": os.uname().nodename}, open(done, "w"))
 
 
+def todo(d, exclude=""):
+    """Comma list of task ids with no done/<id>.json, minus `exclude` (comma list or a-b ranges);
+    ranges are compressed (0-3,7,9-12) so it can go straight into sbatch --array."""
+    d = Path(d); n = len(load(d, "tasks.jsonl"))
+    skip = set()
+    for x in filter(None, exclude.split(",")):
+        a, _, b = x.partition("-"); skip |= set(range(int(a), int(b or a) + 1))
+    ids = [i for i in range(n) if not (d / "done" / f"{i}.json").exists() and i not in skip]
+    out, j = [], 0
+    while j < len(ids):
+        k = j
+        while k + 1 < len(ids) and ids[k + 1] == ids[k] + 1:
+            k += 1
+        out.append(str(ids[j]) if k == j else f"{ids[j]}-{ids[k]}"); j = k + 1
+    return ",".join(out)
+
+
 def status(d):
     d = Path(d); T = load(d, "tasks.jsonl")
     done = {int(p.stem) for p in (d / "done").glob("*.json")}
@@ -173,6 +190,8 @@ def main(argv=None):
     sub.add_parser("status").add_argument("dir")
     sub.add_parser("local").add_argument("dir")
     sub.add_parser("count").add_argument("dir")
+    t = sub.add_parser("todo", help="array indices (PER_TASK=1) of tasks not done yet, for submit.sh ARRAY=")
+    t.add_argument("dir"); t.add_argument("--exclude", default="", help="ids to leave out, e.g. ones still running")
     A = ap.parse_args(argv)
     if A.cmd == "make":
         make(A.spec, A.root)
@@ -184,6 +203,8 @@ def main(argv=None):
         status(A.dir)
     elif A.cmd == "count":                         # for submit.sh: "<tasks> <prep tasks>"
         print(len(load(A.dir, "tasks.jsonl")), len(load(A.dir, "prep.jsonl")))
+    elif A.cmd == "todo":
+        print(todo(A.dir, A.exclude))
     elif A.cmd == "local":
         for i in range(len(load(A.dir, "prep.jsonl"))):
             prep(A.dir, i)

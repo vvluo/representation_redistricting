@@ -99,6 +99,8 @@ def main(argv=None):
     arms = set(A.arms.split(",")) if A.arms else None
     rows, maps = [], []
     for d in sorted(glob.glob(str(sw / "runs" / f"{st}_*"))):
+        if not (Path(d, "maps.npz").exists() and Path(d, "eval.csv").exists()):
+            continue                                  # unfinished (e.g. a preempted run that was requeued)
         a = json.load(open(Path(d, "args.json"))); arm = arm_of.get(run_key(a))
         if arm is None or (arms and arm not in arms) or (A.steps and a["total_timesteps"] != A.steps):
             continue

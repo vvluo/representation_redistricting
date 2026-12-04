@@ -27,11 +27,13 @@ from redistricting.rl.env import RedistrictingEnv
 from experiments.sweep import parse_args, load
 
 KEYS = ["moves", "explore_tol", "explore_tol_final", "gamma", "horizon", "ent_coef", "total_timesteps", "seed",
-        "weights", "arch", "reward_groups", "no_gate", "patch_sizes", "anneal"]
+        "weights", "arch", "reward_groups", "no_gate", "patch_sizes", "anneal", "baseline",
+        "recomp_every", "recomp_until", "recomp_pairs", "recomp_k", "recomp_polish", "county_recom"]
 
 
 DEFAULTS = {"moves": "flip", "explore_tol_final": None, "reward_groups": None, "no_gate": False,
-            "patch_sizes": "3,6", "arch": "mlp", "anneal": False}   # for runs saved before these flags existed
+            "patch_sizes": "3,6", "arch": "mlp", "anneal": False, "baseline": "critic",
+            "recomp_every": None, "recomp_until": None, "recomp_pairs": None, "recomp_k": None, "recomp_polish": None, "county_recom": False}   # for runs saved before these flags existed
 
 
 def run_key(a):
@@ -54,7 +56,7 @@ def main(argv=None):
     for d in sorted(glob.glob(str(sw / "runs" / f"{st}_*"))):
         a = json.load(open(Path(d, "args.json")))
         arm = arm_of.get(run_key(a))
-        if arm is None or not Path(d, "maps.npz").exists():
+        if arm is None or not (Path(d, "maps.npz").exists() and Path(d, "eval.csv").exists()):
             continue
         runs.append((d, a, arm))
     ref = A.ref.removeprefix("ppo_")

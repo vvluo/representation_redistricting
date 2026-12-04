@@ -1,0 +1,108 @@
+{
+ "name": "probe15_place",
+ "level": "congress",
+ "states": [
+  "MI",
+  "OH",
+  "WI",
+  "MO",
+  "UT"
+ ],
+ "common": {
+  "horizon": 400,
+  "explore-tol": 0.03,
+  "normalized-weights": true,
+  "eval-episodes": 16,
+  "pool-size": 64,
+  "pool-strategy": "recom",
+  "pool-pp-min": 0.05,
+  "valid-pp-min": 0.05,
+  "eval-horizon": 1600,
+  "gamma": 0.3,
+  "feature-set": "v2",
+  "moves": "flip,patch"
+ },
+ "algos": {
+  "ppo_c4": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8,
+    "pair_poverty": 1,
+    "county_pieces": 2,
+    "county_cut": 2
+   }
+  },
+  "ppo_c4_p4": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8,
+    "pair_poverty": 1,
+    "county_pieces": 2,
+    "county_cut": 2,
+    "place_pieces": 2,
+    "place_cut": 2
+   }
+  },
+  "ppo_c4_p8": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8,
+    "pair_poverty": 1,
+    "county_pieces": 2,
+    "county_cut": 2,
+    "place_pieces": 4,
+    "place_cut": 4
+   }
+  },
+  "ppo_c4_p16": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8,
+    "pair_poverty": 1,
+    "county_pieces": 2,
+    "county_cut": 2,
+    "place_pieces": 8,
+    "place_cut": 8
+   }
+  },
+  "ppo_p8": {
+   "trainer": "ppo",
+   "arch": "mlp",
+   "weights": {
+    "compactness": 2,
+    "excess": 10,
+    "ppfloor": 2,
+    "pair_ethnicity": 8,
+    "pair_poverty": 1,
+    "place_pieces": 4,
+    "place_cut": 4
+   }
+  }
+ },
+ "grid": {
+  "total-timesteps": [
+   65536
+  ],
+  "seed": [
+   1,
+   2,
+   3
+  ]
+ }
+}

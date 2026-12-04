@@ -9,15 +9,17 @@ patch   k connected units of district s moved to a neighbouring district t in on
 recom   two adjacent districts merged and split again: a uniform spanning tree of their union
         (Wilson, search/recom.py) cut at a random edge leaving both halves within the band, as
         in mcmc/recom.ReComChain.  Random, so its reward is only known once it is made.
+        With region (county ids) the tree and cut follow county lines (search.recom.tree_region).
 """
 import random
 import numpy as np
-from ..search.recom import induced, tree_ust
+from ..search.recom import induced, tree_ust, tree_region, region_cut
 
 
 class MoveGen:
-    def __init__(self, F, sizes=(3, 6), max_patches=64):
+    def __init__(self, F, sizes=(3, 6), max_patches=64, region=None):
         self.F, self.g = F, F.g
+        self.region = None if region is None else np.asarray(region).tolist()
         self.sizes = tuple(sorted(int(k) for k in sizes)); self.kmax = max(self.sizes)
         self.max_patches = int(max_patches)
         self.xy = F.g.xy.tolist()
@@ -110,7 +112,8 @@ class MoveGen:
         r = random.Random(int(rng.integers(2 ** 31)))
         nodes = np.flatnonzero((st.a == d1) | (st.a == d2)).tolist()
         lo, hi = F.ideal * (1 - F.explore_tol), F.ideal * (1 + F.explore_tol)
-        parent = tree_ust(g, induced(g, nodes), r)
+        sub = induced(g, nodes)
+        parent = tree_ust(g, sub, r) if self.region is None else tree_region(g, sub, r, self.region)
         children = {}; root = None
         for v, q in parent.items():
             if q is None:
@@ -127,7 +130,7 @@ class MoveGen:
         ok = [v for v in order if v != root and lo <= sub[v] <= hi and lo <= tot - sub[v] <= hi]
         if not ok:
             return None
-        v = r.choice(ok)
+        v = r.choice(ok) if self.region is None else region_cut(ok, parent, self.region, r)
         A, stk = set(), [v]
         while stk:
             u = stk.pop(); A.add(u); stk.extend(children.get(u, []))

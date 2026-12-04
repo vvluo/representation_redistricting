@@ -116,7 +116,8 @@ class FlipFeatures:
     def __init__(self, g, p, tol=0.05, alpha=0.25, tau=None, families=None, thresholds=None,
                  explore_tol=None, pair=False, pair_boost=0.7, pair_reach=5.0, d_gate=D_GATE,
                  tm=False, tm_kw=None, pp_soft=0.10, pp_span=0.05, feature_set=DEFAULT_FEATURE_SET,
-                 move_cols=False, reward_groups=None, county=False, sched_cols=False):
+                 move_cols=False, reward_groups=None, county=False, sched_cols=False,
+                 place_ids=None, place=False, county_out=False):
         self.g, self.p, self.tol, self.alpha = g, p, tol, alpha
         # tol: the final requirement;  explore_tol: the band the action mask enforces on
         # intermediate maps (>= tol; default tol, i.e. every visited map within tol)
@@ -230,12 +231,31 @@ class FlipFeatures:
         self.kc = np.maximum(np.ceil(cpop / self.ideal - 1e-9), 1).astype(int)
         samec = self.cid[self.du] == self.cid[self.dv]
         self.cty_w = np.where(samec, self.dl, 0.0) / max(float((self.dl * samec).sum()) / 2, 1e-12)
+        # county_out: -(people outside their county's k_c largest district pieces) / state population.
+        # People-weighted, unlike county_pieces: an extra piece of a big county costs its population.
+        self.cout = bool(county_out)
+        self.pop_total = float(g.pop.sum())
+        # localities (place_pieces / place_cut): incorporated cities / villages, else townships
+        # (data/localities, experiments/build_localities.py).  place_ids: (N,) locality id, -1 = none;
+        # units with none share one catch-all region that is never penalised (k = p).
+        self.place = bool(place)
+        if place and place_ids is None:
+            raise ValueError("place terms need place_ids (data/localities/<ST>_tract_locality.csv)")
+        self.lid = None
+        if place_ids is not None:
+            pid = np.asarray(place_ids, np.int64); n0 = int(pid.max()) + 1
+            self.lid = np.where(pid >= 0, pid, n0); self.nL = n0 + 1
+            lpop = np.bincount(self.lid, g.pop, self.nL)
+            self.kl = np.maximum(np.ceil(lpop / self.ideal - 1e-9), 1).astype(int); self.kl[n0] = p
+            samel = (self.lid[self.du] == self.lid[self.dv]) & (pid[self.du] >= 0)
+            self.plc_w = np.where(samel, self.dl, 0.0) / max(float((self.dl * samel).sum()) / 2, 1e-12)
         self.nbW = np.column_stack([self.dl, np.ones_like(self.dl)]
                                    + [self.cohw[f] for f in self.families] + [self.hiw[f] for f in self.families]
-                                   + ([self.cty_w] if self.county else []))
+                                   + ([self.cty_w] if self.county else []) + ([self.plc_w] if self.place else []))
         self.nbcol = {"len": 0, "cnt": 1, **{f"coh_{f}": 2 + k for k, f in enumerate(self.families)},
                       **{f"hi_{f}": 2 + len(self.families) + k for k, f in enumerate(self.families)},
-                      **({"cty": 2 + 2 * len(self.families)} if self.county else {})}
+                      **({"cty": 2 + 2 * len(self.families)} if self.county else {}),
+                      **({"plc": 2 + 2 * len(self.families) + int(self.county)} if self.place else {})}
 
         # hinge weights c[g, m] = alpha^(m-1) for m <= N_g
         self.Nmax = int(self.Ng.max()) if G else 0
@@ -320,6 +340,8 @@ class FlipFeatures:
                      + ([f"d_pair_{f}" for f in fam] if self.pair else [])
                      + ([f"d_tm_{f}" for f in fam] if self.tm is not None else [])
                      + (["d_county_pieces", "d_county_cut"] if self.county else [])
+                     + (["d_place_pieces", "d_place_cut"] if self.place else [])
+                     + (["d_county_out"] if self.cout else [])
                      + ["d_ppfloor"],
              "tract": ["pop_over_ideal", "log_income"] + [f"t_{c}" for c in comp] + [f"t_{n}" for n in ind]
                       + [f"t_{f}_share_over_tau" for f in fam],
@@ -348,7 +370,9 @@ class FlipFeatures:
               "phi": ["population", "compactness"] + list(fam) + ["maxdev", "excess"] + [f"coh_{f}" for f in fam]
                      + ([f"pair_{f}" for f in fam] if self.pair else [])
                      + ([f"tm_{f}" for f in fam] if self.tm is not None else [])
-                     + (["county_pieces", "county_cut"] if self.county else []) + ["ppfloor"],
+                     + (["county_pieces", "county_cut"] if self.county else [])
+                     + (["place_pieces", "place_cut"] if self.place else [])
+                     + (["county_out"] if self.cout else []) + ["ppfloor"],
               "time": ["t_over_horizon"]}
         self.state_names, self.state_blocks, o = [], {}, 0
         for b, nm in SB.items():
@@ -358,7 +382,8 @@ class FlipFeatures:
 
     # ------------------------------------------------------------------ state
     def state(self, a):
-        return DistrictState(self.g, a, self.p, self.C, self.clusters, self.pairs, county=(self.cid, self.nC))
+        return DistrictState(self.g, a, self.p, self.C, self.clusters, self.pairs, county=(self.cid, self.nC),
+                             place=(self.lid, self.nL) if self.lid is not None else None)
 
     def actions(self, st):
         """All boundary flips (i, t), t != a[i] a district touching i; and a validity
@@ -430,6 +455,10 @@ class FlipFeatures:
                 out[f"tm_{f}"] = float(v[k])
         if self.county:
             out.update(self.county_metrics(a, splits=False))
+        if self.place:
+            out.update(self.place_metrics(a, splits=False))
+        if self.cout:
+            out["county_out"] = self.county_out(a)
         out["ppfloor"] = -float(self._ppfloor(self._pp(S[:, 1], per)).sum())
         return out
 
@@ -469,6 +498,17 @@ class FlipFeatures:
             ex = lambda P_: np.maximum(P_ - self.kc[c], 0)
             ct = nb[:, :, self.nbcol["cty"]]
             dcty = [-(ex(P1) - ex(P0)).astype(float), ct[rows, t] - ct[rows, s]]
+        if self.place:
+            c = self.lid[i]; P0 = st.lpieces[c]
+            P1 = P0 - (st.lcnt[c, s] == 1) + (st.lcnt[c, t] == 0)
+            exl = lambda P_: np.maximum(P_ - self.kl[c], 0)
+            cl = nb[:, :, self.nbcol["plc"]]
+            dcty = (dcty or []) + [-(exl(P1) - exl(P0)).astype(float), cl[rows, t] - cl[rows, s]]
+        if self.cout:
+            c = self.cid[i]; M0 = st.cdpop[c]                          # (A, p) county c's pop by district
+            M1 = M0.copy(); w_ = self.g.pop[i]
+            M1[rows, s] -= w_; M1[rows, t] += w_
+            dcty = (dcty or []) + [(self._topk(M1, self.kc[c]) - self._topk(M0, self.kc[c])) / self.pop_total]
         D, aux = self._dphi_tail(st, s, t, Ss, St, Ps, Pt, dcoh, dpair, tm_fn, dcty)
         aux.update(Ls=Ls, Lt=Lt, nb=nb)
         return D, aux
@@ -518,7 +558,7 @@ class FlipFeatures:
             Dm = tm_fn(sh, shs, sht)
             for k in range(len(self.families)):
                 out.append(Dm[:, k])
-        if self.county:
+        if self.county or self.place or self.cout:   # county pair, place pair, county_out
             out += list(dcty)
         h = self._ppfloor                           # only districts s and t change shape
         out.append(-(h(self._pp(Ss[:, 1], Ps)) + h(self._pp(St[:, 1], Pt)) - h(pp[s]) - h(pp[t])))
@@ -540,7 +580,8 @@ class FlipFeatures:
         NB = nb.sum(1)                                                  # (A, p, K)
         rows = np.arange(A)
         Lint = np.zeros(A); Wint = np.zeros((A, len(self.families))); Pint = np.zeros((A, len(self.families)))
-        coh_cols = [self.nbcol[f"coh_{f}"] for f in self.families] + ([self.nbcol["cty"]] if self.county else [])
+        coh_cols = [self.nbcol[f"coh_{f}"] for f in self.families] + ([self.nbcol["cty"]] if self.county else []) \
+            + ([self.nbcol["plc"]] if self.place else [])
         Wint = np.zeros((A, len(coh_cols)))
         dv, P = self.dv, self.pairs
         for a_ in range(A):                         # within-patch edges and pairs (k <= ~6)
@@ -561,6 +602,7 @@ class FlipFeatures:
         Pt = st.perim[t] + perim - 2 * L[rows, t] - 2 * Lint
         dcoh = [NB[rows, t, c] - (NB[rows, s, c] - Wint[:, j]) for j, c in enumerate(coh_cols)]
         dcty = None
+        dplc = dcoh.pop() if self.place else None
         if self.county:
             dcut = dcoh.pop()
             dpc = np.zeros(A)
@@ -569,6 +611,21 @@ class FlipFeatures:
                 P0 = st.npieces[cs]; P1 = P0 - (st.ccnt[cs, s[a_]] == m) + (st.ccnt[cs, t[a_]] == 0)
                 dpc[a_] = -(np.maximum(P1 - self.kc[cs], 0) - np.maximum(P0 - self.kc[cs], 0)).sum()
             dcty = [dpc, dcut]
+        if self.place:
+            dpl = np.zeros(A)
+            for a_ in range(A):                     # per locality touched by the patch
+                mem = M[a_][on[a_]]; cs, m = np.unique(self.lid[mem], return_counts=True)
+                P0 = st.lpieces[cs]; P1 = P0 - (st.lcnt[cs, s[a_]] == m) + (st.lcnt[cs, t[a_]] == 0)
+                dpl[a_] = -(np.maximum(P1 - self.kl[cs], 0) - np.maximum(P0 - self.kl[cs], 0)).sum()
+            dcty = (dcty or []) + [dpl, dplc]
+        if self.cout:
+            dco = np.zeros(A)
+            for a_ in range(A):                     # per county touched by the patch
+                mem = M[a_][on[a_]]; cs, inv = np.unique(self.cid[mem], return_inverse=True)
+                wc = np.bincount(inv, self.g.pop[mem], len(cs))
+                M0 = st.cdpop[cs]; M1 = M0.copy(); M1[:, s[a_]] -= wc; M1[:, t[a_]] += wc
+                dco[a_] = (self._topk(M1, self.kc[cs]) - self._topk(M0, self.kc[cs])).sum() / self.pop_total
+            dcty = (dcty or []) + [dco]
         dpair = None
         if self.pair:
             Q = (st.Q[Mi] * w[..., None]).sum(1)                         # (A, p, F)
@@ -585,6 +642,30 @@ class FlipFeatures:
                "county_cut": -float(self.cty_w[a[self.du] != a[self.dv]].sum() / 2)}
         if splits:
             out["counties_split"] = int((pieces > 1).sum())
+            out["county_out"] = self.county_out(a)
+        return out
+
+    @staticmethod
+    def _topk(M, k):
+        """Row sums of the k (per row) largest entries of M (rows, p)."""
+        cs = np.cumsum(-np.sort(-M, axis=1), axis=1)
+        return np.take_along_axis(cs, (np.asarray(k) - 1)[:, None], 1)[:, 0]
+
+    def county_out(self, a):
+        """-(people outside their county's k_c largest district pieces) / state population."""
+        M = np.zeros((self.nC, self.p)); np.add.at(M, (self.cid, np.asarray(a, np.int64)), self.g.pop)
+        return -float((M.sum(1) - self._topk(M, self.kc)).sum() / self.pop_total)
+
+    def place_metrics(self, a, splits=True):
+        """place_pieces = -(excess pieces over localities: sum_L max(0, districts touching L - k_L)),
+        place_cut = -(share of within-locality border cut by district lines), places_split."""
+        a = np.asarray(a, np.int64)
+        M = np.zeros((self.nL, self.p), bool); M[self.lid, a] = True
+        pieces = M.sum(1)
+        out = {"place_pieces": -float(np.maximum(pieces - self.kl, 0).sum()),
+               "place_cut": -float(self.plc_w[a[self.du] != a[self.dv]].sum() / 2)}
+        if splits:
+            out["places_split"] = int((pieces[:-1] > 1).sum())
         return out
 
     def _nb(self, st, w):

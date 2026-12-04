@@ -86,6 +86,42 @@ def tree_mst(g, sub, rng, weighted):
     return parent
 
 
+def tree_region(g, sub, rng, region, surcharge=1.0):
+    """County-aware tree (GerryChain's region surcharge): Kruskal MST under U(0,1) edge weights
+    plus `surcharge` on every edge joining two regions.  With surcharge >= 1 every within-region
+    edge is cheaper than every crossing one, so each region's part of the union is spanned by a
+    connected subtree and the tree crosses region lines as rarely as possible: cutting a crossing
+    edge splits no region, cutting any other edge splits exactly one.  Returns parent dict."""
+    edges = []
+    for u in sub:
+        for v in sub[u]:
+            if v > u:
+                edges.append((rng.random() + (surcharge if region[u] != region[v] else 0.0), u, v))
+    edges.sort()
+    par = {u: u for u in sub}
+    def find(x):
+        while par[x] != x: par[x] = par[par[x]]; x = par[x]
+        return x
+    adj = defaultdict(list); taken = 0
+    for _, u, v in edges:
+        a, b = find(u), find(v)
+        if a == b: continue
+        par[a] = b; adj[u].append(v); adj[v].append(u); taken += 1
+        if taken == len(sub) - 1: break
+    root = rng.choice(list(sub)); parent = {root: None}; q = deque([root])
+    while q:
+        u = q.popleft()
+        for v in adj[u]:
+            if v not in parent: parent[v] = u; q.append(v)
+    return parent
+
+
+def region_cut(ok, parent, region, rng):
+    """Choose among balanced cut vertices (cut = edge v-parent[v]): one on a region line if any."""
+    line = [v for v in ok if region[v] != region[parent[v]]]
+    return rng.choice(line or ok)
+
+
 def spanning_tree(g, nodes, rng, mode):
     sub = induced(g, nodes)
     if mode == "ust":     return tree_ust(g, sub, rng)
